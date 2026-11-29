@@ -219,7 +219,7 @@ Decided in [ADR 0008](adr/0008-static-site.md) (issue #89).
   `src/lib/catalog/search-page.ts` loads the index, runs `discover()` for the URL
   query, loads the details of the cards on the page and renders results with
   `discoveryResultsHtml()` and `courseCardHtml()`, the same functions the build uses.
-  While a filtered search loads, the prerendered unfiltered results stay hidden.
+  While a filtered search loads, the prerendered unfiltered results are hidden, and removed from the page as soon as it starts (they remain without JavaScript).
 - Invalid filters show the accessible error message (no HTTP 400 on a static page);
   stale geographic selections are dropped with `history.replaceState`.
 - The centre directory lists every centre; with JavaScript, a filter form narrows the
