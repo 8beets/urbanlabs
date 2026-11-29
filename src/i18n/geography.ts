@@ -1,3 +1,4 @@
+import { m } from '../paraglide/messages.js';
 import { geographyCity } from '../lib/locations/registry';
 import { sourceCities } from '../lib/sources';
 import type { Locale } from './ui';
@@ -30,9 +31,21 @@ export function sourceCityLabels(locale: Locale) {
     .sort((a, b) => a.label.localeCompare(b.label, locale));
 }
 
-/** "Barcelona y Zaragoza": the cities UrbanLabs covers, for site copy. */
+/**
+ * "Barcelona, Zaragoza y 12 comarcas": the cities UrbanLabs covers by name, and its
+ * comarca sections (ADR 0014) as a count, for site copy and the meta description.
+ */
 export function coveredCities(locale: Locale): string {
-  return new Intl.ListFormat(locale, { type: 'conjunction' }).format(
-    sourceCityLabels(locale).map((city) => city.label),
-  );
+  const sections = sourceCityLabels(locale);
+  const cities = sections
+    .filter((city) => geographyCity(city.id)?.kind !== 'area')
+    .map((city) => cityLabel(city, locale));
+  const areas = sections.length - cities.length;
+  if (areas)
+    cities.push(
+      areas === 1
+        ? m.areasOne({}, { locale })
+        : m.areasMany({ count: areas }, { locale }),
+    );
+  return new Intl.ListFormat(locale, { type: 'conjunction' }).format(cities);
 }

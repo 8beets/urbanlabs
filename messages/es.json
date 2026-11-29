@@ -49,6 +49,8 @@
   "hideSoldOut": "Ocultar sin plazas",
   "closureNotice": "La guía municipal indica que este equipamiento está cerrado temporalmente. Confirma con el centro dónde se realizan sus actividades.",
   "title": "Aprende cerca de casa",
+  "areasOne": "1 comarca",
+  "areasMany": "{count} comarcas",
   "description": "Cursos y talleres presenciales de organizaciones locales de {cities}. Información de fuentes oficiales, con enlaces para consultar los detalles.",
   "skip": "Saltar al contenido",
   "mission": "Aprendizaje local, abierto a todo el mundo.",

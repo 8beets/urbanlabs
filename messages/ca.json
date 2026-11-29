@@ -49,6 +49,8 @@
   "hideSoldOut": "Amaga els cursos sense places",
   "closureNotice": "La guia municipal indica que aquest equipament està tancat temporalment. Confirma amb el centre on es fan les seves activitats.",
   "title": "Aprèn a prop de casa",
+  "areasOne": "1 comarca",
+  "areasMany": "{count} comarques",
   "description": "Cursos i tallers presencials d’organitzacions locals de {cities}. Informació de fonts oficials, amb enllaços per consultar-ne els detalls.",
   "skip": "Salta al contingut",
   "mission": "Aprenentatge local, obert a tothom.",

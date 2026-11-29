@@ -29,7 +29,25 @@ section per town would mean many sections with one to four courses each.
   area "Garraf (comarca)" (`sectionLabel`), the same in Spanish and Catalan. Page titles
   use the plain name.
 - **A municipality with its own section stays there**: e.g. Sabadell's or El Prat's
-  library events belong to those city sections, not to their comarca.
+  library events belong to those city sections, not to their comarca. Their libraries
+  are not added yet (see below).
+- **Footer credits are grouped**: sections that share one credit (every comarca fed by
+  the Diputació's library agenda) are listed together on one line.
+
+## Province of Barcelona (2026-11-29)
+
+The library agenda now feeds every comarca of the province with a municipal library:
+Alt Penedès, Anoia, Bages, Baix Llobregat, Barcelonès, Berguedà, Garraf, Maresme,
+Moianès, Osona, Vallès Occidental and Vallès Oriental (`data/centres/es/<comarca>.json`).
+The adapter reads the province's events that have not ended once per run (two pages in
+November 2026) instead of one municipality at a time.
+
+Barcelona, El Prat de Llobregat and Sabadell have their own sections and are left out
+for now. Barcelona's libraries already come from the city agenda (13 centres), so the
+Diputació's would duplicate them. El Prat's section already credits its Ajuntament, and a
+section has one credit; Sabadell's own sources are paused and would need their credit
+when they return. Adding them needs one of: deduplicating against the city agenda, or
+several credits per section.
 
 ## Consequences
 

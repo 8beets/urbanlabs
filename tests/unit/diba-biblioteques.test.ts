@@ -7,7 +7,7 @@ import {
   dibaRecord,
   dibaSchedule,
   libraryRecords,
-  municipalityPath,
+  upcomingPath,
   type DibaEvent,
 } from '../../src/lib/ingestion/adapters/diba-biblioteques';
 import { courseRecordSchema } from '../../src/lib/ingestion/validation/record';
@@ -34,7 +34,11 @@ describe('Garraf libraries in an area section', () => {
     expect(garraf).toHaveLength(7);
     expect(garraf.every((c) => c.profile.location)).toBe(true);
     expect(
-      sources.filter((s) => s.platform === 'diba-biblioteques'),
+      sources.filter(
+        (s) =>
+          s.platform === 'diba-biblioteques' &&
+          s.institution.cityId === 'garraf',
+      ),
     ).toHaveLength(7);
     const area = geographyCity('garraf')!;
     expect(area.kind).toBe('area');
@@ -52,6 +56,46 @@ describe('Garraf libraries in an area section', () => {
       venue: 'biblioteca373323967',
       municipalityCode: '08074',
     });
+  });
+
+  it('publishes the province’s other libraries in their comarca areas', () => {
+    const libraries = centres.filter(
+      (c) => c.registration.platform === 'diba-biblioteques',
+    );
+    expect(libraries).toHaveLength(169);
+    const areas = new Set(libraries.map((c) => c.cityId));
+    expect([...areas].sort()).toEqual([
+      'alt-penedes',
+      'anoia',
+      'bages',
+      'baix-llobregat',
+      'barcelones',
+      'bergueda',
+      'garraf',
+      'maresme',
+      'moianes',
+      'osona',
+      'valles-occidental',
+      'valles-oriental',
+    ]);
+    for (const library of libraries) {
+      const area = geographyCity(library.cityId)!;
+      expect(area.kind).toBe('area');
+      expect(area.dataCredit).toEqual(geographyCity('garraf')!.dataCredit);
+      expect(library.officialUrl).toMatch(
+        /^https:\/\/bibliotecavirtual\.diba\.cat\/ca\/[a-z0-9-]+$/,
+      );
+      expect(library.name).toContain(`(${library.city})`);
+    }
+    // Every library has verified coordinates but one the source gives none for.
+    expect(
+      libraries
+        .filter((c) => !c.profile.location)
+        .map((c) => 'pointId' in c.registration && c.registration.pointId),
+    ).toEqual(['biblioteca448834578']);
+    // Towns with their own city section keep their own sources (ADR 0014).
+    for (const town of ['Barcelona', 'El Prat de Llobregat', 'Sabadell'])
+      expect(libraries.some((c) => c.city === town)).toBe(false);
   });
 
   it('labels the area as a comarca in city lists', () => {
@@ -90,6 +134,31 @@ describe('Diputació library agenda', () => {
       libraryRecords(
         [{ ...storytime, rel_punt: 'biblioteca373323967' }],
         cubelles,
+        '2000-01-01',
+      ),
+    ).toEqual([]);
+  });
+
+  it('ignores a library’s point id in another municipality', () => {
+    const own = libraryRecords(events, cardona, TODAY);
+    const moved = events.map((event) =>
+      event.rel_punt === 'biblioteca424040'
+        ? { ...event, rel_municipis: { ine: '08019' } }
+        : event,
+    );
+    expect(own.length).toBeGreaterThan(0);
+    expect(libraryRecords(moved, cardona, TODAY)).toEqual([]);
+    // Mobile-library (bibliobús) events have no municipality; they parse and match none.
+    const page = JSON.parse(fixture) as {
+      elements: { rel_municipis: object }[];
+    };
+    page.elements[0]!.rel_municipis = {};
+    const parsed = dibaEvents(JSON.stringify(page));
+    expect(parsed[0]!.rel_municipis.ine).toBeUndefined();
+    expect(
+      libraryRecords(
+        [parsed[0]!],
+        { ...cardona, venue: parsed[0]!.rel_punt },
         '2000-01-01',
       ),
     ).toEqual([]);
@@ -145,7 +214,7 @@ describe('Diputació library adapter', () => {
     const { options, requests } = fakeSource((url) => {
       const path = pathOf(url.href);
       if (path === '/robots.txt') return robots;
-      if (path === municipalityPath('08074', 0)) return fixture;
+      if (path === upcomingPath(0)) return fixture;
       return null;
     });
     return {
@@ -157,13 +226,13 @@ describe('Diputació library adapter', () => {
     };
   };
 
-  it('reads the municipality’s agenda once robots.txt allows it', async () => {
+  it('reads the province’s upcoming events once robots.txt allows it', async () => {
     const { adapter, requests } = run(ROBOTS);
     const records = await adapter.fetchRecords(cubelles);
     expect(records.length).toBeGreaterThan(0);
     expect(requests.map(pathOf)).toEqual([
       '/robots.txt',
-      '/api/dataset/actesbiblioteques_ca/format/json/camp-rel_municipis/08074/pag-ini/1/pag-fi/1000',
+      '/api/dataset/actesbiblioteques_ca/format/json/camp-data_fi-greaterequal/datetime:now/pag-ini/1/pag-fi/1000',
     ]);
   });
 

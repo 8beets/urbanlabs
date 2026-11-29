@@ -213,6 +213,743 @@
           "ca": "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)"
         }
       }
+    },
+    {
+      "id": "alt-penedes",
+      "kind": "area",
+      "country": "ES",
+      "region": "catalunya",
+      "names": {
+        "es": "Alto Penedés",
+        "ca": "Alt Penedès"
+      },
+      "municipalities": [
+        {
+          "ine": "08227",
+          "name": "Sant Martí Sarroca"
+        },
+        {
+          "ine": "08236",
+          "name": "Sant Quintí de Mediona"
+        },
+        {
+          "ine": "08240",
+          "name": "Sant Sadurní d'Anoia"
+        },
+        {
+          "ine": "08251",
+          "name": "Santa Margarida i els Monjos"
+        },
+        {
+          "ine": "08305",
+          "name": "Vilafranca del Penedès"
+        }
+      ],
+      "dataCredit": {
+        "url": "https://dadesobertes.diba.cat/datasets/biblioteques-i-bibliobusos-agenda-dactivitats",
+        "names": {
+          "es": "Diputación de Barcelona – Red de Bibliotecas Municipales (CC BY 4.0)",
+          "ca": "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)"
+        }
+      }
+    },
+    {
+      "id": "anoia",
+      "kind": "area",
+      "country": "ES",
+      "region": "catalunya",
+      "names": {
+        "es": "Anoia",
+        "ca": "Anoia"
+      },
+      "municipalities": [
+        {
+          "ine": "08044",
+          "name": "Capellades"
+        },
+        {
+          "ine": "08102",
+          "name": "Igualada"
+        },
+        {
+          "ine": "08119",
+          "name": "Masquefa"
+        },
+        {
+          "ine": "08161",
+          "name": "Piera"
+        },
+        {
+          "ine": "08250",
+          "name": "Santa Margarida de Montbui"
+        },
+        {
+          "ine": "08302",
+          "name": "Vilanova del Camí"
+        },
+        {
+          "ine": "08143",
+          "name": "Òdena"
+        }
+      ],
+      "dataCredit": {
+        "url": "https://dadesobertes.diba.cat/datasets/biblioteques-i-bibliobusos-agenda-dactivitats",
+        "names": {
+          "es": "Diputación de Barcelona – Red de Bibliotecas Municipales (CC BY 4.0)",
+          "ca": "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)"
+        }
+      }
+    },
+    {
+      "id": "bages",
+      "kind": "area",
+      "country": "ES",
+      "region": "catalunya",
+      "names": {
+        "es": "Bages",
+        "ca": "Bages"
+      },
+      "municipalities": [
+        {
+          "ine": "08010",
+          "name": "Artés"
+        },
+        {
+          "ine": "08012",
+          "name": "Avinyó"
+        },
+        {
+          "ine": "08018",
+          "name": "Balsareny"
+        },
+        {
+          "ine": "08047",
+          "name": "Cardona"
+        },
+        {
+          "ine": "08113",
+          "name": "Manresa"
+        },
+        {
+          "ine": "08140",
+          "name": "Navarcles"
+        },
+        {
+          "ine": "08141",
+          "name": "Navàs"
+        },
+        {
+          "ine": "08191",
+          "name": "Sallent"
+        },
+        {
+          "ine": "08212",
+          "name": "Sant Feliu Sasserra"
+        },
+        {
+          "ine": "08213",
+          "name": "Sant Fruitós de Bages"
+        },
+        {
+          "ine": "08218",
+          "name": "Sant Joan de Vilatorrada"
+        },
+        {
+          "ine": "08262",
+          "name": "Sant Vicenç de Castellet"
+        },
+        {
+          "ine": "08192",
+          "name": "Santpedor"
+        },
+        {
+          "ine": "08274",
+          "name": "Súria"
+        }
+      ],
+      "dataCredit": {
+        "url": "https://dadesobertes.diba.cat/datasets/biblioteques-i-bibliobusos-agenda-dactivitats",
+        "names": {
+          "es": "Diputación de Barcelona – Red de Bibliotecas Municipales (CC BY 4.0)",
+          "ca": "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)"
+        }
+      }
+    },
+    {
+      "id": "baix-llobregat",
+      "kind": "area",
+      "country": "ES",
+      "region": "catalunya",
+      "names": {
+        "es": "Bajo Llobregat",
+        "ca": "Baix Llobregat"
+      },
+      "municipalities": [
+        {
+          "ine": "08001",
+          "name": "Abrera"
+        },
+        {
+          "ine": "08056",
+          "name": "Castelldefels"
+        },
+        {
+          "ine": "08068",
+          "name": "Cervelló"
+        },
+        {
+          "ine": "08069",
+          "name": "Collbató"
+        },
+        {
+          "ine": "08072",
+          "name": "Corbera de Llobregat"
+        },
+        {
+          "ine": "08073",
+          "name": "Cornellà de Llobregat"
+        },
+        {
+          "ine": "08076",
+          "name": "Esparreguera"
+        },
+        {
+          "ine": "08077",
+          "name": "Esplugues de Llobregat"
+        },
+        {
+          "ine": "08089",
+          "name": "Gavà"
+        },
+        {
+          "ine": "08114",
+          "name": "Martorell"
+        },
+        {
+          "ine": "08123",
+          "name": "Molins de Rei"
+        },
+        {
+          "ine": "08147",
+          "name": "Olesa de Montserrat"
+        },
+        {
+          "ine": "08157",
+          "name": "Pallejà"
+        },
+        {
+          "ine": "08196",
+          "name": "Sant Andreu de la Barca"
+        },
+        {
+          "ine": "08200",
+          "name": "Sant Boi de Llobregat"
+        },
+        {
+          "ine": "08204",
+          "name": "Sant Climent de Llobregat"
+        },
+        {
+          "ine": "08208",
+          "name": "Sant Esteve Sesrovires"
+        },
+        {
+          "ine": "08211",
+          "name": "Sant Feliu de Llobregat"
+        },
+        {
+          "ine": "08217",
+          "name": "Sant Joan Despí"
+        },
+        {
+          "ine": "08221",
+          "name": "Sant Just Desvern"
+        },
+        {
+          "ine": "08263",
+          "name": "Sant Vicenç dels Horts"
+        },
+        {
+          "ine": "08244",
+          "name": "Santa Coloma de Cervelló"
+        },
+        {
+          "ine": "08289",
+          "name": "Torrelles de Llobregat"
+        },
+        {
+          "ine": "08301",
+          "name": "Viladecans"
+        }
+      ],
+      "dataCredit": {
+        "url": "https://dadesobertes.diba.cat/datasets/biblioteques-i-bibliobusos-agenda-dactivitats",
+        "names": {
+          "es": "Diputación de Barcelona – Red de Bibliotecas Municipales (CC BY 4.0)",
+          "ca": "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)"
+        }
+      }
+    },
+    {
+      "id": "barcelones",
+      "kind": "area",
+      "country": "ES",
+      "region": "catalunya",
+      "names": {
+        "es": "Barcelonés",
+        "ca": "Barcelonès"
+      },
+      "municipalities": [
+        {
+          "ine": "08015",
+          "name": "Badalona"
+        },
+        {
+          "ine": "08194",
+          "name": "Sant Adrià de Besòs"
+        },
+        {
+          "ine": "08245",
+          "name": "Santa Coloma de Gramenet"
+        }
+      ],
+      "dataCredit": {
+        "url": "https://dadesobertes.diba.cat/datasets/biblioteques-i-bibliobusos-agenda-dactivitats",
+        "names": {
+          "es": "Diputación de Barcelona – Red de Bibliotecas Municipales (CC BY 4.0)",
+          "ca": "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)"
+        }
+      }
+    },
+    {
+      "id": "bergueda",
+      "kind": "area",
+      "country": "ES",
+      "region": "catalunya",
+      "names": {
+        "es": "Bergadá",
+        "ca": "Berguedà"
+      },
+      "municipalities": [
+        {
+          "ine": "08022",
+          "name": "Berga"
+        },
+        {
+          "ine": "08092",
+          "name": "Gironella"
+        },
+        {
+          "ine": "08175",
+          "name": "Puig-reig"
+        }
+      ],
+      "dataCredit": {
+        "url": "https://dadesobertes.diba.cat/datasets/biblioteques-i-bibliobusos-agenda-dactivitats",
+        "names": {
+          "es": "Diputación de Barcelona – Red de Bibliotecas Municipales (CC BY 4.0)",
+          "ca": "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)"
+        }
+      }
+    },
+    {
+      "id": "maresme",
+      "kind": "area",
+      "country": "ES",
+      "region": "catalunya",
+      "names": {
+        "es": "Maresme",
+        "ca": "Maresme"
+      },
+      "municipalities": [
+        {
+          "ine": "08003",
+          "name": "Alella"
+        },
+        {
+          "ine": "08006",
+          "name": "Arenys de Mar"
+        },
+        {
+          "ine": "08007",
+          "name": "Arenys de Munt"
+        },
+        {
+          "ine": "08029",
+          "name": "Cabrera de Mar"
+        },
+        {
+          "ine": "08030",
+          "name": "Cabrils"
+        },
+        {
+          "ine": "08032",
+          "name": "Caldes d'Estrac"
+        },
+        {
+          "ine": "08035",
+          "name": "Calella"
+        },
+        {
+          "ine": "08040",
+          "name": "Canet de Mar"
+        },
+        {
+          "ine": "08075",
+          "name": "Dosrius"
+        },
+        {
+          "ine": "08110",
+          "name": "Malgrat de Mar"
+        },
+        {
+          "ine": "08121",
+          "name": "Mataró"
+        },
+        {
+          "ine": "08126",
+          "name": "Montgat"
+        },
+        {
+          "ine": "08155",
+          "name": "Palafolls"
+        },
+        {
+          "ine": "08163",
+          "name": "Pineda de Mar"
+        },
+        {
+          "ine": "08230",
+          "name": "Premià de Dalt"
+        },
+        {
+          "ine": "08172",
+          "name": "Premià de Mar"
+        },
+        {
+          "ine": "08197",
+          "name": "Sant Andreu de Llavaneres"
+        },
+        {
+          "ine": "08235",
+          "name": "Sant Pol de Mar"
+        },
+        {
+          "ine": "08264",
+          "name": "Sant Vicenç de Montalt"
+        },
+        {
+          "ine": "08261",
+          "name": "Santa Susanna"
+        },
+        {
+          "ine": "08281",
+          "name": "Teià"
+        },
+        {
+          "ine": "08282",
+          "name": "Tiana"
+        },
+        {
+          "ine": "08284",
+          "name": "Tordera"
+        },
+        {
+          "ine": "08214",
+          "name": "Vilassar de Dalt"
+        },
+        {
+          "ine": "08219",
+          "name": "Vilassar de Mar"
+        }
+      ],
+      "dataCredit": {
+        "url": "https://dadesobertes.diba.cat/datasets/biblioteques-i-bibliobusos-agenda-dactivitats",
+        "names": {
+          "es": "Diputación de Barcelona – Red de Bibliotecas Municipales (CC BY 4.0)",
+          "ca": "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)"
+        }
+      }
+    },
+    {
+      "id": "moianes",
+      "kind": "area",
+      "country": "ES",
+      "region": "catalunya",
+      "names": {
+        "es": "Moyanés",
+        "ca": "Moianès"
+      },
+      "municipalities": [
+        {
+          "ine": "08138",
+          "name": "Moià"
+        }
+      ],
+      "dataCredit": {
+        "url": "https://dadesobertes.diba.cat/datasets/biblioteques-i-bibliobusos-agenda-dactivitats",
+        "names": {
+          "es": "Diputación de Barcelona – Red de Bibliotecas Municipales (CC BY 4.0)",
+          "ca": "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)"
+        }
+      }
+    },
+    {
+      "id": "osona",
+      "kind": "area",
+      "country": "ES",
+      "region": "catalunya",
+      "names": {
+        "es": "Osona",
+        "ca": "Osona"
+      },
+      "municipalities": [
+        {
+          "ine": "08014",
+          "name": "Aiguafreda"
+        },
+        {
+          "ine": "08067",
+          "name": "Centelles"
+        },
+        {
+          "ine": "08112",
+          "name": "Manlleu"
+        },
+        {
+          "ine": "08183",
+          "name": "Roda de Ter"
+        },
+        {
+          "ine": "08215",
+          "name": "Sant Hipòlit de Voltregà"
+        },
+        {
+          "ine": "08220",
+          "name": "Sant Julià de Vilatorta"
+        },
+        {
+          "ine": "08233",
+          "name": "Sant Pere de Torelló"
+        },
+        {
+          "ine": "08237",
+          "name": "Sant Quirze de Besora"
+        },
+        {
+          "ine": "08278",
+          "name": "Taradell"
+        },
+        {
+          "ine": "08283",
+          "name": "Tona"
+        },
+        {
+          "ine": "08285",
+          "name": "Torelló"
+        },
+        {
+          "ine": "08298",
+          "name": "Vic"
+        }
+      ],
+      "dataCredit": {
+        "url": "https://dadesobertes.diba.cat/datasets/biblioteques-i-bibliobusos-agenda-dactivitats",
+        "names": {
+          "es": "Diputación de Barcelona – Red de Bibliotecas Municipales (CC BY 4.0)",
+          "ca": "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)"
+        }
+      }
+    },
+    {
+      "id": "valles-occidental",
+      "kind": "area",
+      "country": "ES",
+      "region": "catalunya",
+      "names": {
+        "es": "Vallés Occidental",
+        "ca": "Vallès Occidental"
+      },
+      "municipalities": [
+        {
+          "ine": "08904",
+          "name": "Badia del Vallès"
+        },
+        {
+          "ine": "08252",
+          "name": "Barberà del Vallès"
+        },
+        {
+          "ine": "08051",
+          "name": "Castellar del Vallès"
+        },
+        {
+          "ine": "08054",
+          "name": "Castellbisbal"
+        },
+        {
+          "ine": "08266",
+          "name": "Cerdanyola del Vallès"
+        },
+        {
+          "ine": "08120",
+          "name": "Matadepera"
+        },
+        {
+          "ine": "08125",
+          "name": "Montcada i Reixac"
+        },
+        {
+          "ine": "08156",
+          "name": "Palau-solità i Plegamans"
+        },
+        {
+          "ine": "08167",
+          "name": "Polinyà"
+        },
+        {
+          "ine": "08180",
+          "name": "Ripollet"
+        },
+        {
+          "ine": "08184",
+          "name": "Rubí"
+        },
+        {
+          "ine": "08205",
+          "name": "Sant Cugat del Vallès"
+        },
+        {
+          "ine": "08238",
+          "name": "Sant Quirze del Vallès"
+        },
+        {
+          "ine": "08260",
+          "name": "Santa Perpètua de Mogoda"
+        },
+        {
+          "ine": "08267",
+          "name": "Sentmenat"
+        },
+        {
+          "ine": "08279",
+          "name": "Terrassa"
+        },
+        {
+          "ine": "08291",
+          "name": "Vacarisses"
+        },
+        {
+          "ine": "08300",
+          "name": "Viladecavalls"
+        }
+      ],
+      "dataCredit": {
+        "url": "https://dadesobertes.diba.cat/datasets/biblioteques-i-bibliobusos-agenda-dactivitats",
+        "names": {
+          "es": "Diputación de Barcelona – Red de Bibliotecas Municipales (CC BY 4.0)",
+          "ca": "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)"
+        }
+      }
+    },
+    {
+      "id": "valles-oriental",
+      "kind": "area",
+      "country": "ES",
+      "region": "catalunya",
+      "names": {
+        "es": "Vallés Oriental",
+        "ca": "Vallès Oriental"
+      },
+      "municipalities": [
+        {
+          "ine": "08023",
+          "name": "Bigues i Riells del Fai"
+        },
+        {
+          "ine": "08033",
+          "name": "Caldes de Montbui"
+        },
+        {
+          "ine": "08041",
+          "name": "Canovelles"
+        },
+        {
+          "ine": "08046",
+          "name": "Cardedeu"
+        },
+        {
+          "ine": "08096",
+          "name": "Granollers"
+        },
+        {
+          "ine": "08005",
+          "name": "L'Ametlla del Vallès"
+        },
+        {
+          "ine": "08106",
+          "name": "Llinars del Vallès"
+        },
+        {
+          "ine": "08107",
+          "name": "Lliçà d'Amunt"
+        },
+        {
+          "ine": "08115",
+          "name": "Martorelles"
+        },
+        {
+          "ine": "08124",
+          "name": "Mollet del Vallès"
+        },
+        {
+          "ine": "08135",
+          "name": "Montmeló"
+        },
+        {
+          "ine": "08136",
+          "name": "Montornès del Vallès"
+        },
+        {
+          "ine": "08159",
+          "name": "Parets del Vallès"
+        },
+        {
+          "ine": "08198",
+          "name": "Sant Antoni de Vilamajor"
+        },
+        {
+          "ine": "08202",
+          "name": "Sant Celoni"
+        },
+        {
+          "ine": "08210",
+          "name": "Sant Feliu de Codines"
+        },
+        {
+          "ine": "08209",
+          "name": "Sant Fost de Campsentelles"
+        },
+        {
+          "ine": "08248",
+          "name": "Santa Eulàlia de Ronçana"
+        },
+        {
+          "ine": "08259",
+          "name": "Santa Maria de Palautordera"
+        },
+        {
+          "ine": "08902",
+          "name": "Vilanova del Vallès"
+        }
+      ],
+      "dataCredit": {
+        "url": "https://dadesobertes.diba.cat/datasets/biblioteques-i-bibliobusos-agenda-dactivitats",
+        "names": {
+          "es": "Diputación de Barcelona – Red de Bibliotecas Municipales (CC BY 4.0)",
+          "ca": "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)"
+        }
+      }
     }
   ]
 }
