@@ -436,11 +436,13 @@ https://ajuntament.barcelona.cat/casalsdebarri/ca
 
 - **Centre details:** addresses, coordinates, phones and emails come from each library's point record (`https://do.diba.cat/api/tipus/punt/camp-punt_id/<id>/format/json`). Official links are the library's page on the Biblioteca Virtual (`https://bibliotecavirtual.diba.cat/ca/<municipality>-biblioteca-<name>`, all seven checked on 2026-11-29; robots.txt there allows everything), because the records' `url_general` is malformed for one library and shared by both Vilanova libraries.
 - **Adapter (`diba-biblioteques`):**
-  - Reads `/camp-rel_municipis/<INE>/pag-ini/…/pag-fi/…` in pages of 1,000 events, one municipality at a time, shared by its libraries, 10 seconds apart; robots.txt is re-checked on every run.
+  - Reads `/camp-data_fi-greaterequal/datetime:now/pag-ini/…/pag-fi/…`: the province's events that have not ended (1,376 on 2026-11-29, two pages of up to 1,000), once per run, shared by every library, 10 seconds apart; robots.txt is re-checked on every run. Each library keeps its own events (`rel_punt`) in its own municipality (`rel_municipis.ine`).
   - Keeps `tipus` `Taller` or `Curs` events of the library that have not ended.
   - Maps `acte_id`, `titol`, the start and end dates, a schedule from `dies`, the start time and `durada`, the price (only `Gratuït` → free), a single `public` value as the category (so the audience rules apply), and `acte_url` (only on bibliotecavirtual.diba.cat) as the link. Contact fields are never read.
 - **Credit:** "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)", linking to the dataset page on dadesobertes.diba.cat.
 - **On 2026-11-29** a live run found 6 upcoming workshops at 3 libraries.
+
+**Province of Barcelona (2026-11-29):** the same adapter now covers every comarca with a municipal library, as area sections: Alt Penedès, Anoia, Bages, Baix Llobregat, Barcelonès, Berguedà, Maresme, Moianès, Osona, Vallès Occidental and Vallès Oriental (plus the Garraf). The libraries come from the Diputació's library points (`https://do.diba.cat/api/dataset/biblioteques/format/json`, 238 on 2026-11-29), generated into `data/centres/es/<comarca>.json`; each official link was checked on the Biblioteca Virtual one by one. Contact phones are taken only when the record has a real number (some say "XXX XXX XXX"). One library (`biblioteca448834578`) has no coordinates in the source and has no map marker. Barcelona (42 libraries, 13 already from the city agenda), El Prat de Llobregat (1) and Sabadell (7) are left out for now; see [ADR 0014](adr/0014-area-sections.md). On 2026-11-29 the province had about 240 upcoming workshops or courses at 72 libraries.
 
 ### Other cities — reviewed 2026-11-13
 
