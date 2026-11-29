@@ -332,7 +332,7 @@ async function setup() {
       dibaSources.find((s) => s.venue === 'biblioteca424040')!,
       '2026-11-29',
     )[0]!;
-    for (const [index, source] of dibaSources.entries()) {
+    for (const source of dibaSources) {
       const record = {
         ...cardona,
         startDate: '2099-01-01',
@@ -347,7 +347,8 @@ async function setup() {
               ? record
               : {
                   ...record,
-                  externalId: `agendabiblioteques9990${index}`,
+                  // Stable per library, so reseeding never adds a second course.
+                  externalId: `agendabiblioteques9${source.venue!.replace('biblioteca', '')}`,
                   title: `TEST workshop ${source.institution.name}`,
                   officialUrl: source.institution.url,
                 },

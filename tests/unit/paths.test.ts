@@ -37,12 +37,23 @@ it('puts courses and centres under the city id in every locale', () => {
 
 it('lists the cities with an approved source; no city id is a fixed section', () => {
   expect(sourceCities().map((city) => city.id)).toEqual([
+    'alt-penedes',
+    'anoia',
+    'bages',
+    'baix-llobregat',
     'barcelona',
+    'barcelones',
+    'bergueda',
     'el-prat-de-llobregat',
     'garraf',
     'girona',
     'madrid',
     'malaga',
+    'maresme',
+    'moianes',
+    'osona',
+    'valles-occidental',
+    'valles-oriental',
     'zaragoza',
   ]);
   // Every fixed section's localized segment is reserved.

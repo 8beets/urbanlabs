@@ -1,0 +1,34 @@
+[
+  {
+    "id": "bib-moia-municipal-1-d-octubre",
+    "slug": "biblioteca-municipal-1-d-octubre-moia",
+    "name": "Biblioteca Municipal 1 d'octubre (Moià)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/moia-biblioteca-municipal-1-d-octubre",
+    "address": "Carrer Sant Josep, 12, 08180 Moià",
+    "country": "ES",
+    "city": "Moià",
+    "cityId": "moianes",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 300 674",
+      "email": "b.moia@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423428/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.811867,
+        "longitude": 2.095727,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423428/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423428",
+      "municipalityCode": "08138",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  }
+]

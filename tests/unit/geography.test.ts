@@ -82,10 +82,10 @@ describe('geographic filters', () => {
     );
     expect(cityLabel({ id: 'oviedo', name: 'Oviedo' }, 'ca')).toBe('Oviedo');
     expect(coveredCities('es')).toBe(
-      'Barcelona, El Prat de Llobregat, Garraf (comarca), Girona, Madrid, Málaga y Zaragoza',
+      'Barcelona, El Prat de Llobregat, Girona, Madrid, Málaga, Zaragoza y 12 comarcas',
     );
     expect(coveredCities('ca')).toBe(
-      'Barcelona, El Prat de Llobregat, Garraf (comarca), Girona, Madrid, Màlaga i Saragossa',
+      'Barcelona, El Prat de Llobregat, Girona, Madrid, Màlaga, Saragossa i 12 comarques',
     );
   });
   it('lists every centre city with its region and country', () => {
