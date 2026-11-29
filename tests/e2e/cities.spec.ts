@@ -12,6 +12,7 @@ test('the course and centre menus list the cities and work without JavaScript', 
   await expect(courses.getByRole('link')).toHaveText([
     'Barcelona',
     'El Prat de Llobregat',
+    'Garraf (comarca)',
     'Girona',
     'Madrid',
     'Málaga',
@@ -41,7 +42,7 @@ test('city lists, city pages and topic pages link into each city', async ({
   page,
 }) => {
   await page.goto('/es/cursos');
-  await expect(page.locator('.city-list a')).toHaveCount(6);
+  await expect(page.locator('.city-list a')).toHaveCount(7);
   await page.locator('.city-list a', { hasText: 'Zaragoza' }).click();
   await expect(page).toHaveURL(/\/es\/zaragoza\/cursos$/);
   await page.goto('/es/zaragoza');

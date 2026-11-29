@@ -1,6 +1,6 @@
 ---
 import { m } from '../paraglide/messages.js';
-import { cityLabel } from '../i18n/geography';
+import { sectionLabel } from '../i18n/geography';
 import { alertPath, citiesCoursesPath, localizedPaths } from '../i18n/paths';
 import { categoryLabel, type Locale } from '../i18n/ui';
 import type { SignupPageData } from '../lib/alerts/page';
@@ -86,7 +86,7 @@ const query = Astro.request.method === 'GET' ? Astro.url.search : '';
               </option>
               {data.cities.map((city) => (
                 <option value={city.id} selected={values.city === city.id}>
-                  {cityLabel(city, locale)}
+                  {sectionLabel(city, locale)}
                 </option>
               ))}
             </select>

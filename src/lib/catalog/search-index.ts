@@ -27,7 +27,7 @@ export type { DetailChunk, OfficialSource, SearchIndex };
 // file. Centre names and slugs are listed once. `decodeIndexes` and `withDetails` turn
 // the files back into ordinary course listings.
 
-export const SEARCH_INDEX_VERSION = 5;
+export const SEARCH_INDEX_VERSION = 6;
 export const DETAIL_CHUNK_SIZE = 100;
 export const liveIndexPath = (city: string) => `/search/${city}/live.json`;
 export const archiveIndexPath = (city: string) =>
@@ -62,7 +62,7 @@ export function buildSearchIndexes(
       .filter((edition) => !isLive(edition, today))
       .toSorted(compareArchive),
   ];
-  const institutions: [string, string, string, string][] = [];
+  const institutions: [string, string, string, string, string][] = [];
   const institutionIndex = new Map<string, number>();
   const encode = (edition: CourseListing, position: number): EncodedEdition => {
     let institution = institutionIndex.get(edition.institution_id);
@@ -74,6 +74,7 @@ export function buildSearchIndexes(
         edition.institution,
         edition.institution_slug,
         edition.city_id,
+        edition.municipality ?? '',
       ]);
     }
     return [
@@ -150,7 +151,13 @@ function decode(
   ]: EncodedEdition,
   institutions: SearchIndex['institutions'],
 ): CourseListing {
-  const [id, name, slug, city] = institutions[institution] ?? ['', '', '', ''];
+  const [id, name, slug, city, municipality] = institutions[institution] ?? [
+    '',
+    '',
+    '',
+    '',
+    '',
+  ];
   return {
     id: String(position).padStart(ID_WIDTH, '0'),
     title,
@@ -159,6 +166,7 @@ function decode(
     institution_id: id,
     institution_slug: slug,
     city_id: city,
+    municipality: municipality || null,
     start_date: startDate,
     end_date: endDate,
     price_cents: price,

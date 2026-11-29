@@ -1,5 +1,6 @@
 import { centres } from '../centres/registry';
 import { toSourceConfig } from '../centres/schema';
+import { geographyCity } from '../locations/registry';
 import type { SourceConfig } from '../ingestion/types';
 
 // Approved sources are generated from the centre registry (data/centres/*.json).
@@ -24,10 +25,13 @@ export function getSource(sourceId: string): SourceConfig {
  * bundled registry so pages rendered on the Worker (alerts, 404) can list them too.
  */
 export function sourceCities(): { id: string; name: string }[] {
+  // An area section (a comarca) is named after the area, not a centre's municipality.
   const cities = new Map(
     sources.map((source) => [
       source.institution.cityId,
-      source.institution.city,
+      geographyCity(source.institution.cityId)?.kind === 'area'
+        ? geographyCity(source.institution.cityId)!.names.es
+        : source.institution.city,
     ]),
   );
   return [...cities]

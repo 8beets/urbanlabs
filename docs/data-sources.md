@@ -423,7 +423,24 @@ https://ajuntament.barcelona.cat/casalsdebarri/ca
 
 **Town-council courses:** web searches on 2026-11-25 found no online course catalogue or registration platform for Vilanova i la Geltrú, Sitges, Sant Pere de Ribes, Cubelles, Canyelles or Olivella. Only PDF leaflets and fee notices in the provincial gazette (BOP) came up. Each town's website still needs a direct review, including its robots.txt.
 
-**Status:** no adapter implemented.
+**Status (2026-11-29, issue #152):** the library agenda is ingested for the Garraf.
+
+- **Section:** the Garraf is an area section, `/es/garraf/…` ([ADR 0014](adr/0014-area-sections.md)), with one centre per library in `data/centres/es/garraf.json`. Cards show each library's municipality.
+- **Libraries:** the seven in the dataset, as `rel_punt`:
+  - Cubelles: Mn. Joan Avinyó (`biblioteca373323967`)
+  - Sant Pere de Ribes: Josep Pla (`biblioteca423056`), Manuel de Pedrolo (`biblioteca423580`)
+  - Sitges: Santiago Rusiñol (`biblioteca423136`), Josep Roig i Raventós (`biblioteca423660`)
+  - Vilanova i la Geltrú: Joan Oliva i Milà (`biblioteca423980`), Armand Cardona Torrandell (`biblioteca424040`)
+
+  Canyelles and Olivella have no library events in the dataset. The 100 Vilanova events without a library (`rel_punt` empty) are not imported.
+
+- **Centre details:** addresses, coordinates, phones and emails come from each library's point record (`https://do.diba.cat/api/tipus/punt/camp-punt_id/<id>/format/json`). Official links are the library's page on the Biblioteca Virtual (`https://bibliotecavirtual.diba.cat/ca/<municipality>-biblioteca-<name>`, all seven checked on 2026-11-29; robots.txt there allows everything), because the records' `url_general` is malformed for one library and shared by both Vilanova libraries.
+- **Adapter (`diba-biblioteques`):**
+  - Reads `/camp-rel_municipis/<INE>/pag-ini/…/pag-fi/…` in pages of 1,000 events, one municipality at a time, shared by its libraries, 10 seconds apart; robots.txt is re-checked on every run.
+  - Keeps `tipus` `Taller` or `Curs` events of the library that have not ended.
+  - Maps `acte_id`, `titol`, the start and end dates, a schedule from `dies`, the start time and `durada`, the price (only `Gratuït` → free), a single `public` value as the category (so the audience rules apply), and `acte_url` (only on bibliotecavirtual.diba.cat) as the link. Contact fields are never read.
+- **Credit:** "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)", linking to the dataset page on dadesobertes.diba.cat.
+- **On 2026-11-29** a live run found 6 upcoming workshops at 3 libraries.
 
 ### Other cities — reviewed 2026-11-13
 

@@ -7,7 +7,7 @@ import {
   courseSearchPath,
   localizedPaths,
 } from '../i18n/paths';
-import { cityLabel } from '../i18n/geography';
+import { sectionLabel } from '../i18n/geography';
 import { type Locale } from '../i18n/ui';
 import type { CityPage } from '../lib/catalog/pages';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -28,7 +28,7 @@ const intro = courses
 const listPath = courses ? citiesCoursesPath : citiesCentresPath;
 const cityPath = courses ? courseSearchPath : centreDirectoryPath;
 const sorted = cities
-  .map((page) => ({ ...page, label: cityLabel(page.city, locale) }))
+  .map((page) => ({ ...page, label: sectionLabel(page.city, locale) }))
   .sort((a, b) => a.label.localeCompare(b.label, locale));
 ---
 
