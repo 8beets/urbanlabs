@@ -20,6 +20,16 @@ const geographySchema = z
         country,
         region: id,
         names,
+        /**
+         * "area": a comarca grouping small municipalities into one section
+         * (docs/adr/0014-area-sections.md); its centres keep their own municipality.
+         */
+        kind: z.enum(['city', 'area']).default('city'),
+        /** An area's municipalities (INE code and name), each centre's `city`. */
+        municipalities: z
+          .array(z.strictObject({ ine: z.string().regex(/^\d{5}$/), name }))
+          .min(1)
+          .optional(),
         /** Attribution the city's data licence asks for, shown in the footer. */
         dataCredit: z
           .strictObject({ url: z.url({ protocol: /^https$/ }), names })
@@ -46,6 +56,12 @@ const geographySchema = z
     for (const city of geo.cities)
       if (regions.get(city.region) !== city.country)
         ctx.addIssue({ code: 'custom', message: `Unknown region: ${city.id}` });
+    for (const city of geo.cities)
+      if ((city.kind === 'area') !== Boolean(city.municipalities))
+        ctx.addIssue({
+          code: 'custom',
+          message: `Only an area lists municipalities: ${city.id}`,
+        });
   });
 
 // Fail at import time, like the centre registry.

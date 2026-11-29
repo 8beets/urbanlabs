@@ -278,7 +278,10 @@
     "ART I EXPRESSIÓ",
     "FAMILIAR",
     "INFANTIL",
-    "TALLERS EN FAMILIA"
+    "TALLERS EN FAMILIA",
+    "Adults",
+    "Tots els públics",
+    "Nadons"
   ],
   "audiences": {
     "families": [
@@ -297,7 +300,8 @@
       "Nadons (0-3 anys)",
       "ACTIVITATS EN FAMÍLIA",
       "FAMILIAR",
-      "TALLERS EN FAMILIA"
+      "TALLERS EN FAMILIA",
+      "Nadons"
     ],
     "infants-i-joves": [
       "Infants",

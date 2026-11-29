@@ -1,4 +1,5 @@
 import { sources } from '../sources';
+import { areaMunicipalities } from '../centres/registry';
 import { alertsAdvertised } from '../alerts/page';
 import type { AlertOptions } from '../alerts/options';
 import { defaultFilters, discover, type DiscoveryPageData } from './discovery';
@@ -27,8 +28,25 @@ import type {
 // Build-time page data. Everything is computed from one snapshot at its own date, so
 // all pages and the search index of a build agree with each other.
 
+// Editions of centres in an area section carry their municipality for the card badge.
+const withMunicipalities = new WeakMap<Snapshot, Snapshot>();
+function areaSnapshot(snapshot: Snapshot): Snapshot {
+  let enriched = withMunicipalities.get(snapshot);
+  if (!enriched) {
+    enriched = {
+      ...snapshot,
+      editions: snapshot.editions.map((edition) => {
+        const municipality = areaMunicipalities.get(edition.institution_id);
+        return municipality ? { ...edition, municipality } : edition;
+      }),
+    };
+    withMunicipalities.set(snapshot, enriched);
+  }
+  return enriched;
+}
+
 function context() {
-  const snapshot = loadSnapshot();
+  const snapshot = areaSnapshot(loadSnapshot());
   return { snapshot, today: catalogToday(snapshot, buildDate(snapshot)) };
 }
 

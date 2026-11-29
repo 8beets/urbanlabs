@@ -225,6 +225,24 @@ const barcelonaAgendaRegistrationSchema = z.strictObject({
   mayBeEmpty: z.boolean().optional(),
 });
 
+// The Diputació de Barcelona's library agenda: one open dataset on do.diba.cat
+// (actesbiblioteques_ca, fixed in the adapter) for every municipal library in the
+// province; each event names its library by `rel_punt`.
+export const DIBA_ORIGIN = 'https://do.diba.cat';
+const dibaLibrariesRegistrationSchema = z.strictObject({
+  platform: z.literal('diba-biblioteques'),
+  origin: z.literal(DIBA_ORIGIN),
+  // The library's point id in the Diputació's data, e.g. "biblioteca423980".
+  pointId: z.string().regex(/^biblioteca\d{3,15}$/),
+  // The municipality's INE code; the adapter reads the agenda one municipality at a time.
+  municipalityCode: z.string().regex(/^\d{5}$/),
+  verifiedAt: z.iso.date(),
+  // Reviewed policy: robots.txt disallows only /uploads/ and asks for a 10-second
+  // crawl delay, which the adapter applies; it re-checks the path on every run.
+  robotsTxt: z.literal('allows-requested-paths'),
+  mayBeEmpty: z.boolean().optional(),
+});
+
 // Add new platforms as further members of this union, each with its own adapter
 // (src/lib/ingestion/adapters) and a case in toSourceConfig.
 export const registrationSchema = z.discriminatedUnion('platform', [
@@ -240,6 +258,7 @@ export const registrationSchema = z.discriminatedUnion('platform', [
   reusRegistrationSchema,
   malagaRegistrationSchema,
   barcelonaAgendaRegistrationSchema,
+  dibaLibrariesRegistrationSchema,
 ]);
 
 export const centreSchema = z.strictObject({
@@ -281,7 +300,13 @@ function platformSource(
   registration: Centre['registration'],
 ): Pick<
   SourceConfig,
-  'name' | 'listingUrl' | 'centreCode' | 'venue' | 'venues' | 'codePrefix'
+  | 'name'
+  | 'listingUrl'
+  | 'centreCode'
+  | 'venue'
+  | 'venues'
+  | 'codePrefix'
+  | 'municipalityCode'
 > {
   switch (registration.platform) {
     case 'miram':
@@ -368,6 +393,15 @@ function platformSource(
         // city's yearly agenda CSV and keeps this venue's rows.
         listingUrl: centre.officialUrl,
         centreCode: registration.placeId,
+      };
+    case 'diba-biblioteques':
+      return {
+        name: `${centre.name} · Xarxa de Biblioteques Municipals`,
+        // The library's page on the Biblioteca Virtual (listing URLs are unique); the
+        // adapter reads its municipality's agenda and keeps this library's events.
+        listingUrl: centre.officialUrl,
+        venue: registration.pointId,
+        municipalityCode: registration.municipalityCode,
       };
     case 'barcelona-agenda':
       return {
