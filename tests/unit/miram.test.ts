@@ -384,6 +384,31 @@ describe('bounded fetching', () => {
     expect(requests.some((request) => request.includes('p=1'))).toBe(true);
     expect(requests.some((request) => request.includes('p=0'))).toBe(false);
   });
+  it('skips an empty category page but not an empty centre listing', async () => {
+    // Can Basté's "ALTRES" category, linked from its listing with no activities
+    // (live 2026-11-29; it failed scheduled ingestion #60).
+    const emptyCategory = readFixture('miram-can-baste-empty-category.html');
+    const categoryUrl = `${santAndreu.listingUrl}&f=14`;
+    expect(() => parseMiramPage(emptyCategory, categoryUrl)).toThrow('Empty');
+    const root = `${fixture}<a class="card" href="${categoryUrl}">ALTRES</a>`;
+    const { options, requests } = fakeSource(({ pathname, searchParams }) =>
+      pathname === '/robots.txt'
+        ? null
+        : searchParams.get('f') === '14'
+          ? emptyCategory
+          : root,
+    );
+    const records = await createMiramAdapter(options).fetchRecords(santAndreu);
+    expect(records.length).toBeGreaterThan(0);
+    expect(requests.some((request) => request.includes('f=14'))).toBe(true);
+    // The centre's own listing (no category) may still not be empty.
+    const { options: onlyEmpty } = fakeSource(({ pathname }) =>
+      pathname === '/robots.txt' ? null : emptyCategory,
+    );
+    await expect(
+      createMiramAdapter(onlyEmpty).fetchRecords(santAndreu),
+    ).rejects.toThrow('Empty Miram listing');
+  });
   it('stops an endless pagination chain at the explicit page bound', async () => {
     let calls = 0;
     const adapter = createMiramAdapter({
