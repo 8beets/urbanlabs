@@ -106,6 +106,15 @@ const title = m.cityCoursesTitle({ city: name }, { locale });
           alerts,
         })}
       />
+      {/*
+        With a query, the prerendered cards are the unfiltered results, hidden until the
+        search script renders the filtered ones. Remove them so nothing (a screen reader,
+        a test locator) can read stale cards meanwhile. Without JavaScript they stay.
+      */}
+      <script is:inline>
+        if (location.search)
+          document.querySelector('[data-discovery-results]')?.replaceChildren();
+      </script>
     </div>
   </div>
   <p class="archive-link">

@@ -220,12 +220,32 @@ export function createMiramAdapter(options: FetchOptions = {}): SourceAdapter {
         if (visited.size >= 120)
           throw new Error('Miram pagination exceeded 120-page limit');
         visited.add(url);
+        // A category page (`f=`) linked from the centre's listing can have no
+        // activities at the moment (Can Basté's "ALTRES" and "ESPAI FOTOGRÀFIC",
+        // November 2026). It still has to be a well-formed listing; the centre's own
+        // listing may not be empty, and a centre without any record fails below.
+        const category = new URL(url).searchParams.has('f');
         const page = parseMiramPage(
           (await get(url))!,
           url,
-          source.mayBeEmpty,
+          source.mayBeEmpty || category,
           source.venues,
         );
+        if (
+          category &&
+          !page.records.length &&
+          !page.links.length &&
+          !page.unpublishedPreviews &&
+          !page.fullWithoutId &&
+          !page.otherVenues
+        )
+          console.info(
+            JSON.stringify({
+              event: 'ingestion_empty_category_skipped',
+              source: source.id,
+              page: url,
+            }),
+          );
         if (page.unpublishedPreviews)
           console.info(
             JSON.stringify({
