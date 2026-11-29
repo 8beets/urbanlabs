@@ -12,7 +12,8 @@ test('the footer links to the project page, which lists sources per city', async
     'Sobre el proyecto',
   );
   const sources = page.locator('.about-sources li');
-  await expect(sources.filter({ hasText: 'Barcelona' })).toHaveCount(1);
+  // "Diputació de Barcelona" credits the Garraf too, so match the city at the start.
+  await expect(sources.filter({ hasText: /^\s*Barcelona\b/ })).toHaveCount(1);
   // Cities whose licence asks for it carry the attribution and terms link.
   const zaragoza = sources.filter({ hasText: 'Zaragoza' });
   await expect(zaragoza).toContainText('Ayuntamiento de Zaragoza');

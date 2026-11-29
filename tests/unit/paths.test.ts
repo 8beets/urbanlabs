@@ -39,6 +39,7 @@ it('lists the cities with an approved source; no city id is a fixed section', ()
   expect(sourceCities().map((city) => city.id)).toEqual([
     'barcelona',
     'el-prat-de-llobregat',
+    'garraf',
     'girona',
     'madrid',
     'malaga',

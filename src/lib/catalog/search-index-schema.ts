@@ -47,9 +47,9 @@ export const searchIndexSchema = z.object({
   geography: geographySchema,
   locations: z.array(locationSchema),
   sources: z.array(officialSourceSchema),
-  // id, name, slug, city id
+  // id, name, slug, city id, municipality (only in an area section, else '')
   institutions: z.array(
-    z.tuple([z.string(), z.string(), z.string(), z.string()]),
+    z.tuple([z.string(), z.string(), z.string(), z.string(), z.string()]),
   ),
   editions: z.array(encodedEdition),
 });

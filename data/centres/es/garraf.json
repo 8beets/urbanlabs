@@ -1,0 +1,226 @@
+[
+  {
+    "id": "bib-grf-mn-joan-avinyo",
+    "slug": "biblioteca-mn-joan-avinyo-cubelles",
+    "name": "Biblioteca Mn. Joan Avinyó (Cubelles)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/cubelles-biblioteca-mn-joan-avinyo",
+    "address": "c. de la Ciutat de Barcelona, 57 / c. Verge de Montserrat, 49, 08880 Cubelles",
+    "country": "ES",
+    "city": "Cubelles",
+    "cityId": "garraf",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 952 387",
+      "email": "b.cubelles@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca373323967/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.207025,
+        "longitude": 1.6793795,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca373323967/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca373323967",
+      "municipalityCode": "08074",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-grf-josep-pla",
+    "slug": "biblioteca-josep-pla-sant-pere-de-ribes",
+    "name": "Biblioteca Josep Pla (Sant Pere de Ribes)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-pere-de-ribes-biblioteca-josep-pla",
+    "address": "Carrer d'Antoni Gaudí, 1, 08812 Sant Pere de Ribes",
+    "country": "ES",
+    "city": "Sant Pere de Ribes",
+    "cityId": "garraf",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 965 725",
+      "email": "b.st.pereribes.jp@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423056/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.229136,
+        "longitude": 1.742451,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423056/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423056",
+      "municipalityCode": "08231",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-grf-manuel-de-pedrolo",
+    "slug": "biblioteca-manuel-de-pedrolo-sant-pere-de-ribes",
+    "name": "Biblioteca Manuel de Pedrolo (Sant Pere de Ribes)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-pere-de-ribes-biblioteca-manuel-de-pedrolo",
+    "address": "Plaça de la Poeta Maria Mercè Marçal, 1, 08810 Sant Pere de Ribes",
+    "country": "ES",
+    "city": "Sant Pere de Ribes",
+    "cityId": "garraf",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 964 020",
+      "email": "b.st.pereribes.mp@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423580/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.258872,
+        "longitude": 1.772801,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423580/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423580",
+      "municipalityCode": "08231",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-grf-josep-roig-i-raventos",
+    "slug": "biblioteca-josep-roig-i-raventos-sitges",
+    "name": "Biblioteca Josep Roig i Raventós (Sitges)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sitges-biblioteca-josep-roig-i-raventos",
+    "address": "Plaça Catalunya, 1, 08870 Sitges",
+    "country": "ES",
+    "city": "Sitges",
+    "cityId": "garraf",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 948 486",
+      "email": "b.sitges.jrr@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423660/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.241158,
+        "longitude": 1.810898,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423660/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423660",
+      "municipalityCode": "08270",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-grf-santiago-rusinol",
+    "slug": "biblioteca-santiago-rusinol-sitges",
+    "name": "Biblioteca Santiago Rusiñol (Sitges)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sitges-biblioteca-santiago-rusinol",
+    "address": "Plaça de l'Ajuntament, 13, 08870 Sitges",
+    "country": "ES",
+    "city": "Sitges",
+    "cityId": "garraf",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 941 149",
+      "email": "b.sitges.sr@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423136/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.237185,
+        "longitude": 1.805886,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423136/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423136",
+      "municipalityCode": "08270",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-grf-armand-cardona-torrandell",
+    "slug": "biblioteca-armand-cardona-torrandell-vilanova-i-la-geltru",
+    "name": "Biblioteca Armand Cardona Torrandell (Vilanova i la Geltrú)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/vilanova-i-la-geltru-biblioteca-armand-cardona-torrandell",
+    "address": "Carrer Menéndez y Pelayo, 15-17, 08800 Vilanova i la Geltrú",
+    "country": "ES",
+    "city": "Vilanova i la Geltrú",
+    "cityId": "garraf",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 159 121",
+      "email": "b.vilanovag.act@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424040/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.2214,
+        "longitude": 1.714756,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424040/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424040",
+      "municipalityCode": "08307",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-grf-joan-oliva-i-mila",
+    "slug": "biblioteca-joan-oliva-i-mila-vilanova-i-la-geltru",
+    "name": "Biblioteca Joan Oliva i Milà (Vilanova i la Geltrú)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/vilanova-i-la-geltru-biblioteca-joan-oliva-i-mila",
+    "address": "Plaça de la Vila, 13, 08800 Vilanova i la Geltrú",
+    "country": "ES",
+    "city": "Vilanova i la Geltrú",
+    "cityId": "garraf",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 932 039",
+      "email": "b.vilanovag.jo@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423980/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.224087,
+        "longitude": 1.725537,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423980/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423980",
+      "municipalityCode": "08307",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  }
+]

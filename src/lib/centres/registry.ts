@@ -4,6 +4,7 @@ import esAlicante from '../../../data/centres/es/alicante.json' with { type: 'js
 import esTarragona from '../../../data/centres/es/tarragona.json' with { type: 'json' };
 import esBarcelona from '../../../data/centres/es/barcelona.json' with { type: 'json' };
 import esZaragoza from '../../../data/centres/es/zaragoza.json' with { type: 'json' };
+import esGarraf from '../../../data/centres/es/garraf.json' with { type: 'json' };
 import esGirona from '../../../data/centres/es/girona.json' with { type: 'json' };
 import esElPrat from '../../../data/centres/es/el-prat-de-llobregat.json' with { type: 'json' };
 import esMadrid from '../../../data/centres/es/madrid.json' with { type: 'json' };
@@ -22,6 +23,7 @@ export const centreFiles: Record<string, unknown[]> = {
   'es/alicante': esAlicante,
   'es/barcelona': esBarcelona,
   'es/el-prat-de-llobregat': esElPrat,
+  'es/garraf': esGarraf,
   'es/girona': esGirona,
   'es/madrid': esMadrid,
   'es/malaga': esMalaga,
@@ -60,11 +62,28 @@ unique(
   'listing URL',
 );
 
-for (const centre of centres)
-  if (geographyCity(centre.cityId)?.country !== centre.country)
+for (const centre of centres) {
+  const section = geographyCity(centre.cityId);
+  if (section?.country !== centre.country)
     throw new Error(
       `Centre ${centre.id} is in ${centre.country}/${centre.cityId}, which data/geography.json does not list`,
     );
+  // A centre in an area (a comarca section) names one of the area's municipalities.
+  if (
+    section.municipalities &&
+    !section.municipalities.some((town) => town.name === centre.city)
+  )
+    throw new Error(
+      `Centre ${centre.id} is not in a municipality of ${centre.cityId}`,
+    );
+}
+
+/** The municipality of each centre in an area section, by centre id. */
+export const areaMunicipalities: ReadonlyMap<string, string> = new Map(
+  centres
+    .filter((centre) => geographyCity(centre.cityId)?.kind === 'area')
+    .map((centre) => [centre.id, centre.city]),
+);
 
 export const centreProfiles: Record<string, CentreProfile> = Object.fromEntries(
   centres.map((c) => [c.id, { slug: c.slug, ...c.profile }]),
