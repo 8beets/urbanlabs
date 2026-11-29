@@ -1,1 +1,385 @@
-[]
+[
+  {
+    "id": "bib-badalona-can-casacuberta",
+    "slug": "biblioteca-can-casacuberta-badalona",
+    "name": "Biblioteca Can Casacuberta (Badalona)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/badalona-biblioteca-can-casacuberta",
+    "address": "Carrer Mossèn Anton, 40-48, 08912 Badalona",
+    "country": "ES",
+    "city": "Badalona",
+    "cityId": "barcelones",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "934 643 400",
+      "email": "b.badalona.cc@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422652/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.445189,
+        "longitude": 2.246779,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422652/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422652",
+      "municipalityCode": "08015",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-badalona-canyado-i-casagemes-joan-argente",
+    "slug": "biblioteca-canyado-i-casagemes-joan-argente-badalona",
+    "name": "Biblioteca Canyadó i Casagemes – Joan Argenté (Badalona)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/badalona-biblioteca-canyado-i-casagemes-joan-argente",
+    "address": "Carrer Jacinto Benavente, 3, 08911 Badalona",
+    "country": "ES",
+    "city": "Badalona",
+    "cityId": "barcelones",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "934 614 789",
+      "email": "b.badalona.ca@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca29806149/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.4563831,
+        "longitude": 2.2572337,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca29806149/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca29806149",
+      "municipalityCode": "08015",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-badalona-llefia-xavier-soto",
+    "slug": "biblioteca-llefia-xavier-soto-badalona",
+    "name": "Biblioteca Llefià - Xavier Soto (Badalona)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/badalona-biblioteca-llefia-xavier-soto",
+    "address": "Carrer Planeta Mart, 2-10, 08914 Badalona",
+    "country": "ES",
+    "city": "Badalona",
+    "cityId": "barcelones",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "933 832 970",
+      "email": "b.badalona.lle@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423984/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.444368,
+        "longitude": 2.219642,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423984/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423984",
+      "municipalityCode": "08015",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-badalona-lloreda",
+    "slug": "biblioteca-lloreda-badalona",
+    "name": "Biblioteca Lloreda (Badalona)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/badalona-biblioteca-lloreda",
+    "address": "Avinguda de Catalunya, 56-62, baixos, 08917 Badalona",
+    "country": "ES",
+    "city": "Badalona",
+    "cityId": "barcelones",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "933 873 175",
+      "email": "b.badalona.llo@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422660/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.449668,
+        "longitude": 2.229659,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422660/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422660",
+      "municipalityCode": "08015",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-badalona-pomar",
+    "slug": "biblioteca-pomar-badalona",
+    "name": "Biblioteca Pomar (Badalona)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/badalona-biblioteca-pomar",
+    "address": "Avinguda Primer de maig, s/n, 08915 Badalona",
+    "country": "ES",
+    "city": "Badalona",
+    "cityId": "barcelones",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "933 953 507",
+      "email": "b.badalona.p@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca71512214/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.465251,
+        "longitude": 2.249752,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca71512214/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca71512214",
+      "municipalityCode": "08015",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-badalona-sant-roc",
+    "slug": "biblioteca-sant-roc-badalona",
+    "name": "Biblioteca Sant Roc (Badalona)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/badalona-biblioteca-sant-roc",
+    "address": "Avinguda del Congrés Eucarístic, s/n, 08918 Badalona",
+    "country": "ES",
+    "city": "Badalona",
+    "cityId": "barcelones",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "934 601 257",
+      "email": "b.badalona.sr@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422668/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.43648,
+        "longitude": 2.22914,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422668/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422668",
+      "municipalityCode": "08015",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-adria-de-besos-biblioteca",
+    "slug": "biblioteca-sant-adria-de-besos",
+    "name": "Biblioteca (Sant Adrià de Besòs)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-adria-de-besos-biblioteca",
+    "address": "Plaça Guillermo Vidaña i Haro, s/n, 08930 Sant Adrià de Besòs",
+    "country": "ES",
+    "city": "Sant Adrià de Besòs",
+    "cityId": "barcelones",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "934 621 479",
+      "email": "b.st.adriab@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423000/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.431699,
+        "longitude": 2.215043,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423000/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423000",
+      "municipalityCode": "08194",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-adria-de-besos-font-de-la-mina",
+    "slug": "biblioteca-font-de-la-mina-sant-adria-de-besos",
+    "name": "Biblioteca Font de la Mina (Sant Adrià de Besòs)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-adria-de-besos-biblioteca-font-de-la-mina",
+    "address": "Carrer Ponent, 21-25, 08930 Sant Adrià de Besòs",
+    "country": "ES",
+    "city": "Sant Adrià de Besòs",
+    "cityId": "barcelones",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "934 621 541",
+      "email": "b.st.adriab.fm@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424244/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.420944,
+        "longitude": 2.22074,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424244/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424244",
+      "municipalityCode": "08194",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-santa-coloma-de-gramenet-can-peixauet",
+    "slug": "biblioteca-can-peixauet-santa-coloma-de-gramenet",
+    "name": "Biblioteca Can Peixauet (Santa Coloma de Gramenet)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/santa-coloma-de-gramenet-biblioteca-can-peixauet",
+    "address": "Avinguda de la Generalitat, 98, 08923 Santa Coloma de Gramenet",
+    "country": "ES",
+    "city": "Santa Coloma de Gramenet",
+    "cityId": "barcelones",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "934 665 270",
+      "email": "b.sta.colomag.cp@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423964/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.444095,
+        "longitude": 2.210084,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423964/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423964",
+      "municipalityCode": "08245",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-santa-coloma-de-gramenet-central",
+    "slug": "biblioteca-central-santa-coloma-de-gramenet",
+    "name": "Biblioteca Central (Santa Coloma de Gramenet)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/santa-coloma-de-gramenet-biblioteca-central",
+    "address": "Jardí de Can Sisteré, s/n, 08921 Santa Coloma de Gramenet",
+    "country": "ES",
+    "city": "Santa Coloma de Gramenet",
+    "cityId": "barcelones",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "934 661 551",
+      "email": "b.sta.colomag.c@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423072/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.453868,
+        "longitude": 2.21014,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423072/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423072",
+      "municipalityCode": "08245",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-santa-coloma-de-gramenet-fondo",
+    "slug": "biblioteca-fondo-santa-coloma-de-gramenet",
+    "name": "Biblioteca Fondo (Santa Coloma de Gramenet)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/santa-coloma-de-gramenet-biblioteca-fondo",
+    "address": "Carrer Massenet, 28-30, 08922 Santa Coloma de Gramenet",
+    "country": "ES",
+    "city": "Santa Coloma de Gramenet",
+    "cityId": "barcelones",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "934 684 612",
+      "email": "b.sta.colomag.f@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca15764433/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.4495427,
+        "longitude": 2.2175883,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca15764433/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca15764433",
+      "municipalityCode": "08245",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-santa-coloma-de-gramenet-singuerlin-salvador-cabre",
+    "slug": "biblioteca-singuerlin-salvador-cabre-santa-coloma-de-gramenet",
+    "name": "Biblioteca Singuerlín - Salvador Cabré (Santa Coloma de Gramenet)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/santa-coloma-de-gramenet-biblioteca-singuerlin-salvador-cabre",
+    "address": "Plaça Sagrada Família, s/n, 08924 Santa Coloma de Gramenet",
+    "country": "ES",
+    "city": "Santa Coloma de Gramenet",
+    "cityId": "barcelones",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "email": "b.sta.colomag.s@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca478114/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.459266,
+        "longitude": 2.205804,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca478114/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca478114",
+      "municipalityCode": "08245",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  }
+]

@@ -42,7 +42,8 @@ const eventSchema = z.object({
   data_fi: localDateTime,
   acte_url: z.string(),
   rel_punt: z.string(),
-  rel_municipis: z.object({ ine: z.string() }),
+  // Empty for mobile-library (bibliobús) events, which match no library here.
+  rel_municipis: z.object({ ine: z.string().optional() }),
   tipus: z.array(z.string()),
   public: z.array(z.string()),
   preu: z.string(),

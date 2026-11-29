@@ -1,1 +1,891 @@
-[]
+[
+  {
+    "id": "bib-alella-ferrer-i-guardia",
+    "slug": "biblioteca-ferrer-i-guardia-alella",
+    "name": "Biblioteca Ferrer i Guàrdia (Alella)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/alella-biblioteca-ferrer-i-guardia",
+    "address": "Carrer Hort de la Rectoria, s/n, 08328 Alella",
+    "country": "ES",
+    "city": "Alella",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935 559 055",
+      "email": "b.alella.fg@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423832/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.493495,
+        "longitude": 2.294737,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423832/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423832",
+      "municipalityCode": "08003",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-arenys-de-mar-pare-fidel-fita",
+    "slug": "biblioteca-pare-fidel-fita-arenys-de-mar",
+    "name": "Biblioteca Pare Fidel Fita (Arenys de Mar)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/arenys-de-mar-biblioteca-pare-fidel-fita",
+    "address": "Carrer Bonaire, 2, 08350 Arenys de Mar",
+    "country": "ES",
+    "city": "Arenys de Mar",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 923 253",
+      "email": "b.arenysma.pff@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422644/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.580109,
+        "longitude": 2.549107,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422644/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422644",
+      "municipalityCode": "08006",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-arenys-de-munt-antonia-torrent-i-martori",
+    "slug": "biblioteca-antonia-torrent-i-martori-arenys-de-munt",
+    "name": "Biblioteca Antònia Torrent i Martori (Arenys de Munt)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/arenys-de-munt-biblioteca-antonia-torrent-i-martori",
+    "address": "Rial Bellsolell, 5, 08358 Arenys de Munt",
+    "country": "ES",
+    "city": "Arenys de Munt",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 938 448",
+      "email": "b.arenysmu.sm@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423240/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.61014,
+        "longitude": 2.54071,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423240/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423240",
+      "municipalityCode": "08007",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-cabrera-de-mar-ilturo",
+    "slug": "biblioteca-ilturo-cabrera-de-mar",
+    "name": "Biblioteca Ilturo (Cabrera de Mar)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/cabrera-de-mar-biblioteca-ilturo",
+    "address": "Carrer Sant Joan, 8, 08349 Cabrera de Mar",
+    "country": "ES",
+    "city": "Cabrera de Mar",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 542 949",
+      "email": "b.cabreram.i@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424284/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.528228,
+        "longitude": 2.392317,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424284/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424284",
+      "municipalityCode": "08029",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-cabrils-biblioteca",
+    "slug": "biblioteca-cabrils",
+    "name": "Biblioteca (Cabrils)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/cabrils-biblioteca",
+    "address": "Carrer Domènec Carles, 21, 08348 Cabrils",
+    "country": "ES",
+    "city": "Cabrils",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 531 186",
+      "email": "b.cabrils@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423948/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.52667,
+        "longitude": 2.366454,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423948/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423948",
+      "municipalityCode": "08030",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-caldes-d-estrac-can-milans",
+    "slug": "biblioteca-can-milans-caldes-d-estrac",
+    "name": "Biblioteca Can Milans (Caldes d'Estrac)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/caldes-d-estrac-biblioteca-can-milans",
+    "address": "Carrer de l'Església, 6, 08393 Caldes d'Estrac",
+    "country": "ES",
+    "city": "Caldes d'Estrac",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 913 025",
+      "email": "b.caldese.cm@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca4000362/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.5722579,
+        "longitude": 2.5268526,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca4000362/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca4000362",
+      "municipalityCode": "08032",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-calella-can-salvador-de-la-placa",
+    "slug": "biblioteca-can-salvador-de-la-placa-calella",
+    "name": "Biblioteca Can Salvador de la Plaça (Calella)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/calella-biblioteca-can-salvador-de-la-placa",
+    "address": "Plaça de l'Ajuntament, 31, 08370 Calella",
+    "country": "ES",
+    "city": "Calella",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 690 386",
+      "email": "b.calella.csp@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423288/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.613415,
+        "longitude": 2.657606,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423288/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423288",
+      "municipalityCode": "08035",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-canet-de-mar-pare-gual-i-pujadas",
+    "slug": "biblioteca-pare-gual-i-pujadas-canet-de-mar",
+    "name": "Biblioteca Pare Gual i Pujadas (Canet de Mar)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/canet-de-mar-biblioteca-pare-gual-i-pujadas",
+    "address": "Riera de Sant Domènec, 1 A, 08360 Canet de Mar",
+    "country": "ES",
+    "city": "Canet de Mar",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 956 037",
+      "email": "b.canet.pgp@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423296/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.588065,
+        "longitude": 2.581794,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423296/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423296",
+      "municipalityCode": "08040",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-dosrius-esteve-albert-i-corp",
+    "slug": "biblioteca-esteve-albert-i-corp-dosrius",
+    "name": "Biblioteca Esteve Albert i Corp (Dosrius)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/dosrius-biblioteca-esteve-albert-i-corp",
+    "address": "Carrer del Torrent d'en Vergés, 3, 08319 Dosrius",
+    "country": "ES",
+    "city": "Dosrius",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "email": "b.dosrius@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca448834578/format/json",
+      "detailsVerifiedAt": "2026-11-29"
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca448834578",
+      "municipalityCode": "08075",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-malgrat-de-mar-la-cooperativa",
+    "slug": "biblioteca-la-cooperativa-malgrat-de-mar",
+    "name": "Biblioteca La Cooperativa (Malgrat de Mar)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/malgrat-de-mar-biblioteca-la-cooperativa",
+    "address": "Carrer Desclapers, 14-18, 08380 Malgrat de Mar",
+    "country": "ES",
+    "city": "Malgrat de Mar",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 619 032",
+      "email": "b.malgrat.lc@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423396/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.646227,
+        "longitude": 2.741411,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423396/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423396",
+      "municipalityCode": "08110",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mataro-antoni-comas",
+    "slug": "biblioteca-antoni-comas-mataro",
+    "name": "Biblioteca Antoni Comas (Mataró)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/mataro-biblioteca-antoni-comas",
+    "address": "Prat de la Riba, 110 (antic Escorxador), 08301 Mataró",
+    "country": "ES",
+    "city": "Mataró",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 022 813",
+      "email": "b.mataro.ac@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca10612308/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.544931,
+        "longitude": 2.452987,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca10612308/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca10612308",
+      "municipalityCode": "08121",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mataro-pompeu-fabra",
+    "slug": "biblioteca-pompeu-fabra-mataro",
+    "name": "Biblioteca Pompeu Fabra (Mataró)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/mataro-biblioteca-pompeu-fabra",
+    "address": "Plaça d'Occitània, s/n, 08302 Mataró",
+    "country": "ES",
+    "city": "Mataró",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 412 920",
+      "email": "b.mataro.pf@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422936/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.538406,
+        "longitude": 2.433594,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422936/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422936",
+      "municipalityCode": "08121",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mataro-popular",
+    "slug": "biblioteca-popular-mataro",
+    "name": "Biblioteca Popular (Mataró)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/mataro-biblioteca-popular",
+    "address": "Carrer d'En Palau, 18, 08301 Mataró",
+    "country": "ES",
+    "city": "Mataró",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 582 483",
+      "email": "b.mataro.p@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca368913687/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.5398165,
+        "longitude": 2.4432878,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca368913687/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca368913687",
+      "municipalityCode": "08121",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-montgat-tirant-lo-blanc",
+    "slug": "biblioteca-tirant-lo-blanc-montgat",
+    "name": "Biblioteca Tirant lo Blanc (Montgat)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/montgat-biblioteca-tirant-lo-blanc",
+    "address": "Ronda dels Països Catalans, s/n., 08390 Montgat",
+    "country": "ES",
+    "city": "Montgat",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "934 690 098",
+      "email": "b.montgat.tb@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424016/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.467469,
+        "longitude": 2.277006,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424016/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424016",
+      "municipalityCode": "08126",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-palafolls-enric-miralles",
+    "slug": "biblioteca-enric-miralles-palafolls",
+    "name": "Biblioteca Enric Miralles (Palafolls)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/palafolls-biblioteca-enric-miralles",
+    "address": "Parc de les Esplanes s/n, 08389 Palafolls Tancat temporalment per afectacions meteorològiques. La @BiblioPalafolls continua tancada per les inundacions, però algunes de les activitats previstes continuen endavant en la mesura del possible, adaptant-nos a la situació.",
+    "country": "ES",
+    "city": "Palafolls",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937657908",
+      "email": "b.palafolls.em@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424168/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.671692,
+        "longitude": 2.751002,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424168/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424168",
+      "municipalityCode": "08155",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-pineda-de-mar-m-serra-i-moret",
+    "slug": "biblioteca-m-serra-i-moret-pineda-de-mar",
+    "name": "Biblioteca M. Serra i Moret (Pineda de Mar)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/pineda-de-mar-biblioteca-m-serra-i-moret",
+    "address": "Carrer del Progrés, 22, 08397 Pineda de Mar",
+    "country": "ES",
+    "city": "Pineda de Mar",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 623 796",
+      "email": "b.pineda.msm@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423484/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.623992,
+        "longitude": 2.694504,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423484/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423484",
+      "municipalityCode": "08163",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-pineda-de-mar-del-poblenou",
+    "slug": "biblioteca-del-poblenou-pineda-de-mar",
+    "name": "Biblioteca del Poblenou (Pineda de Mar)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/pineda-de-mar-biblioteca-del-poblenou",
+    "address": "Passeig d'Europa, 23-25, 08397 Pineda de Mar (accés per la Plaça de la Biblioteca)",
+    "country": "ES",
+    "city": "Pineda de Mar",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 662 016",
+      "email": "b.pineda.p@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423492/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.619408,
+        "longitude": 2.670793,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423492/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423492",
+      "municipalityCode": "08163",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-premia-de-dalt-jaume-perich-i-escala",
+    "slug": "biblioteca-jaume-perich-i-escala-premia-de-dalt",
+    "name": "Biblioteca Jaume Perich i Escala (Premià de Dalt)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/premia-de-dalt-biblioteca-jaume-perich-i-escala",
+    "address": "Riera de Sant Pere, 88, 08338 Premià de Dalt",
+    "country": "ES",
+    "city": "Premià de Dalt",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "936931585",
+      "email": "b.premiad@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424072/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.50486,
+        "longitude": 2.34464,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424072/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424072",
+      "municipalityCode": "08230",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-premia-de-mar-marti-rossello-i-lloveras",
+    "slug": "biblioteca-marti-rossello-i-lloveras-premia-de-mar",
+    "name": "Biblioteca Martí Rosselló i Lloveras (Premià de Mar)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/premia-de-mar-biblioteca-marti-rossello-i-lloveras",
+    "address": "Carretera de Vilassar de Dalt, 100, 08330 Premià de Mar",
+    "country": "ES",
+    "city": "Premià de Mar",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 510 145",
+      "email": "b.premiam@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423856/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.496774,
+        "longitude": 2.359893,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423856/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423856",
+      "municipalityCode": "08172",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-andreu-de-llavaneres-font-i-daniel",
+    "slug": "biblioteca-font-i-daniel-sant-andreu-de-llavaneres",
+    "name": "Biblioteca Font i Daniel (Sant Andreu de Llavaneres)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-andreu-de-llavaneres-biblioteca-font-i-daniel",
+    "address": "Carrer Clòsens, 65, 08392 Sant Andreu de Llavaneres",
+    "country": "ES",
+    "city": "Sant Andreu de Llavaneres",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 926 872",
+      "email": "b.st.andreulla@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423524/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.57469,
+        "longitude": 2.481033,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423524/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423524",
+      "municipalityCode": "08197",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-pol-de-mar-can-coromines",
+    "slug": "biblioteca-can-coromines-sant-pol-de-mar",
+    "name": "Biblioteca Can Coromines (Sant Pol de Mar)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-pol-de-mar-biblioteca-can-coromines",
+    "address": "Carrer Consolat de Mar, 9, 08395 Sant Pol de Mar",
+    "country": "ES",
+    "city": "Sant Pol de Mar",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 604 544",
+      "email": "b.st.pol.cc@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca24865881/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.6011775,
+        "longitude": 2.6231661,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca24865881/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca24865881",
+      "municipalityCode": "08235",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-vicenc-de-montalt-la-muntala",
+    "slug": "biblioteca-la-muntala-sant-vicenc-de-montalt",
+    "name": "Biblioteca La Muntala (Sant Vicenç de Montalt)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-vicenc-de-montalt-biblioteca-la-muntala",
+    "address": "Riera del Gorg, s/n, 08394 Sant Vicenç de Montalt",
+    "country": "ES",
+    "city": "Sant Vicenç de Montalt",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 912 372",
+      "email": "b.st.vicensm@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424024/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.577726,
+        "longitude": 2.512834,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424024/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424024",
+      "municipalityCode": "08264",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-santa-susanna-vall-d-alfata",
+    "slug": "biblioteca-vall-d-alfata-santa-susanna",
+    "name": "Biblioteca Vall d'Alfatà (Santa Susanna)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/santa-susanna-biblioteca-vall-d-alfata",
+    "address": "Rambla dels Països Catalans, 2, 08398 Santa Susanna",
+    "country": "ES",
+    "city": "Santa Susanna",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 679 502",
+      "email": "b.st.susanna@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca17727050/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.63533,
+        "longitude": 2.7059985,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca17727050/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca17727050",
+      "municipalityCode": "08261",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-teia-de-can-llaurador",
+    "slug": "biblioteca-de-can-llaurador-teia",
+    "name": "Biblioteca de Can Llaurador (Teià)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/teia-biblioteca-de-can-llaurador",
+    "address": "Avinguda J. Roca Suárez- Llanos, 40, 08329 Teià",
+    "country": "ES",
+    "city": "Teià",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935 550 104",
+      "email": "b.teia@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424276/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.493763,
+        "longitude": 2.323059,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424276/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424276",
+      "municipalityCode": "08281",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-tiana-can-baratau",
+    "slug": "biblioteca-can-baratau-tiana",
+    "name": "Biblioteca Can Baratau (Tiana)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/tiana-biblioteca-can-baratau",
+    "address": "Carrer Lola Anglada, 10, 08391 Tiana",
+    "country": "ES",
+    "city": "Tiana",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "934 657 741",
+      "email": "b.tiana.cb@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423096/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.483666,
+        "longitude": 2.26917,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423096/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423096",
+      "municipalityCode": "08282",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-tordera-biblioteca",
+    "slug": "biblioteca-tordera",
+    "name": "Biblioteca (Tordera)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/tordera-biblioteca",
+    "address": "Carrer Joan Maragall, 6, 08490 Tordera",
+    "country": "ES",
+    "city": "Tordera",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937642560",
+      "email": "b.tordera@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca236199178/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.6966486,
+        "longitude": 2.6393581,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca236199178/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca236199178",
+      "municipalityCode": "08284",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-vilassar-de-dalt-can-manyer",
+    "slug": "biblioteca-can-manyer-vilassar-de-dalt",
+    "name": "Biblioteca Can Manyer (Vilassar de Dalt)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/vilassar-de-dalt-biblioteca-can-manyer",
+    "address": "Plaça Miquel Martí i Pol, 6, 08339 Vilassar de Dalt",
+    "country": "ES",
+    "city": "Vilassar de Dalt",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 530 952",
+      "email": "b.vilassard.cm@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca29952144/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.51845,
+        "longitude": 2.3589,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca29952144/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca29952144",
+      "municipalityCode": "08214",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-vilassar-de-mar-ernest-lluch-i-martin",
+    "slug": "biblioteca-ernest-lluch-i-martin-vilassar-de-mar",
+    "name": "Biblioteca Ernest Lluch i Martín (Vilassar de Mar)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/vilassar-de-mar-biblioteca-ernest-lluch-i-martin",
+    "address": "Carrer Santa Eulàlia, 66-80, 08340 Vilassar de Mar",
+    "country": "ES",
+    "city": "Vilassar de Mar",
+    "cityId": "maresme",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 506 834",
+      "email": "b.vilassarm.elm@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423868/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.503524,
+        "longitude": 2.385303,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423868/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423868",
+      "municipalityCode": "08219",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  }
+]

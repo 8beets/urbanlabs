@@ -1,1 +1,385 @@
-[]
+[
+  {
+    "id": "bib-aiguafreda-les-escoles-velles",
+    "slug": "biblioteca-les-escoles-velles-aiguafreda",
+    "name": "Biblioteca les Escoles Velles (Aiguafreda)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/aiguafreda-biblioteca-les-escoles-velles",
+    "address": "Carrer Salvador Dachs, 6, 08591 Aiguafreda",
+    "country": "ES",
+    "city": "Aiguafreda",
+    "cityId": "osona",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935 141 207",
+      "email": "b.aiguafreda@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423232/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.76982,
+        "longitude": 2.25261,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423232/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423232",
+      "municipalityCode": "08014",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-centelles-palau-dels-comtes-de-centelles",
+    "slug": "biblioteca-palau-dels-comtes-de-centelles-centelles",
+    "name": "Biblioteca Palau dels Comtes de Centelles (Centelles)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/centelles-biblioteca-palau-dels-comtes-de-centelles",
+    "address": "Palau dels Comtes Plaça Major, 5, 08540 Centelles",
+    "country": "ES",
+    "city": "Centelles",
+    "cityId": "osona",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "email": "b.centelles@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422872/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.79759,
+        "longitude": 2.21916,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422872/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422872",
+      "municipalityCode": "08067",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-manlleu-municipal-de-manlleu-bbva",
+    "slug": "biblioteca-municipal-de-manlleu-bbva-manlleu",
+    "name": "Biblioteca Municipal de Manlleu BBVA (Manlleu)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/manlleu-biblioteca",
+    "address": "C/ del Pont, 16-18, 2a planta, 08560 Manlleu",
+    "country": "ES",
+    "city": "Manlleu",
+    "cityId": "osona",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 511 486",
+      "email": "b.manlleu@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423404/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 42.000645,
+        "longitude": 2.28283,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423404/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423404",
+      "municipalityCode": "08112",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-roda-de-ter-bac-de-roda",
+    "slug": "biblioteca-bac-de-roda-roda-de-ter",
+    "name": "Biblioteca Bac de Roda (Roda de Ter)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/roda-de-ter-biblioteca-bac-de-roda",
+    "address": "Carrer Bac de Roda, 1 bis, 08510 Roda de Ter",
+    "country": "ES",
+    "city": "Roda de Ter",
+    "cityId": "osona",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 540 077",
+      "email": "b.rodadeter.br@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423500/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.983906,
+        "longitude": 2.309628,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423500/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423500",
+      "municipalityCode": "08183",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-hipolit-de-voltrega-marques-de-remisa",
+    "slug": "biblioteca-marques-de-remisa-sant-hipolit-de-voltrega",
+    "name": "Biblioteca Marquès de Remisa (Sant Hipòlit de Voltregà)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-hipolit-de-voltrega-biblioteca-marques-de-remisa",
+    "address": "Carrer de la Vinya, 2, 08512 Sant Hipòlit de Voltregà",
+    "country": "ES",
+    "city": "Sant Hipòlit de Voltregà",
+    "cityId": "osona",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 571 627",
+      "email": "b.st.hipolitv.mr@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423556/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 42.044807,
+        "longitude": 2.275066,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423556/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423556",
+      "municipalityCode": "08215",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-julia-de-vilatorta-anton-carrera",
+    "slug": "biblioteca-anton-carrera-sant-julia-de-vilatorta",
+    "name": "Biblioteca Anton Carrera (Sant Julià de Vilatorta)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-julia-de-vilatorta-biblioteca-anton-carrera",
+    "address": "Avinguda Nostra Sra. de Montserrat, 18, 08504 Sant Julià de Vilatorta",
+    "country": "ES",
+    "city": "Sant Julià de Vilatorta",
+    "cityId": "osona",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "931 355 746",
+      "email": "b.st.juliav@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca408599110/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.9238032,
+        "longitude": 2.3195488,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca408599110/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca408599110",
+      "municipalityCode": "08220",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-pere-de-torello-l-esqueller",
+    "slug": "biblioteca-l-esqueller-sant-pere-de-torello",
+    "name": "Biblioteca L Esqueller (Sant Pere de Torelló)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-pere-de-torello-biblioteca-l-esqueller",
+    "address": "Josep Badrena, 10, 08572 Sant Pere de Torelló",
+    "country": "ES",
+    "city": "Sant Pere de Torelló",
+    "cityId": "osona",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "638850941",
+      "email": "b.st.peret.e@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424096/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 42.075873,
+        "longitude": 2.296332,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424096/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424096",
+      "municipalityCode": "08233",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-quirze-de-besora-pompeu-fabra",
+    "slug": "biblioteca-pompeu-fabra-sant-quirze-de-besora",
+    "name": "Biblioteca Pompeu Fabra (Sant Quirze de Besora)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-quirze-de-besora-biblioteca-pompeu-fabra",
+    "address": "Carretera de Berga, grup c s/n, 08580 Sant Quirze de Besora",
+    "country": "ES",
+    "city": "Sant Quirze de Besora",
+    "cityId": "osona",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 550 263",
+      "email": "b.st.quirzeb.pf@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423596/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 42.101504,
+        "longitude": 2.217635,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423596/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423596",
+      "municipalityCode": "08237",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-taradell-antoni-pladevall-i-font",
+    "slug": "biblioteca-antoni-pladevall-i-font-taradell",
+    "name": "Biblioteca Antoni Pladevall i Font (Taradell)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/taradell-biblioteca-antoni-pladevall-i-font",
+    "address": "Carretera de Balenyà, 101, 08552 Taradell Osona",
+    "country": "ES",
+    "city": "Taradell",
+    "cityId": "osona",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 801 056",
+      "email": "b.taradell@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423676/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.871348,
+        "longitude": 2.284656,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423676/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423676",
+      "municipalityCode": "08278",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-tona-caterina-figueras",
+    "slug": "biblioteca-caterina-figueras-tona",
+    "name": "Biblioteca Caterina Figueras (Tona)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/tona-biblioteca-caterina-figueras",
+    "address": "Carrer De la Font, 9, 08551 Tona",
+    "country": "ES",
+    "city": "Tona",
+    "cityId": "osona",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 871 395",
+      "email": "b.tona.cf@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423104/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.850086,
+        "longitude": 2.230367,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423104/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423104",
+      "municipalityCode": "08283",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-torello-dos-rius",
+    "slug": "biblioteca-dos-rius-torello",
+    "name": "Biblioteca Dos Rius (Torelló)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/torello-biblioteca-dos-rius",
+    "address": "Plaça Vella, 6, 08570 Torelló",
+    "country": "ES",
+    "city": "Torelló",
+    "cityId": "osona",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 592 750",
+      "email": "b.torello.dr@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423756/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 42.046538,
+        "longitude": 2.261894,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423756/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423756",
+      "municipalityCode": "08285",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-vic-pilarin-bayes",
+    "slug": "biblioteca-pilarin-bayes-vic",
+    "name": "Biblioteca Pilarin Bayés (Vic)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/vic-biblioteca-pilarin-bayes",
+    "address": "Passeig de la Generalitat, 1, 08500 Vic",
+    "country": "ES",
+    "city": "Vic",
+    "cityId": "osona",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 833 325",
+      "email": "b.vic.pb@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423120/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.9249591,
+        "longitude": 2.1714085,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423120/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423120",
+      "municipalityCode": "08298",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  }
+]

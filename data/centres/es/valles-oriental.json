@@ -1,1 +1,673 @@
-[]
+[
+  {
+    "id": "bib-bigues-i-riells-del-fai-biblioteca",
+    "slug": "biblioteca-bigues-i-riells-del-fai",
+    "name": "Biblioteca (Bigues i Riells del Fai)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/bigues-i-riells-del-fai-biblioteca",
+    "address": "Carrer Anna Mogas, 130, 08415 Bigues i Riells del Fai",
+    "country": "ES",
+    "city": "Bigues i Riells del Fai",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 657 982",
+      "email": "b.bigues@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca2125655/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.674577,
+        "longitude": 2.210826,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca2125655/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca2125655",
+      "municipalityCode": "08023",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-caldes-de-montbui-biblioteca",
+    "slug": "biblioteca-caldes-de-montbui",
+    "name": "Biblioteca (Caldes de Montbui)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/caldes-de-montbui-biblioteca",
+    "address": "Carrer Santa Teresa, 3-5, 08140 Caldes de Montbui",
+    "country": "ES",
+    "city": "Caldes de Montbui",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 626 756",
+      "email": "b.caldesm@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423280/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.629356,
+        "longitude": 2.165265,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423280/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423280",
+      "municipalityCode": "08033",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-canovelles-frederica-montseny",
+    "slug": "biblioteca-frederica-montseny-canovelles",
+    "name": "Biblioteca Frederica Montseny (Canovelles)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/canovelles-biblioteca-frederica-montseny",
+    "address": "Carrer Molí de la Sal, 24-26, 08420 Canovelles",
+    "country": "ES",
+    "city": "Canovelles",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 618 980",
+      "email": "b.canovelles.fm@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca484875/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.614946,
+        "longitude": 2.282392,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca484875/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca484875",
+      "municipalityCode": "08041",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-cardedeu-marc-de-vilalba",
+    "slug": "biblioteca-marc-de-vilalba-cardedeu",
+    "name": "Biblioteca Marc de Vilalba (Cardedeu)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/cardedeu-biblioteca-marc-de-vilalba",
+    "address": "Carrer Dr. Klein, 101, 08440 Cardedeu",
+    "country": "ES",
+    "city": "Cardedeu",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 711 417",
+      "email": "b.cardedeu.mv@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423312/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.63937,
+        "longitude": 2.361238,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423312/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423312",
+      "municipalityCode": "08046",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-granollers-can-pedrals",
+    "slug": "biblioteca-can-pedrals-granollers",
+    "name": "Biblioteca Can Pedrals (Granollers)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/granollers-biblioteca-can-pedrals",
+    "address": "Carrer Espí i Grau, 2, 08400 Granollers",
+    "country": "ES",
+    "city": "Granollers",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 793 091",
+      "email": "b.granollers.cp@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca10808467/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.609008,
+        "longitude": 2.288498,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca10808467/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca10808467",
+      "municipalityCode": "08096",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-granollers-roca-umbert",
+    "slug": "biblioteca-roca-umbert-granollers",
+    "name": "Biblioteca Roca Umbert (Granollers)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/granollers-biblioteca-roca-umbert",
+    "address": "Carrer d'Enric Prat de la Riba, 77, 08401 Granollers",
+    "country": "ES",
+    "city": "Granollers",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 604 450",
+      "email": "b.granollers.ru@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424128/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.602661,
+        "longitude": 2.284609,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424128/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424128",
+      "municipalityCode": "08096",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-l-ametlla-del-valles-josep-badia-i-moret",
+    "slug": "biblioteca-josep-badia-i-moret-l-ametlla-del-valles",
+    "name": "Biblioteca Josep Badia i Moret (L'Ametlla del Vallès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/ametlla-del-valles-biblioteca-josep-badia-i-moret",
+    "address": "Carrer Torregassa, 35-37, 08480 L'Ametlla del Vallès",
+    "country": "ES",
+    "city": "L'Ametlla del Vallès",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 431 966",
+      "email": "b.ametllav.jbm@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424048/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.669665,
+        "longitude": 2.262658,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424048/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424048",
+      "municipalityCode": "08005",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-llinars-del-valles-can-casas",
+    "slug": "biblioteca-can-casas-llinars-del-valles",
+    "name": "Biblioteca Can Casas (Llinars del Vallès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/llinars-del-valles-biblioteca-can-casas",
+    "address": "Avinguda Pau Casals, 26, 08450 Llinars del Vallès",
+    "country": "ES",
+    "city": "Llinars del Vallès",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 413 448",
+      "email": "b.llinarsv@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423928/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.639997,
+        "longitude": 2.399031,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423928/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423928",
+      "municipalityCode": "08106",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-llica-d-amunt-ca-l-oliveres",
+    "slug": "biblioteca-ca-l-oliveres-llica-d-amunt",
+    "name": "Biblioteca Ca l'Oliveres (Lliçà d'Amunt)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/llica-d-amunt-biblioteca-ca-l-oliveres",
+    "address": "Carrer Castelló de la Plana, 11, 08186 Lliçà d'Amunt",
+    "country": "ES",
+    "city": "Lliçà d'Amunt",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 607 116",
+      "email": "b.llicam.co@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424312/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.616438,
+        "longitude": 2.238367,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424312/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424312",
+      "municipalityCode": "08107",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-martorelles-lolita-mila",
+    "slug": "biblioteca-lolita-mila-martorelles",
+    "name": "Biblioteca Lolita Milà (Martorelles)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/martorelles-biblioteca-lolita-mila",
+    "address": "Carrer Dr. Santiago Tiffon, 21, 08107 Martorelles",
+    "country": "ES",
+    "city": "Martorelles",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935 704 437",
+      "email": "b.martorelles@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423936/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.529047,
+        "longitude": 2.239043,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423936/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423936",
+      "municipalityCode": "08115",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mollet-del-valles-can-mula-jordi-sole-tura",
+    "slug": "biblioteca-can-mula-jordi-sole-tura-mollet-del-valles",
+    "name": "Biblioteca Can Mulà - Jordi Solé Tura (Mollet del Vallès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/mollet-del-valles-biblioteca-can-mula-jordi-sole-tura",
+    "address": "Carrer Alsina, 1 (Parc de Can Mulà), 08100 Mollet del Vallès",
+    "country": "ES",
+    "city": "Mollet del Vallès",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935 701 617",
+      "email": "b.mollet.cm@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422944/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.537343,
+        "longitude": 2.209413,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422944/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422944",
+      "municipalityCode": "08124",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-montmelo-la-grua",
+    "slug": "biblioteca-la-grua-montmelo",
+    "name": "Biblioteca La Grua (Montmeló)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/montmelo-biblioteca-la-grua",
+    "address": "Carrer de Francesc Macià, 11, 08160 Montmeló",
+    "country": "ES",
+    "city": "Montmeló",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935 720 583",
+      "email": "b.montmelo.lg@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca95569122/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.551717,
+        "longitude": 2.246001,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca95569122/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca95569122",
+      "municipalityCode": "08135",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-montornes-del-valles-rosa-leveroni",
+    "slug": "biblioteca-rosa-leveroni-montornes-del-valles",
+    "name": "Biblioteca Rosa Leveroni (Montornès del Vallès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/montornes-del-valles-biblioteca-rosa-leveroni",
+    "address": "Carrer Can Parera, 34, 08170 Montornès del Vallès",
+    "country": "ES",
+    "city": "Montornès del Vallès",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935 686 530",
+      "email": "b.montornes@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423452/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.546626,
+        "longitude": 2.268883,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423452/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423452",
+      "municipalityCode": "08136",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-parets-del-valles-can-rajoler",
+    "slug": "biblioteca-can-rajoler-parets-del-valles",
+    "name": "Biblioteca Can Rajoler (Parets del Vallès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/parets-del-valles-biblioteca-can-rajoler",
+    "address": "Carrer de Travessera, 1, 08150 Parets del Vallès",
+    "country": "ES",
+    "city": "Parets del Vallès",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935 739 801",
+      "email": "b.parets.cr@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422960/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.572335,
+        "longitude": 2.234126,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422960/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422960",
+      "municipalityCode": "08159",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-antoni-de-vilamajor-municipal-joana-raspall-i-juanola",
+    "slug": "biblioteca-municipal-joana-raspall-i-juanola-sant-antoni-de-vilamajor",
+    "name": "Biblioteca Municipal Joana Raspall i Juanola (Sant Antoni de Vilamajor)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-antoni-de-vilamajor-biblioteca-municipal-joana-raspall-i-juanola",
+    "address": "Carrer Pau Casals, 41, 08459 Sant Antoni de Vilamajor",
+    "country": "ES",
+    "city": "Sant Antoni de Vilamajor",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 453 077",
+      "email": "b.st.antoni@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca11533350/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.6723776,
+        "longitude": 2.4036615,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca11533350/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca11533350",
+      "municipalityCode": "08198",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-celoni-l-escorxador",
+    "slug": "biblioteca-l-escorxador-sant-celoni",
+    "name": "Biblioteca l'Escorxador (Sant Celoni)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-celoni-biblioteca-l-escorxador",
+    "address": "Passeig de la Rectoria Vella, 10, 08470 Sant Celoni",
+    "country": "ES",
+    "city": "Sant Celoni",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 673 313",
+      "email": "b.st.celoni@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423532/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.692483,
+        "longitude": 2.49138,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423532/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423532",
+      "municipalityCode": "08202",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-feliu-de-codines-joan-petit-i-aguilar",
+    "slug": "biblioteca-joan-petit-i-aguilar-sant-feliu-de-codines",
+    "name": "Biblioteca Joan Petit i Aguilar (Sant Feliu de Codines)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-feliu-de-codines-biblioteca-joan-petit-i-aguilar",
+    "address": "Plaça Josep Umbert Ventura, 3, 08182 Sant Feliu de Codines",
+    "country": "ES",
+    "city": "Sant Feliu de Codines",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 661 452",
+      "email": "b.st.feliuc.jpa@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424160/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.690139,
+        "longitude": 2.164049,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424160/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424160",
+      "municipalityCode": "08210",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-fost-de-campsentelles-jordi-ribas",
+    "slug": "biblioteca-jordi-ribas-sant-fost-de-campsentelles",
+    "name": "Biblioteca Jordi Ribas (Sant Fost de Campsentelles)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-fost-de-campsentelles-biblioteca-jordi-ribas",
+    "address": "Plaça de la Vila, s/n (Edifici L'Ateneu), 08105 Sant Fost de Campsentelles",
+    "country": "ES",
+    "city": "Sant Fost de Campsentelles",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935 796 981",
+      "email": "b.st.fost@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424336/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.518594,
+        "longitude": 2.232985,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424336/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424336",
+      "municipalityCode": "08209",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-santa-eulalia-de-roncana-casa-de-cultura-joan-ruiz-i-calonja",
+    "slug": "biblioteca-casa-de-cultura-joan-ruiz-i-calonja-santa-eulalia-de-roncana",
+    "name": "Biblioteca Casa de cultura Joan Ruiz i Calonja (Santa Eulàlia de Ronçana)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/santa-eulalia-de-roncana-biblioteca-casa-de-cultura-joan-ruiz-i-calonja",
+    "address": "Carrer Mestre Joan Batlle, 6, 08187 Santa Eulàlia de Ronçana",
+    "country": "ES",
+    "city": "Santa Eulàlia de Ronçana",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 448 188",
+      "email": "b.st.eulaliaron@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca7439444/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.655091,
+        "longitude": 2.222905,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca7439444/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca7439444",
+      "municipalityCode": "08248",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-santa-maria-de-palautordera-ferran-soldevila",
+    "slug": "biblioteca-ferran-soldevila-santa-maria-de-palautordera",
+    "name": "Biblioteca Ferran Soldevila (Santa Maria de Palautordera)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/santa-maria-de-palautordera-biblioteca-ferran-soldevila",
+    "address": "Passeig del Remei, 33, 08460 Santa Maria de Palautordera",
+    "country": "ES",
+    "city": "Santa Maria de Palautordera",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "email": "b.st.m.palautordera.fs@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423628/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.695914,
+        "longitude": 2.441074,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423628/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423628",
+      "municipalityCode": "08259",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-vilanova-del-valles-contravent",
+    "slug": "biblioteca-contravent-vilanova-del-valles",
+    "name": "Biblioteca Contravent (Vilanova del Vallès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/vilanova-del-valles-biblioteca-contravent",
+    "address": "Plaça Països Catalans, 4, 08410 Vilanova del Vallès",
+    "country": "ES",
+    "city": "Vilanova del Vallès",
+    "cityId": "valles-oriental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 456 910",
+      "email": "b.vilanovav.c@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424384/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.551449,
+        "longitude": 2.28659,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424384/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424384",
+      "municipalityCode": "08902",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  }
+]

@@ -1,1 +1,226 @@
-[]
+[
+  {
+    "id": "bib-capellades-el-safareig",
+    "slug": "biblioteca-el-safareig-capellades",
+    "name": "Biblioteca El Safareig (Capellades)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/capellades-biblioteca-el-safareig",
+    "address": "Carrer del Pilar, 2, 08786 Capellades",
+    "country": "ES",
+    "city": "Capellades",
+    "cityId": "anoia",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 011 781",
+      "email": "b.capellades.es@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca14370480/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.530122,
+        "longitude": 1.683612,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca14370480/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca14370480",
+      "municipalityCode": "08044",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-igualada-central",
+    "slug": "biblioteca-central-igualada",
+    "name": "Biblioteca Central (Igualada)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/igualada-biblioteca-central",
+    "address": "Plaça de Cal Font, s/n, 08700 Igualada",
+    "country": "ES",
+    "city": "Igualada",
+    "cityId": "anoia",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 049 077",
+      "email": "b.igualada.c@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423776/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.581089,
+        "longitude": 1.618297,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423776/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423776",
+      "municipalityCode": "08102",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-masquefa-maria-carme-junyent-figueras",
+    "slug": "biblioteca-maria-carme-junyent-figueras-masquefa",
+    "name": "Biblioteca Maria Carme Junyent Figueras (Masquefa)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/masquefa-biblioteca-maria-carme-junyent-figueras",
+    "address": "Carrer Rogelio Rojo, 5-9, 08783 Masquefa",
+    "country": "ES",
+    "city": "Masquefa",
+    "cityId": "anoia",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 727 873",
+      "email": "b.masquefa@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424352/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.501065,
+        "longitude": 1.814297,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424352/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424352",
+      "municipalityCode": "08119",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-piera-biblioteca",
+    "slug": "biblioteca-piera",
+    "name": "Biblioteca (Piera)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/piera-biblioteca",
+    "address": "Avinguda del Gall Mullat, 7, 08784 Piera",
+    "country": "ES",
+    "city": "Piera",
+    "cityId": "anoia",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 789 665",
+      "email": "b.piera@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423476/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.527018,
+        "longitude": 1.75157,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423476/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423476",
+      "municipalityCode": "08161",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-santa-margarida-de-montbui-mont-agora",
+    "slug": "biblioteca-mont-agora-santa-margarida-de-montbui",
+    "name": "Biblioteca Mont-Àgora (Santa Margarida de Montbui)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/santa-margarida-de-montbui-biblioteca-mont-agora",
+    "address": "Passeig Catalunya, s/n, 08710 Santa Margarida de Montbui",
+    "country": "ES",
+    "city": "Santa Margarida de Montbui",
+    "cityId": "anoia",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 052 666",
+      "email": "b.st.m.montbui@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423080/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.572912,
+        "longitude": 1.605286,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423080/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423080",
+      "municipalityCode": "08250",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-vilanova-del-cami-biblioteca",
+    "slug": "biblioteca-vilanova-del-cami",
+    "name": "Biblioteca (Vilanova del Camí)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/vilanova-del-cami-biblioteca",
+    "address": "Centre Can Papasseit. Carrer Mare de Déu de Núria, 1, 08788 Vilanova del Camí",
+    "country": "ES",
+    "city": "Vilanova del Camí",
+    "cityId": "anoia",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 035 014",
+      "email": "b.vilanovac@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423732/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.5753975,
+        "longitude": 1.6371756,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423732/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423732",
+      "municipalityCode": "08302",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-odena-l-atzavara",
+    "slug": "biblioteca-l-atzavara-odena",
+    "name": "Biblioteca l'Atzavara (Òdena)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/odena-biblioteca-l-atzavara",
+    "address": "Carrer de la Guixera, 8, 08711 Òdena",
+    "country": "ES",
+    "city": "Òdena",
+    "cityId": "anoia",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 006 630",
+      "email": "b.odena@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca248723228/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.6065714,
+        "longitude": 1.6400632,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca248723228/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca248723228",
+      "municipalityCode": "08143",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  }
+]
