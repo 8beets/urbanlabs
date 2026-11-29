@@ -1,1 +1,480 @@
-[]
+[
+  {
+    "id": "bib-artes-biblioteca",
+    "slug": "biblioteca-artes",
+    "name": "Biblioteca (Artés)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/artes-biblioteca",
+    "address": "Carrer les Parres, 44, 08271 Artés",
+    "country": "ES",
+    "city": "Artés",
+    "cityId": "bages",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 305 002",
+      "email": "b.artes@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca21484714/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.796003,
+        "longitude": 1.955668,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca21484714/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca21484714",
+      "municipalityCode": "08010",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-avinyo-biblioteca",
+    "slug": "biblioteca-avinyo",
+    "name": "Biblioteca (Avinyó)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/avinyo-biblioteca",
+    "address": "Carrer del Passeig, 19, 08279 Avinyó",
+    "country": "ES",
+    "city": "Avinyó",
+    "cityId": "bages",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 387 101",
+      "email": "b.avinyo@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423248/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.865235,
+        "longitude": 1.970775,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423248/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423248",
+      "municipalityCode": "08012",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-balsareny-pere-casaldaliga",
+    "slug": "biblioteca-pere-casaldaliga-balsareny",
+    "name": "Biblioteca Pere Casaldàliga (Balsareny)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/balsareny-biblioteca-pere-casaldaliga",
+    "address": "Carrer del Nord, 3, 08660 Balsareny",
+    "country": "ES",
+    "city": "Balsareny",
+    "cityId": "bages",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 396 260",
+      "email": "b.balsareny@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423256/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.8647975,
+        "longitude": 1.7915986,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423256/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423256",
+      "municipalityCode": "08018",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-cardona-marc-de-cardona",
+    "slug": "biblioteca-marc-de-cardona-cardona",
+    "name": "Biblioteca Marc de Cardona (Cardona)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/cardona-biblioteca-marc-de-cardona",
+    "address": "Avinguda Pau Casals, s/n, 08261 Cardona",
+    "country": "ES",
+    "city": "Cardona",
+    "cityId": "bages",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 684 938",
+      "email": "b.cardona@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423784/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.912909,
+        "longitude": 1.676904,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423784/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423784",
+      "municipalityCode": "08047",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-manresa-ateneu-les-bases",
+    "slug": "biblioteca-ateneu-les-bases-manresa",
+    "name": "Biblioteca Ateneu Les Bases (Manresa)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/manresa-biblioteca-ateneu-les-bases",
+    "address": "Carrer Cintaires 32-34, 08242 Manresa",
+    "country": "ES",
+    "city": "Manresa",
+    "cityId": "bages",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "email": "b.manresa.ab@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca8534990/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.734753,
+        "longitude": 1.829685,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca8534990/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca8534990",
+      "municipalityCode": "08113",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-manresa-del-casino",
+    "slug": "biblioteca-del-casino-manresa",
+    "name": "Biblioteca del Casino (Manresa)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/manresa-biblioteca-del-casino",
+    "address": "Passeig de Pere III, 29, 08242 Manresa",
+    "country": "ES",
+    "city": "Manresa",
+    "cityId": "bages",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 753 636",
+      "email": "b.manresa.c@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca481219/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.726981,
+        "longitude": 1.823444,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca481219/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca481219",
+      "municipalityCode": "08113",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-navarcles-sant-valenti",
+    "slug": "biblioteca-sant-valenti-navarcles",
+    "name": "Biblioteca Sant Valentí (Navarcles)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/navarcles-biblioteca-sant-valenti",
+    "address": "Carrer Mura, 1, 08270 Navarcles, Barcelona",
+    "country": "ES",
+    "city": "Navarcles",
+    "cityId": "bages",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 276 719",
+      "email": "b.navarcles.sv@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca385690365/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.748834,
+        "longitude": 1.908343,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca385690365/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca385690365",
+      "municipalityCode": "08140",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-navas-josep-mas-carreras",
+    "slug": "biblioteca-josep-mas-carreras-navas",
+    "name": "Biblioteca Josep Mas Carreras (Navàs)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/navas-biblioteca-josep-mas-carreras",
+    "address": "Passeig Ramon Vall, 69, 08670 Navàs",
+    "country": "ES",
+    "city": "Navàs",
+    "cityId": "bages",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 204 973",
+      "email": "b.navas.jmc@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423468/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.899377,
+        "longitude": 1.877087,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423468/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423468",
+      "municipalityCode": "08141",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sallent-sant-antoni-maria-claret",
+    "slug": "biblioteca-sant-antoni-maria-claret-sallent",
+    "name": "Biblioteca Sant Antoni Maria Claret (Sallent)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sallent-biblioteca-sant-antoni-maria-claret",
+    "address": "Carrer Torres Amat, 39, 08650 Sallent",
+    "country": "ES",
+    "city": "Sallent",
+    "cityId": "bages",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 206 301",
+      "email": "b.sallent.samc@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423516/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.824371,
+        "longitude": 1.893858,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423516/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423516",
+      "municipalityCode": "08191",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-feliu-sasserra-sant-pere-almato",
+    "slug": "biblioteca-sant-pere-almato-sant-feliu-sasserra",
+    "name": "Biblioteca Sant Pere Almató (Sant Feliu Sasserra)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-feliu-sasserra-biblioteca-sant-pere-almato",
+    "address": "Catalunya, 1, 08274 Sant Feliu Sasserra",
+    "country": "ES",
+    "city": "Sant Feliu Sasserra",
+    "cityId": "bages",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 819 288",
+      "email": "b.st.feliusa.spa@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423548/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.94376,
+        "longitude": 2.02271,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423548/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423548",
+      "municipalityCode": "08212",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-fruitos-de-bages-biblioteca",
+    "slug": "biblioteca-sant-fruitos-de-bages",
+    "name": "Biblioteca (Sant Fruitós de Bages)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-fruitos-de-bages-biblioteca",
+    "address": "Carrer Carles Buïgas, 35-37, 08272 Sant Fruitós de Bages",
+    "country": "ES",
+    "city": "Sant Fruitós de Bages",
+    "cityId": "bages",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 788 205",
+      "email": "b.st.fruitos@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca81766996/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.754783,
+        "longitude": 1.874763,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca81766996/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca81766996",
+      "municipalityCode": "08213",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-joan-de-vilatorrada-cal-gallifa",
+    "slug": "biblioteca-cal-gallifa-sant-joan-de-vilatorrada",
+    "name": "Biblioteca Cal Gallifa (Sant Joan de Vilatorrada)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-joan-de-vilatorrada-biblioteca-cal-gallifa",
+    "address": "Passeig Gallifa, 1, 08250 Sant Joan de Vilatorrada",
+    "country": "ES",
+    "city": "Sant Joan de Vilatorrada",
+    "cityId": "bages",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 767 705",
+      "email": "b.st.joanv@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca21323915/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.743849,
+        "longitude": 1.80652,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca21323915/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca21323915",
+      "municipalityCode": "08218",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-vicenc-de-castellet-salvador-vives-casajuana",
+    "slug": "biblioteca-salvador-vives-casajuana-sant-vicenc-de-castellet",
+    "name": "Biblioteca Salvador Vives Casajuana (Sant Vicenç de Castellet)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-vicenc-de-castellet-biblioteca-salvador-vives-casajuana",
+    "address": "Creixell,6, 08295 Sant Vicenç de Castellet",
+    "country": "ES",
+    "city": "Sant Vicenç de Castellet",
+    "cityId": "bages",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 330 856",
+      "email": "b.st.vicensc.svc@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423064/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.6654858,
+        "longitude": 1.7800842,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423064/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423064",
+      "municipalityCode": "08262",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-santpedor-pare-ignasi-casanovas",
+    "slug": "biblioteca-pare-ignasi-casanovas-santpedor",
+    "name": "Biblioteca Pare Ignasi Casanovas (Santpedor)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/santpedor-biblioteca-pare-ignasi-casanovas",
+    "address": "Plaça de la Pau, 2, 08251 Santpedor (Barcelona)",
+    "country": "ES",
+    "city": "Santpedor",
+    "cityId": "bages",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "email": "b.santpedor.pic@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423644/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.7825894,
+        "longitude": 1.8360754,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423644/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423644",
+      "municipalityCode": "08192",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-suria-california",
+    "slug": "biblioteca-california-suria",
+    "name": "Biblioteca Califòrnia (Súria)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/suria-biblioteca-california",
+    "address": "Carrer Tarragona, 17-19, 08260 Súria",
+    "country": "ES",
+    "city": "Súria",
+    "cityId": "bages",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 695 244",
+      "email": "b.suria@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423668/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.831442,
+        "longitude": 1.754003,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423668/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423668",
+      "municipalityCode": "08274",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  }
+]

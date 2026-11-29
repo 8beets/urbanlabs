@@ -1,1 +1,991 @@
-[]
+[
+  {
+    "id": "bib-abrera-josep-roca-i-bros",
+    "slug": "biblioteca-josep-roca-i-bros-abrera",
+    "name": "Biblioteca Josep Roca i Bros (Abrera)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/abrera-biblioteca-josep-roca-i-bros",
+    "address": "Carrer Federico García Lorca, 17, 08630 Abrera",
+    "country": "ES",
+    "city": "Abrera",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 700 881",
+      "email": "b.abrera.jrb@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca2058919/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.521431,
+        "longitude": 1.901128,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca2058919/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca2058919",
+      "municipalityCode": "08001",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-castelldefels-ramon-fernandez-jurado",
+    "slug": "biblioteca-ramon-fernandez-jurado-castelldefels",
+    "name": "Biblioteca Ramon Fernàndez Jurado (Castelldefels)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/castelldefels-biblioteca-ramon-fernandez-jurado",
+    "address": "Carrer Bisbe Urquinaona, 19-21, 08860 Castelldefels",
+    "country": "ES",
+    "city": "Castelldefels",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "936 369 697",
+      "email": "b.castelldefels@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422864/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.282628,
+        "longitude": 1.978386,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422864/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422864",
+      "municipalityCode": "08056",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-cervello-municipal-de-cervello",
+    "slug": "biblioteca-municipal-de-cervello-cervello",
+    "name": "Biblioteca Municipal de Cervelló (Cervelló)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/cervello-biblioteca-municipal-de-cervello",
+    "address": "Plaça de la Biblioteca, 1, 08758 Cervelló",
+    "country": "ES",
+    "city": "Cervelló",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "936 601 198",
+      "email": "b.cervello@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424176/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.396097,
+        "longitude": 1.957634,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424176/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424176",
+      "municipalityCode": "08068",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-collbato-sibil-la-durfort",
+    "slug": "biblioteca-sibil-la-durfort-collbato",
+    "name": "Biblioteca Sibil·la Durfort (Collbató)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/collbato-biblioteca-sibilla-durfort",
+    "address": "Passeig Mansuet, 9-11, 08293 Collbató",
+    "country": "ES",
+    "city": "Collbató",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 779 341",
+      "email": "b.collbato@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca21134912/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.5690797,
+        "longitude": 1.8280576,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca21134912/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca21134912",
+      "municipalityCode": "08069",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-corbera-de-llobregat-can-baro",
+    "slug": "biblioteca-can-baro-corbera-de-llobregat",
+    "name": "Biblioteca Can Baró (Corbera de Llobregat)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/corbera-de-llobregat-biblioteca-can-baro",
+    "address": "Carrer Sant Salvador, 25, 08757 Corbera de Llobregat",
+    "country": "ES",
+    "city": "Corbera de Llobregat",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "936 880 872",
+      "email": "b.corbera@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca7764031/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.414879,
+        "longitude": 1.931349,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca7764031/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca7764031",
+      "municipalityCode": "08072",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-cornella-de-llobregat-central",
+    "slug": "biblioteca-central-cornella-de-llobregat",
+    "name": "Biblioteca Central (Cornellà de Llobregat)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/cornella-de-llobregat-biblioteca-central",
+    "address": "Carrer Mossèn Andreu, 15, 08940 Cornellà de Llobregat",
+    "country": "ES",
+    "city": "Cornellà de Llobregat",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "933 760 111",
+      "email": "b.cornella.c@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422888/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.360931,
+        "longitude": 2.078144,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422888/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422888",
+      "municipalityCode": "08073",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-cornella-de-llobregat-clara-campoamor",
+    "slug": "biblioteca-clara-campoamor-cornella-de-llobregat",
+    "name": "Biblioteca Clara Campoamor (Cornellà de Llobregat)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/cornella-de-llobregat-biblioteca-clara-campoamor",
+    "address": "Carretera de Sant Joan Despí, 62, 08940 Cornellà de Llobregat (al parc del Canal de la Infanta)",
+    "country": "ES",
+    "city": "Cornellà de Llobregat",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "936 345 504",
+      "email": "b.cornella.cc@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca368915427/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.3608279,
+        "longitude": 2.062436,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca368915427/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca368915427",
+      "municipalityCode": "08073",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-cornella-de-llobregat-marta-mata",
+    "slug": "biblioteca-marta-mata-cornella-de-llobregat",
+    "name": "Biblioteca Marta Mata (Cornellà de Llobregat)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/cornella-de-llobregat-biblioteca-marta-mata",
+    "address": "Carrer Rubió i Ors, 184, 08940 Cornellà de Llobregat",
+    "country": "ES",
+    "city": "Cornellà de Llobregat",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "934 800 602",
+      "email": "b.cornella.mmg@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca38848065/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.35256,
+        "longitude": 2.070924,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca38848065/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca38848065",
+      "municipalityCode": "08073",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-cornella-de-llobregat-sant-ildefons",
+    "slug": "biblioteca-sant-ildefons-cornella-de-llobregat",
+    "name": "Biblioteca Sant Ildefons (Cornellà de Llobregat)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/cornella-de-llobregat-biblioteca-sant-ildefons",
+    "address": "Plaça Carles Navales, s/n, 08940 Cornellà de Llobregat",
+    "country": "ES",
+    "city": "Cornellà de Llobregat",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "934 711 242",
+      "email": "b.cornella.si@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca10838674/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.3631568,
+        "longitude": 2.086433,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca10838674/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca10838674",
+      "municipalityCode": "08073",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-cornella-de-llobregat-teresa-pamies",
+    "slug": "biblioteca-teresa-pamies-cornella-de-llobregat",
+    "name": "Biblioteca Teresa Pàmies (Cornellà de Llobregat)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/cornella-de-llobregat-biblioteca-teresa-pamies",
+    "address": "Passeig dels Ferrocarrils Catalans, 187, 08940 Cornellà de Llobregat (davant la parada de FGC “Almeda”)",
+    "country": "ES",
+    "city": "Cornellà de Llobregat",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "936 345 502",
+      "email": "b.cornella.tp@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca368915392/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.3534843,
+        "longitude": 2.0824109,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca368915392/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca368915392",
+      "municipalityCode": "08073",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-esparreguera-municipal-l-ateneu",
+    "slug": "biblioteca-municipal-l-ateneu-esparreguera",
+    "name": "Biblioteca Municipal L'Ateneu (Esparreguera)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/esparreguera-biblioteca-municipal-l-ateneu",
+    "address": "Plaça d'Antoni Nin i Escudé, 1, 08292 Esparreguera",
+    "country": "ES",
+    "city": "Esparreguera",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "email": "b.esparreguera@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423328/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.53854,
+        "longitude": 1.868061,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423328/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423328",
+      "municipalityCode": "08076",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-esplugues-de-llobregat-pare-miquel-d-esplugues",
+    "slug": "biblioteca-pare-miquel-d-esplugues-esplugues-de-llobregat",
+    "name": "Biblioteca Pare Miquel d'Esplugues (Esplugues de Llobregat)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/esplugues-de-llobregat-biblioteca-pare-miquel-d-esplugues",
+    "address": "Carrer d'Angel Guimerà, 106-108, 08950 Esplugues de Llobregat",
+    "country": "ES",
+    "city": "Esplugues de Llobregat",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "933 719 119",
+      "email": "b.esplugues.pm@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423336/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.375817,
+        "longitude": 2.081538,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423336/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423336",
+      "municipalityCode": "08077",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-gava-josep-soler-vidal",
+    "slug": "biblioteca-josep-soler-vidal-gava",
+    "name": "Biblioteca Josep Soler Vidal (Gavà)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/gava-biblioteca-josep-soler-vidal",
+    "address": "Plaça de Jaume Balmes, s/n, 08850 Gavà",
+    "country": "ES",
+    "city": "Gavà",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "932 639 230",
+      "email": "b.gava.jsv@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424056/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.303747,
+        "longitude": 1.999297,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424056/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424056",
+      "municipalityCode": "08089",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-gava-marian-colome",
+    "slug": "biblioteca-marian-colome-gava",
+    "name": "Biblioteca Marian Colomé (Gavà)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/gava-biblioteca-marian-colome",
+    "address": "Carrer Jaume I, 5 Bis, 08850 Gavà RENFE - Gavà BUS URBÀ - Plaça Catalunya X80 L80 L82 L85",
+    "country": "ES",
+    "city": "Gavà",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "email": "b.gava.mc@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422896/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.309456,
+        "longitude": 1.9997,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422896/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422896",
+      "municipalityCode": "08089",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-martorell-francesc-pujols",
+    "slug": "biblioteca-francesc-pujols-martorell",
+    "name": "Biblioteca Francesc Pujols (Martorell)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/martorell-biblioteca-francesc-pujols",
+    "address": "Av. Mancomunitats Comarcals, 13, 08760 Martorell",
+    "country": "ES",
+    "city": "Martorell",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 756 060",
+      "email": "b.martorell@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422928/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.473377,
+        "longitude": 1.915633,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422928/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422928",
+      "municipalityCode": "08114",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-molins-de-rei-el-moli",
+    "slug": "biblioteca-el-moli-molins-de-rei",
+    "name": "Biblioteca el Molí (Molins de Rei)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/molins-de-rei-biblioteca-el-moli",
+    "address": "Plaça de l'U d'Octubre de 2017, 2, 08750 Molins de Rei",
+    "country": "ES",
+    "city": "Molins de Rei",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "936 801 681",
+      "email": "b.molins.m@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423792/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.4129167,
+        "longitude": 2.0146959,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423792/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423792",
+      "municipalityCode": "08123",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-olesa-de-montserrat-santa-oliva",
+    "slug": "biblioteca-santa-oliva-olesa-de-montserrat",
+    "name": "Biblioteca Santa Oliva (Olesa de Montserrat)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/olesa-de-montserrat-biblioteca-santa-oliva",
+    "address": "Carrer Salvador Casas, 28, 08640 Olesa de Montserrat",
+    "country": "ES",
+    "city": "Olesa de Montserrat",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "email": "b.olesam.so@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422952/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.544726,
+        "longitude": 1.893351,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422952/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422952",
+      "municipalityCode": "08147",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-palleja-biblioteca",
+    "slug": "biblioteca-palleja",
+    "name": "Biblioteca (Pallejà)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/palleja-biblioteca",
+    "address": "Avinguda de Prat de la Riba, 10, 08780 Pallejà",
+    "country": "ES",
+    "city": "Pallejà",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "936 631 887",
+      "email": "b.palleja@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424000/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.42157,
+        "longitude": 1.997035,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424000/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424000",
+      "municipalityCode": "08157",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-andreu-de-la-barca-aiguestoses",
+    "slug": "biblioteca-aiguestoses-sant-andreu-de-la-barca",
+    "name": "Biblioteca Aigüestoses (Sant Andreu de la Barca)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-andreu-de-la-barca-biblioteca-aiguestoses",
+    "address": "Avinguda Constitució, 24, 08740 Sant Andreu de la Barca",
+    "country": "ES",
+    "city": "Sant Andreu de la Barca",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "936 824 000",
+      "email": "b.st.andreub.a@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423008/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.44889,
+        "longitude": 1.967558,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423008/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423008",
+      "municipalityCode": "08196",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-boi-de-llobregat-jordi-rubio-i-balaguer",
+    "slug": "biblioteca-jordi-rubio-i-balaguer-sant-boi-de-llobregat",
+    "name": "Biblioteca Jordi Rubió i Balaguer (Sant Boi de Llobregat)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-boi-de-llobregat-biblioteca-jordi-rubio-i-balaguer",
+    "address": "Carrer Baldiri Aleu, 6-8, 08830 Sant Boi de Llobregat",
+    "country": "ES",
+    "city": "Sant Boi de Llobregat",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "936 309 760",
+      "email": "b.st.boillo.jrb@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423016/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.340148,
+        "longitude": 2.036467,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423016/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423016",
+      "municipalityCode": "08200",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-boi-de-llobregat-maria-aurelia-capmany",
+    "slug": "biblioteca-maria-aurelia-capmany-sant-boi-de-llobregat",
+    "name": "Biblioteca Maria Aurèlia Capmany (Sant Boi de Llobregat)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-boi-de-llobregat-biblioteca-maria-aurelia-capmany",
+    "address": "Carrer Eduard Toldrà, s/n, 08830 Sant Boi de Llobregat",
+    "country": "ES",
+    "city": "Sant Boi de Llobregat",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "936 306 463",
+      "email": "b.st.boillo.mac@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423024/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.357455,
+        "longitude": 2.031948,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423024/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423024",
+      "municipalityCode": "08200",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-climent-de-llobregat-ca-l-altisent",
+    "slug": "biblioteca-ca-l-altisent-sant-climent-de-llobregat",
+    "name": "Biblioteca Ca L Altisent (Sant Climent de Llobregat)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-climent-de-llobregat-biblioteca-ca-l-altisent",
+    "address": "Plaça Lluís Companys, 2, 08849 Sant Climent de Llobregat",
+    "country": "ES",
+    "city": "Sant Climent de Llobregat",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "931 151 256",
+      "email": "b.st.climent@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca344958507/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.337028,
+        "longitude": 1.995806,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca344958507/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca344958507",
+      "municipalityCode": "08204",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-esteve-sesrovires-joan-pomar-i-sola",
+    "slug": "biblioteca-joan-pomar-i-sola-sant-esteve-sesrovires",
+    "name": "Biblioteca Joan Pomar i Solà (Sant Esteve Sesrovires)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-esteve-sesrovires-biblioteca-joan-pomar-i-sola",
+    "address": "Avinguda Montserrat, 10, 08635 Sant Esteve Sesrovires",
+    "country": "ES",
+    "city": "Sant Esteve Sesrovires",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 713 328",
+      "email": "b.st.esteves.jps@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca2058974/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.49453,
+        "longitude": 1.87291,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca2058974/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca2058974",
+      "municipalityCode": "08208",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-feliu-de-llobregat-montserrat-roig",
+    "slug": "biblioteca-montserrat-roig-sant-feliu-de-llobregat",
+    "name": "Biblioteca Montserrat Roig (Sant Feliu de Llobregat)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-feliu-de-llobregat-biblioteca-montserrat-roig",
+    "address": "C/Verge de Montserrat, 1-3, 08980 Sant Feliu de Llobregat",
+    "country": "ES",
+    "city": "Sant Feliu de Llobregat",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "936 850 186",
+      "email": "b.st.feliull.mr@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423032/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.382677,
+        "longitude": 2.049267,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423032/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423032",
+      "municipalityCode": "08211",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-joan-despi-merce-rodoreda",
+    "slug": "biblioteca-merce-rodoreda-sant-joan-despi",
+    "name": "Biblioteca Mercè Rodoreda (Sant Joan Despí)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-joan-despi-biblioteca-merce-rodoreda",
+    "address": "Carrer Major, 69, 08970 Sant Joan Despí",
+    "country": "ES",
+    "city": "Sant Joan Despí",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "932 675 702",
+      "email": "b.st.joand.mr@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424392/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.367278,
+        "longitude": 2.05455,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424392/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424392",
+      "municipalityCode": "08217",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-joan-despi-miquel-marti-i-pol",
+    "slug": "biblioteca-miquel-marti-i-pol-sant-joan-despi",
+    "name": "Biblioteca Miquel Martí i Pol (Sant Joan Despí)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-joan-despi-biblioteca-miquel-marti-i-pol",
+    "address": "Avinguda Barcelona, 83-85, 08970 Sant Joan Despí",
+    "country": "ES",
+    "city": "Sant Joan Despí",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "934 771 282",
+      "email": "b.st.joand.mmp@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca75675274/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.369063,
+        "longitude": 2.071361,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca75675274/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca75675274",
+      "municipalityCode": "08217",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-just-desvern-joan-margarit",
+    "slug": "biblioteca-joan-margarit-sant-just-desvern",
+    "name": "Biblioteca Joan Margarit (Sant Just Desvern)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-just-desvern-biblioteca-joan-margarit",
+    "address": "Carrer Carles Mercader, 17, 08960 Sant Just Desvern",
+    "country": "ES",
+    "city": "Sant Just Desvern",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "934 756 300",
+      "email": "b.st.just@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca2059123/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.386345,
+        "longitude": 2.075392,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca2059123/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca2059123",
+      "municipalityCode": "08221",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-vicenc-dels-horts-les-voltes",
+    "slug": "biblioteca-les-voltes-sant-vicenc-dels-horts",
+    "name": "Biblioteca Les Voltes (Sant Vicenç dels Horts)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-vicenc-dels-horts-biblioteca-les-voltes",
+    "address": "Carrer Nou, 1-9, 08620 Sant Vicenç dels Horts",
+    "country": "ES",
+    "city": "Sant Vicenç dels Horts",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "936 560 663",
+      "email": "b.st.vicensh@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423800/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.39752,
+        "longitude": 2.007771,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423800/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423800",
+      "municipalityCode": "08263",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-santa-coloma-de-cervello-pilarin-bayes",
+    "slug": "biblioteca-pilarin-bayes-santa-coloma-de-cervello",
+    "name": "Biblioteca Pilarin Bayés (Santa Coloma de Cervelló)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/santa-coloma-de-cervello-biblioteca-pilarin-bayes",
+    "address": "Passatge Maria Mercè Marçal, s/n, 08690 SANTA COLOMA DE CERVELLÓ",
+    "country": "ES",
+    "city": "Santa Coloma de Cervelló",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "936 341 358",
+      "email": "b.sta.colomac.pb@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423612/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.368451,
+        "longitude": 2.017558,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423612/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423612",
+      "municipalityCode": "08244",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-torrelles-de-llobregat-municipal-pompeu-fabra",
+    "slug": "biblioteca-municipal-pompeu-fabra-torrelles-de-llobregat",
+    "name": "Biblioteca Municipal Pompeu Fabra (Torrelles de Llobregat)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/torrelles-de-llobregat-biblioteca-municipal-pompeu-fabra",
+    "address": "Carrer Major, 8, 08629 Torrelles de Llobregat",
+    "country": "ES",
+    "city": "Torrelles de Llobregat",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "936 891 836",
+      "email": "b.torrelles.pf@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424104/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.358346,
+        "longitude": 1.980909,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424104/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424104",
+      "municipalityCode": "08289",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-viladecans-de-viladecans",
+    "slug": "biblioteca-de-viladecans-viladecans",
+    "name": "Biblioteca de Viladecans (Viladecans)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/viladecans-biblioteca-de-viladecans",
+    "address": "Av. Josep Tarradellas i Joan, 16, 08840 Viladecans",
+    "country": "ES",
+    "city": "Viladecans",
+    "cityId": "baix-llobregat",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 077 294",
+      "email": "b.viladecans@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423716/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.313193,
+        "longitude": 2.014875,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423716/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423716",
+      "municipalityCode": "08301",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  }
+]

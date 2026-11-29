@@ -1,1 +1,193 @@
-[]
+[
+  {
+    "id": "bib-sant-marti-sarroca-neus-catala-i-palleja",
+    "slug": "biblioteca-neus-catala-i-palleja-sant-marti-sarroca",
+    "name": "Biblioteca Neus Català i Pallejà (Sant Martí Sarroca)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-marti-sarroca-biblioteca-neus-catala-i-palleja",
+    "address": "Lluís Companys-Parc de la Pau, s/n, 08731 Sant Martí Sarroca",
+    "country": "ES",
+    "city": "Sant Martí Sarroca",
+    "cityId": "alt-penedes",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "931313793",
+      "email": "b.st.martisa.ncp@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca365229428/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.3870163,
+        "longitude": 1.612488,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca365229428/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca365229428",
+      "municipalityCode": "08227",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-quinti-de-mediona-joan-sarda-i-lloret",
+    "slug": "biblioteca-joan-sarda-i-lloret-sant-quinti-de-mediona",
+    "name": "Biblioteca Joan Sardà i Lloret (Sant Quintí de Mediona)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-quinti-de-mediona-biblioteca-joan-sarda-i-lloret",
+    "address": "Carrer Sant Antoni, 13, 08777 Sant Quintí de Mediona (Alt Penedès)",
+    "country": "ES",
+    "city": "Sant Quintí de Mediona",
+    "cityId": "alt-penedes",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 998 152",
+      "email": "b.st.quinti@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca148443307/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.4633473,
+        "longitude": 1.6633361,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca148443307/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca148443307",
+      "municipalityCode": "08236",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-sadurni-d-anoia-ramon-bosch-de-noya",
+    "slug": "biblioteca-ramon-bosch-de-noya-sant-sadurni-d-anoia",
+    "name": "Biblioteca Ramon Bosch de Noya (Sant Sadurní d'Anoia)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-sadurni-d-anoia-biblioteca-ramon-bosch-de-noya",
+    "address": "Plaça Primer Homenatge a la Vellesa, 10, 08770 Sant Sadurní d'Anoia",
+    "country": "ES",
+    "city": "Sant Sadurní d'Anoia",
+    "cityId": "alt-penedes",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 912 033",
+      "email": "b.st.sadurnia.rbn@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423604/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.4252076,
+        "longitude": 1.7835646,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423604/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423604",
+      "municipalityCode": "08240",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-santa-margarida-i-els-monjos-biblioteca",
+    "slug": "biblioteca-santa-margarida-i-els-monjos",
+    "name": "Biblioteca (Santa Margarida i els Monjos)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/santa-margarida-i-els-monjos-biblioteca",
+    "address": "Carrer Cadí, 2, 08730 Santa Margarida i els Monjos",
+    "country": "ES",
+    "city": "Santa Margarida i els Monjos",
+    "cityId": "alt-penedes",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "699 357 060",
+      "email": "b.st.m.monjos@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424080/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.321188,
+        "longitude": 1.659071,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424080/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424080",
+      "municipalityCode": "08251",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-vilafranca-del-penedes-joana-raspall-i-juanola",
+    "slug": "biblioteca-joana-raspall-i-juanola-vilafranca-del-penedes",
+    "name": "Biblioteca Joana Raspall i Juanola (Vilafranca del Penedès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/vilafranca-del-penedes-biblioteca-joana-raspall-i-juanola",
+    "address": "Carrer de Sarriera, 25, 08720 Vilafranca del Penedès",
+    "country": "ES",
+    "city": "Vilafranca del Penedès",
+    "cityId": "alt-penedes",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "email": "b.vilafranca.jrj@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca463006957/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.3435609,
+        "longitude": 1.70138,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca463006957/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca463006957",
+      "municipalityCode": "08305",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-vilafranca-del-penedes-torras-i-bages",
+    "slug": "biblioteca-torras-i-bages-vilafranca-del-penedes",
+    "name": "Biblioteca Torras i Bages (Vilafranca del Penedès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/vilafranca-del-penedes-biblioteca-torras-i-bages",
+    "address": "Plaça de l'Oli, 20, 08720 Vilafranca del Penedès",
+    "country": "ES",
+    "city": "Vilafranca del Penedès",
+    "cityId": "alt-penedes",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938904030",
+      "email": "b.vilafranca.tb@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423128/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.347474,
+        "longitude": 1.695823,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423128/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423128",
+      "municipalityCode": "08305",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  }
+]
