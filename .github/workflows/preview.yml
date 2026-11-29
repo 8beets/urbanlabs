@@ -1,0 +1,94 @@
+name: Pull request preview
+# Deploys each pull request to the separate urbanlabs-preview Worker (env.preview in
+# wrangler.jsonc, docs/deployment.md): its own D1 database and the log email adapter,
+# so a preview never writes to production data or sends real email. Pages are built
+# from a read-only export of the production catalogue.
+#   - preview.urbanlabs.fyi serves the most recently deployed pull request;
+#   - each pull request also gets its own link, pr-<number>-urbanlabs-preview.<account>.workers.dev.
+# Pull requests from forks get no secrets, so they get no preview.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: preview
+    concurrency:
+      group: urbanlabs-preview-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      WRANGLER_SEND_METRICS: 'false'
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PREVIEW_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Check the preview is set up
+        id: ready
+        shell: bash
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || grep -q '"database_id": "00000000-0000-0000-0000-000000000000",' <(sed -n '/"preview"/,$p' wrangler.jsonc); then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Preview skipped: create the preview D1 database and the CLOUDFLARE_PREVIEW_API_TOKEN secret (docs/deployment.md)."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.ready.outputs.ready == 'true'
+        run: npm ci
+      # Read-only: the same export the production deploy uses.
+      - name: Export the production catalogue snapshot
+        if: steps.ready.outputs.ready == 'true'
+        run: npm run snapshot:production
+      - name: Build the static site for the preview environment
+        if: steps.ready.outputs.ready == 'true'
+        run: CLOUDFLARE_ENV=preview npm run build
+      - name: Check Free-plan asset limits and the search index budget
+        if: steps.ready.outputs.ready == 'true'
+        run: npm run check:build
+      # The preview must stay out of search engines: block every path and send noindex
+      # on every response, overriding the production robots.txt.
+      - name: Keep the preview out of search engines
+        if: steps.ready.outputs.ready == 'true'
+        shell: bash
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > dist/client/robots.txt
+          printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> dist/client/_headers
+      - name: Apply migrations to the preview database
+        if: steps.ready.outputs.ready == 'true'
+        run: npm exec --no -- wrangler d1 migrations apply DB --config wrangler.jsonc --env preview --remote
+      # `deploy` makes this pull request the one on preview.urbanlabs.fyi; the version
+      # upload adds the pull request's own alias, which later pushes update.
+      - name: Deploy to the preview Worker
+        if: steps.ready.outputs.ready == 'true'
+        id: deploy
+        shell: bash
+        run: |
+          npm exec --no -- wrangler deploy --config dist/server/wrangler.json
+          npm exec --no -- wrangler versions upload --config dist/server/wrangler.json \
+            --preview-alias "pr-$PR_NUMBER" --message "PR #$PR_NUMBER ${GITHUB_SHA::7}" | tee upload.log
+          alias_url=$(grep -oE 'https://pr-[0-9]+-[a-z0-9.-]+\.workers\.dev' upload.log | head -1)
+          echo "alias_url=$alias_url" >> "$GITHUB_OUTPUT"
+      - name: Link the preview on the pull request
+        if: steps.ready.outputs.ready == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALIAS_URL: ${{ steps.deploy.outputs.alias_url }}
+        run: |
+          body=$(printf '**Preview** for %s\n\n- This pull request: %s\n- Latest deployed pull request: https://preview.urbanlabs.fyi\n\nBuilt from a read-only copy of the production catalogue. Alert emails are logged, not sent.' \
+            "${GITHUB_SHA::7}" "${ALIAS_URL:-(alias URL not found in the upload output)}")
+          echo "$body" >> "$GITHUB_STEP_SUMMARY"
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --edit-last --body "$body" \
+            || gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "$body"

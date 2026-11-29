@@ -8,6 +8,24 @@ First deployed with explicit user approval on 2026-11-06. Worker: `learnaprop`. 
 
 The site is public and served at https://urbanlabs.fyi. It is open to search engines: canonical URLs point to `urbanlabs.fyi` (also for pages reached through the `workers.dev` address), with `hreflang`, a sitemap at `/sitemap-index.xml` and `/robots.txt` ([ADR 0012](adr/0012-public-indexing.md)). Alert pages and the 404 keep `noindex`. No paid service, plan upgrade, or automatic deployment workflow was enabled.
 
+## Pull request previews
+
+Every pull request from a branch of this repository is deployed by `.github/workflows/preview.yml` to a separate Worker, `urbanlabs-preview` (`env.preview` in `wrangler.jsonc`):
+
+- https://preview.urbanlabs.fyi serves the most recently deployed pull request.
+- Each pull request also gets its own link, `pr-<number>-urbanlabs-preview.<account>.workers.dev`, posted as a comment on the pull request and updated on every push.
+
+The preview never touches production data or sends email. Pages are built from a read-only export of the production catalogue (`npm run snapshot:production`), alerts use the preview's own D1 database `urbanlabs-preview`, and email uses the `log` adapter with Turnstile's test keys. Every preview response carries `X-Robots-Tag: noindex, nofollow` and its `robots.txt` disallows everything. Pull requests from forks get no secrets, so they get no preview.
+
+### One-time setup
+
+Until these steps are done the workflow skips the deployment with a notice and the check still passes.
+
+1. Create the database: `npx --no-install wrangler d1 create urbanlabs-preview`, and put its ID in `env.preview.d1_databases[0].database_id` in `wrangler.jsonc`.
+2. Create a Cloudflare API token for the account with Workers Scripts: Edit, D1: Edit, and, for the `urbanlabs.fyi` zone, Workers Routes: Edit and DNS: Edit (the custom domain is created on the first deploy). D1 permissions are account-wide, so this token can also write to the production database: keep it only in the `preview` environment.
+3. In GitHub, create the environment `preview` (Settings, Environments) with the secrets `CLOUDFLARE_PREVIEW_API_TOKEN` (the token above) and `CLOUDFLARE_ACCOUNT_ID`.
+4. Open or update a pull request. The first run creates the Worker and the `preview.urbanlabs.fyi` custom domain.
+
 ## Explicit deployment commands
 
 Sign in to the intended Cloudflare account with `npx --no-install wrangler login`, then inspect `npx --no-install wrangler whoami`. Credentials stay in Wrangler's user configuration, outside the repository. Account and database IDs in `wrangler.jsonc` are identifiers, not credentials.
