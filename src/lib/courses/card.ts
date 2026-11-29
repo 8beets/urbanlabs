@@ -31,7 +31,8 @@ function priceText(course: CourseListing, locale: Locale): string {
  * Markup of one course card. `filterParams` are the active search filters, kept on
  * the category link so it narrows the current search. `city` is a city label, shown
  * as a badge linking to the city's courses where the listing mixes cities (the
- * homepage).
+ * homepage). A course in an area section (a comarca) shows its municipality there
+ * instead, on every listing, since the section name alone does not say where it is.
  */
 export function courseCardHtml(
   course: CourseListing,
@@ -57,6 +58,7 @@ export function courseCardHtml(
       ? ` data-topic="${course.category}"`
       : '';
   const verifiedOn = course.last_successfully_verified_at.slice(0, 10);
+  const place = course.municipality || city;
   const parts = [
     `<article class="course"${topic} data-live-until="${escapeHtml(course.end_date ?? '9999-12-31')}">`,
     course.is_cancelled === 1
@@ -65,14 +67,14 @@ export function courseCardHtml(
     course.is_sold_out === 1
       ? `<p class="sold-out-label">${escapeHtml(m.soldOut({}, { locale }))}</p>`
       : '',
-    course.category || city
+    course.category || place
       ? [
           '<div class="course-badges">',
           course.category
             ? `<a class="course-category" href="${escapeHtml(`${courseSearchPath(locale, course.city_id)}?${categoryParams}`)}">${escapeHtml(categoryLabel(course.category, locale))}</a>`
             : '',
-          city
-            ? `<a class="course-city" href="${escapeHtml(courseSearchPath(locale, course.city_id))}">${escapeHtml(city)}</a>`
+          place
+            ? `<a class="course-city" href="${escapeHtml(courseSearchPath(locale, course.city_id))}">${escapeHtml(place)}</a>`
             : '',
           '</div>',
         ].join('')

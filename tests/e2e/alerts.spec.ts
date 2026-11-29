@@ -60,6 +60,7 @@ test('reports invalid input accessibly before any verification', async ({
     'Tria una ciutat',
     'Barcelona',
     'El Prat de Llobregat',
+    'Garraf (comarca)',
     'Girona',
     'Madrid',
     'Màlaga',

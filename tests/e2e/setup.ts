@@ -25,6 +25,10 @@ import {
   barcelonaRows,
   venueRecords as barcelonaVenueRecords,
 } from '../../src/lib/ingestion/adapters/barcelona-agenda';
+import {
+  dibaEvents,
+  libraryRecords,
+} from '../../src/lib/ingestion/adapters/diba-biblioteques';
 import { E2E_ALERT_IDS } from './alert-fixtures';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { exportSnapshot } from '../../src/lib/catalog/export';
@@ -305,6 +309,48 @@ async function setup() {
               externalId: String(99994 - index * 10),
               title: `TEST family workshop ${source.institution.name}`,
             },
+          ],
+        },
+        source,
+      );
+    }
+    // Garraf libraries: the saved Armand Cardona workshop, and one explicitly synthetic
+    // course for every other library so each active source has a centre page and marker.
+    // Their source ids sort first among the homepage's newest courses, so they carry a
+    // weekday, as many real library events do ("Dimarts"), for its translated schedule.
+    const dibaFixture = dibaEvents(
+      readFileSync(
+        new URL('../fixtures/diba-biblioteques-garraf.json', import.meta.url),
+        'utf8',
+      ),
+    );
+    const dibaSources = sources.filter(
+      (s) => s.platform === 'diba-biblioteques',
+    );
+    const cardona = libraryRecords(
+      dibaFixture,
+      dibaSources.find((s) => s.venue === 'biblioteca424040')!,
+      '2026-11-29',
+    )[0]!;
+    for (const [index, source] of dibaSources.entries()) {
+      const record = {
+        ...cardona,
+        startDate: '2099-01-01',
+        endDate: '2099-01-01',
+        scheduleText: `Dimarts ${cardona.scheduleText}`,
+      };
+      await runIngestion(
+        db,
+        {
+          fetchRecords: async () => [
+            source.venue === 'biblioteca424040'
+              ? record
+              : {
+                  ...record,
+                  externalId: `agendabiblioteques9990${index}`,
+                  title: `TEST workshop ${source.institution.name}`,
+                  officialUrl: source.institution.url,
+                },
           ],
         },
         source,

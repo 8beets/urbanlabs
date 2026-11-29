@@ -222,6 +222,31 @@ describe('snapshot validation', () => {
   });
 });
 
+describe('area sections', () => {
+  it('carry each centre’s municipality through the search files to the card badge', () => {
+    const area = {
+      ...snapshot,
+      editions: [
+        {
+          ...edition({ id: 'live' }),
+          city_id: 'garraf',
+          municipality: 'Sitges',
+        },
+      ],
+    };
+    const { live } = buildSearchIndexes(area, [], '2026-11-11', 'garraf');
+    const [course] = decodeIndexes([live]).editions;
+    expect(course).toMatchObject({ city_id: 'garraf', municipality: 'Sitges' });
+    const html = courseCardHtml(edition({ municipality: 'Sitges' }), 'es');
+    expect(html).toContain('class="course-city"');
+    expect(html).toContain('>Sitges</a>');
+    // A city section's courses have no municipality and no badge of their own.
+    expect(courseCardHtml(edition({}), 'es')).not.toContain('course-city');
+    const city = buildSearchIndexes(snapshot, [], '2026-11-11', 'barcelona');
+    expect(decodeIndexes([city.live]).editions[0]!.municipality).toBeNull();
+  });
+});
+
 describe('course card markup', () => {
   it('escapes every source value', () => {
     const html = courseCardHtml(

@@ -20,6 +20,8 @@ export interface SourceConfig {
   /** Miram hosts shared by several centres: texts one of which the card's "Espai" line must contain; Barcelona's agenda: the venue's exact place names. */
   venues?: string[];
   codePrefix?: string;
+  /** Diputació de Barcelona libraries: the municipality's INE code (`venue` is the library's point id). */
+  municipalityCode?: string;
   /** An empty listing is a valid, successful snapshot (seasonal centres). */
   mayBeEmpty?: boolean;
   institution: {

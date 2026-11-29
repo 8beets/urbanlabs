@@ -30,6 +30,11 @@ export const courseListingSchema = z.object({
   organizer: nullableText,
   official_url: webUrl,
   last_successfully_verified_at: z.string().min(10),
+  /**
+   * The centre's municipality when its section is an area (a comarca, ADR 0014),
+   * shown on cards. Added at build time from the centre registry, never stored.
+   */
+  municipality: z.string().nullable().optional(),
 });
 
 /** Snapshot rows also carry the provenance used to order the latest additions. */

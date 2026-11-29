@@ -178,6 +178,41 @@
           "ca": "Ajuntament de Màlaga – datosabiertos.malaga.eu (CC BY-SA 4.0)"
         }
       }
+    },
+    {
+      "id": "garraf",
+      "kind": "area",
+      "country": "ES",
+      "region": "catalunya",
+      "names": {
+        "es": "Garraf",
+        "ca": "Garraf"
+      },
+      "municipalities": [
+        {
+          "ine": "08074",
+          "name": "Cubelles"
+        },
+        {
+          "ine": "08231",
+          "name": "Sant Pere de Ribes"
+        },
+        {
+          "ine": "08270",
+          "name": "Sitges"
+        },
+        {
+          "ine": "08307",
+          "name": "Vilanova i la Geltrú"
+        }
+      ],
+      "dataCredit": {
+        "url": "https://dadesobertes.diba.cat/datasets/biblioteques-i-bibliobusos-agenda-dactivitats",
+        "names": {
+          "es": "Diputación de Barcelona – Red de Bibliotecas Municipales (CC BY 4.0)",
+          "ca": "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)"
+        }
+      }
     }
   ]
 }

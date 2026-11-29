@@ -55,6 +55,9 @@ test.describe('cancelled course discovery', () => {
       await expect(page.locator('.cancelled-label')).toHaveText(label);
       await expect(page.locator('.price')).toContainText(/41,20/);
       await page.goto(`${search}?centre=cc-el-sortidor`);
+      // Wait for the filtered result: until the search script runs, the unfiltered
+      // prerendered cards are still in the page and `.price` matches all of them.
+      await expect(page.locator('article.course')).toHaveCount(1);
       await expect(page.locator('.cancelled-label')).toHaveCount(0);
       await expect(page.locator('.price')).toHaveText(
         locale === 'ca' ? 'Gratuït' : 'Gratis',
