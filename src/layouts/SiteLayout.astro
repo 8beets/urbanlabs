@@ -43,13 +43,25 @@ const links = indexable ? pageLinks(locale, languagePaths) : null;
 const base = homePath(locale);
 // "Cursos" and "Centros" open a list of cities (docs/adr/0010-city-sections.md).
 const cities = sourceCityLabels(locale);
-// Attribution some cities' open-data terms require (data/geography.json).
-const credits = cities.flatMap((city) => {
-  const credit = geographyCity(city.id)?.dataCredit;
-  return credit
-    ? [{ city: city.label, url: credit.url, name: credit.names[locale] }]
-    : [];
-});
+// Attribution some cities' open-data terms require (data/geography.json). Sections
+// sharing one credit (the comarques fed by the Diputació's library agenda, ADR 0014)
+// are listed together on one line.
+const credits = [
+  ...Map.groupBy(
+    cities.flatMap((city) => {
+      const credit = geographyCity(city.id)?.dataCredit;
+      return credit
+        ? [{ city: city.label, url: credit.url, name: credit.names[locale] }]
+        : [];
+    }),
+    (credit) => `${credit.url} ${credit.name}`,
+  ).values(),
+].map((group) => ({
+  ...group[0]!,
+  city: new Intl.ListFormat(locale, { type: 'conjunction' }).format(
+    group.map((credit) => credit.city),
+  ),
+}));
 const menus = [
   {
     section: 'courses',

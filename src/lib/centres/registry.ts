@@ -5,6 +5,17 @@ import esTarragona from '../../../data/centres/es/tarragona.json' with { type: '
 import esBarcelona from '../../../data/centres/es/barcelona.json' with { type: 'json' };
 import esZaragoza from '../../../data/centres/es/zaragoza.json' with { type: 'json' };
 import esGarraf from '../../../data/centres/es/garraf.json' with { type: 'json' };
+import esAltPenedes from '../../../data/centres/es/alt-penedes.json' with { type: 'json' };
+import esAnoia from '../../../data/centres/es/anoia.json' with { type: 'json' };
+import esBages from '../../../data/centres/es/bages.json' with { type: 'json' };
+import esBaixLlobregat from '../../../data/centres/es/baix-llobregat.json' with { type: 'json' };
+import esBarcelones from '../../../data/centres/es/barcelones.json' with { type: 'json' };
+import esBergueda from '../../../data/centres/es/bergueda.json' with { type: 'json' };
+import esMaresme from '../../../data/centres/es/maresme.json' with { type: 'json' };
+import esMoianes from '../../../data/centres/es/moianes.json' with { type: 'json' };
+import esOsona from '../../../data/centres/es/osona.json' with { type: 'json' };
+import esVallesOccidental from '../../../data/centres/es/valles-occidental.json' with { type: 'json' };
+import esVallesOriental from '../../../data/centres/es/valles-oriental.json' with { type: 'json' };
 import esGirona from '../../../data/centres/es/girona.json' with { type: 'json' };
 import esElPrat from '../../../data/centres/es/el-prat-de-llobregat.json' with { type: 'json' };
 import esMadrid from '../../../data/centres/es/madrid.json' with { type: 'json' };
@@ -21,15 +32,26 @@ import { geographyCity } from '../locations/registry';
 // is listed and that each record belongs to its path.
 export const centreFiles: Record<string, unknown[]> = {
   'es/alicante': esAlicante,
+  'es/alt-penedes': esAltPenedes,
+  'es/anoia': esAnoia,
+  'es/bages': esBages,
+  'es/baix-llobregat': esBaixLlobregat,
   'es/barcelona': esBarcelona,
+  'es/barcelones': esBarcelones,
+  'es/bergueda': esBergueda,
   'es/el-prat-de-llobregat': esElPrat,
   'es/garraf': esGarraf,
   'es/girona': esGirona,
   'es/madrid': esMadrid,
   'es/malaga': esMalaga,
+  'es/maresme': esMaresme,
+  'es/moianes': esMoianes,
+  'es/osona': esOsona,
   'es/reus': esReus,
   'es/sabadell': esSabadell,
   'es/tarragona': esTarragona,
+  'es/valles-occidental': esVallesOccidental,
+  'es/valles-oriental': esVallesOriental,
   'es/vitoria-gasteiz': esVitoriaGasteiz,
   'es/zaragoza': esZaragoza,
 };

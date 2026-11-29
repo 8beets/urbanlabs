@@ -7,7 +7,7 @@ import {
   dibaRecord,
   dibaSchedule,
   libraryRecords,
-  municipalityPath,
+  upcomingPath,
   type DibaEvent,
 } from '../../src/lib/ingestion/adapters/diba-biblioteques';
 import { courseRecordSchema } from '../../src/lib/ingestion/validation/record';
@@ -95,6 +95,17 @@ describe('Diputació library agenda', () => {
     ).toEqual([]);
   });
 
+  it('ignores a library’s point id in another municipality', () => {
+    const own = libraryRecords(events, cardona, TODAY);
+    const moved = events.map((event) =>
+      event.rel_punt === 'biblioteca424040'
+        ? { ...event, rel_municipis: { ine: '08019' } }
+        : event,
+    );
+    expect(own.length).toBeGreaterThan(0);
+    expect(libraryRecords(moved, cardona, TODAY)).toEqual([]);
+  });
+
   it('maps a free children’s workshop without the dataset’s contacts', () => {
     const [record] = libraryRecords(events, cardona, TODAY);
     expect(record).toMatchObject({
@@ -145,7 +156,7 @@ describe('Diputació library adapter', () => {
     const { options, requests } = fakeSource((url) => {
       const path = pathOf(url.href);
       if (path === '/robots.txt') return robots;
-      if (path === municipalityPath('08074', 0)) return fixture;
+      if (path === upcomingPath(0)) return fixture;
       return null;
     });
     return {
@@ -157,13 +168,13 @@ describe('Diputació library adapter', () => {
     };
   };
 
-  it('reads the municipality’s agenda once robots.txt allows it', async () => {
+  it('reads the province’s upcoming events once robots.txt allows it', async () => {
     const { adapter, requests } = run(ROBOTS);
     const records = await adapter.fetchRecords(cubelles);
     expect(records.length).toBeGreaterThan(0);
     expect(requests.map(pathOf)).toEqual([
       '/robots.txt',
-      '/api/dataset/actesbiblioteques_ca/format/json/camp-rel_municipis/08074/pag-ini/1/pag-fi/1000',
+      '/api/dataset/actesbiblioteques_ca/format/json/camp-data_fi-greaterequal/datetime:now/pag-ini/1/pag-fi/1000',
     ]);
   });
 
