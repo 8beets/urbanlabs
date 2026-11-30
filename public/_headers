@@ -17,3 +17,10 @@
 
 /search/*
   Cache-Control: public, max-age=0, must-revalidate
+
+# The static JSON:API (docs/api.md): its media type, open to any origin (it is public,
+# read-only data), revalidated like the pages since every build changes it.
+/api/v1/*
+  Content-Type: application/vnd.api+json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=0, must-revalidate

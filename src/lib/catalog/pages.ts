@@ -45,10 +45,12 @@ function areaSnapshot(snapshot: Snapshot): Snapshot {
   return enriched;
 }
 
-function context() {
+/** The build's snapshot (with area municipalities) and its catalogue date. */
+export function catalogContext() {
   const snapshot = areaSnapshot(loadSnapshot());
   return { snapshot, today: catalogToday(snapshot, buildDate(snapshot)) };
 }
+const context = catalogContext;
 
 /** Time zones for the browser's expired-edition check on prerendered cards. */
 export function catalogTimeZones(): string[] {
