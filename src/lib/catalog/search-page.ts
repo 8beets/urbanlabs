@@ -138,15 +138,30 @@ function setOptions(
   }
 }
 
+/**
+ * Shows the URL's filters in the form. A field the user changed while the index was
+ * loading (`edited`) keeps the user's value: the page is usable before the script is
+ * ready, and overwriting an early choice would silently search for something else.
+ */
 function applyToForm(
   form: HTMLFormElement,
   locale: Locale,
   data: DiscoveryPageData,
   params: URLSearchParams,
+  edited: ReadonlySet<string>,
 ) {
   const { filters } = data;
   const current = m.currentSelection({}, { locale });
+  const valueOf = (name: string, fromUrl: string) => {
+    const element = form.elements.namedItem(name);
+    return edited.has(name) &&
+      (element instanceof HTMLInputElement ||
+        element instanceof HTMLSelectElement)
+      ? element.value
+      : fromUrl;
+  };
   const set = (name: string, value: string) => {
+    if (edited.has(name)) return;
     const element = form.elements.namedItem(name);
     if (element instanceof HTMLInputElement && element.type === 'checkbox')
       element.checked = element.value === value;
@@ -164,7 +179,7 @@ function applyToForm(
     select(form, 'centre'),
     data.centres.map((row) => ({ value: row.id, label: row.name })),
     m.allCentres({}, { locale }),
-    filters.centre,
+    valueOf('centre', filters.centre),
     current,
   );
   setOptions(
@@ -174,7 +189,7 @@ function applyToForm(
       label: categoryLabel(value, locale),
     })),
     m.allCategories({}, { locale }),
-    filters.category,
+    valueOf('category', filters.category),
     filters.category
       ? `${categoryLabel(filters.category, locale)} (${current})`
       : current,
@@ -186,7 +201,7 @@ function applyToForm(
       label: startMonthLabel(month, locale),
     })),
     m.anyStartMonth({}, { locale }),
-    filters.startMonth ?? '',
+    valueOf('start', filters.startMonth ?? ''),
     filters.startMonth
       ? `${startMonthLabel(filters.startMonth, locale)} (${current})`
       : current,
@@ -259,6 +274,20 @@ export async function startSearchPage(root: HTMLElement): Promise<void> {
     document.documentElement.removeAttribute('data-search-failed');
   };
   results.setAttribute('aria-busy', 'true');
+  // The form can be used before the index loads; remember what the user changes.
+  const edited = new Set<string>();
+  const tracking = new AbortController();
+  const track = (event: Event) => {
+    const { target } = event;
+    if (
+      (target instanceof HTMLInputElement ||
+        target instanceof HTMLSelectElement) &&
+      target.name
+    )
+      edited.add(target.name);
+  };
+  form?.addEventListener('input', track, { signal: tracking.signal });
+  form?.addEventListener('change', track, { signal: tracking.signal });
   try {
     const scoped = withCity(params);
     // The first detail file holds the first pages of the default listing; fetch it
@@ -282,7 +311,8 @@ export async function startSearchPage(root: HTMLElement): Promise<void> {
     const { catalog, today } = loaded;
     // The form works as soon as the index is filtered, before the cards load.
     if (form) {
-      applyToForm(form, locale, loaded.found, params);
+      tracking.abort();
+      applyToForm(form, locale, loaded.found, params, edited);
       enhanceFilters(form, (choiceParams) => {
         const choices = filterOptions(catalog, withCity(choiceParams), today);
         return {
@@ -297,6 +327,11 @@ export async function startSearchPage(root: HTMLElement): Promise<void> {
           })),
         };
       });
+      // The category choices follow the centre; refresh them for an early choice.
+      if (edited.has('centre') || edited.has('cancellation'))
+        select(form, 'centre')?.dispatchEvent(
+          new Event('change', { bubbles: true }),
+        );
     }
     // A deploy between two requests mixes builds; fetch everything afresh once.
     const data = await withCardDetails(
@@ -340,6 +375,7 @@ export async function startSearchPage(root: HTMLElement): Promise<void> {
       unavailable: true,
     });
   } finally {
+    tracking.abort();
     results.removeAttribute('aria-busy');
     done();
   }
