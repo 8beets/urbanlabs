@@ -13,6 +13,7 @@ A mobile app needs the catalogue in a stable, documented format. The website is 
 - No per-course documents: with about 10,000 editions they would use about half the per-version file budget. Courses are read through their city or centre.
 - No filtering, sorting or search on request. Clients filter on the device, as the website's search does.
 - Errors use Problem Details (RFC 9457, `application/problem+json`) instead of JSON:API error objects, so a client can tell an error from a document by its media type. Requests that match no file reach the Worker, where `src/pages/api/[...path].ts` answers `404` (or `405` for other methods) with a problem document instead of the HTML 404 page.
+- URLs have no extension (`/api/v1/cities/barcelona/courses`). The static asset server only drops `.html`, so each document is built as a `.html` file containing JSON (routes named `*.html.ts`); a file without any extension could not sit next to the folder of its sub-documents. The media type then comes only from `public/_headers`, so `check:build` fails if any API file is not `.html` or the `_headers` rule is missing, and the sitemap leaves `/api/` out. The alternative, a Worker adding `.json`, would cost one Worker request per call.
 - `public/_headers` serves the documents as `application/vnd.api+json`, with `Access-Control-Allow-Origin: *` and the pages' revalidation policy. `robots.txt` disallows `/api/`.
 
 ## Consequences

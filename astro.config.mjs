@@ -13,8 +13,9 @@ import paraglideConfig from './paraglide.config.mjs';
 // Worker; everything else is served as static assets without invoking it.
 
 // Pages that must not be in search results (they also carry noindex): alert sign-up and
-// token pages, the 404, and the search JSON. robots.txt points crawlers at the sitemap.
-const notIndexed = /\/(alertas|alertes|alerts|search)(\/|$)|\/404(\.html)?\/?$/;
+// token pages, the 404, the search JSON and the JSON:API (built as .html files). robots.txt points crawlers at the sitemap.
+const notIndexed =
+  /\/(alertas|alertes|alerts|search|api)(\/|$)|\/404(\.html)?\/?$/;
 
 export default defineConfig({
   // Canonical URLs, the sitemap and hreflang links are absolute on this origin.

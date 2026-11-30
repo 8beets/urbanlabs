@@ -119,10 +119,11 @@ describe('static JSON:API', () => {
       api.centreCourses('cc-test'),
     ]) {
       expect(doc.jsonapi).toEqual({ version: '1.1' });
-      expect(doc.links.self).toMatch(new RegExp(`^${API_BASE}/.+\\.json$`));
+      expect(doc.links.self).toMatch(new RegExp(`^${API_BASE}/[a-z0-9/-]*$`));
       expect(doc.meta.generatedAt).toBe('2026-11-11T12:00:00.000Z');
     }
-    expect(api.entry().links.cities).toBe(`${API_BASE}/cities.json`);
+    expect(api.entry().links.self).toBe(`${API_BASE}/`);
+    expect(api.entry().links.cities).toBe(`${API_BASE}/cities`);
   });
 
   it('lists live courses only, cancelled ones flagged, unknown prices null', () => {
@@ -130,7 +131,7 @@ describe('static JSON:API', () => {
     expect(asArray(courses).map((c) => c.id)).toEqual(['live', 'cancelled']);
     expect(courses.meta).toMatchObject({ total: 2 });
     expect(courses.links).toEqual({
-      self: '/api/v1/cities/barcelona/courses.json',
+      self: '/api/v1/cities/barcelona/courses',
     });
     const [live, cancelled] = courses.data as {
       attributes: Record<string, unknown>;
@@ -162,7 +163,7 @@ describe('static JSON:API', () => {
       relationships: {
         city: { data: { type: 'cities', id: 'barcelona' } },
         courses: {
-          links: { related: `${API_BASE}/centres/cc-test/courses.json` },
+          links: { related: `${API_BASE}/centres/cc-test/courses` },
         },
       },
     });
@@ -187,7 +188,7 @@ describe('static JSON:API', () => {
       api.cities(),
       api.cityCentres('barcelona'),
       api.cityCourses('barcelona'),
-    ]).match(/\/api\/v1\/[^"]+\.json/g)!;
+    ]).match(/\/api\/v1\/[^"]*/g)!;
     for (const link of related) expect(built).toContain(link);
   });
 
@@ -200,14 +201,14 @@ describe('static JSON:API', () => {
 
 describe('API problem details', () => {
   it('answers unknown paths with 404 and other methods with 405', async () => {
-    expect(apiProblem('GET', '/api/v1/nope.json')).toEqual({
+    expect(apiProblem('GET', '/api/v1/nope')).toEqual({
       type: 'about:blank',
       title: 'Not Found',
       status: 404,
-      detail: expect.stringContaining('/api/v1/index.json'),
-      instance: '/api/v1/nope.json',
+      detail: expect.stringContaining('Start from /api/v1/.'),
+      instance: '/api/v1/nope',
     });
-    const response = problemResponse(apiProblem('POST', '/api/v1/cities.json'));
+    const response = problemResponse(apiProblem('POST', '/api/v1/cities'));
     expect(response.status).toBe(405);
     expect(response.headers.get('Content-Type')).toBe(
       'application/problem+json',

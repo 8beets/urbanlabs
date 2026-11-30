@@ -6,7 +6,11 @@ import type { CourseListing, Snapshot, SnapshotCentre } from '../catalog/types';
 
 // The static JSON:API (https://jsonapi.org/format/1.1/), docs/api.md and
 // docs/adr/0015-static-json-api.md. Every document is prerendered from one snapshot, so
-// the API agrees with the pages of the same build. Errors are not JSON:API documents:
+// the API agrees with the pages of the same build.
+// URLs have no extension: each document is built as a .html file (the routes are
+// `*.html.ts`), which the static asset server serves without the extension, and
+// public/_headers gives every /api/v1/ response the JSON:API media type. check:build
+// fails if a document is built under another name. Errors are not JSON:API documents:
 // the Worker answers them with Problem Details (src/lib/api/problem.ts).
 
 export const API_BASE = '/api/v1';
@@ -41,14 +45,14 @@ const document = (
   meta: { generatedAt: snapshot.generatedAt, ...extra.meta },
 });
 
-const cityPath = (city: string) => `${API_BASE}/cities/${city}.json`;
-const centrePath = (centre: string) => `${API_BASE}/centres/${centre}.json`;
+const cityPath = (city: string) => `${API_BASE}/cities/${city}`;
+const centrePath = (centre: string) => `${API_BASE}/centres/${centre}`;
 export const cityCentresPath = (city: string) =>
-  `${API_BASE}/cities/${city}/centres.json`;
+  `${API_BASE}/cities/${city}/centres`;
 export const cityCoursesPath = (city: string) =>
-  `${API_BASE}/cities/${city}/courses.json`;
+  `${API_BASE}/cities/${city}/courses`;
 export const centreCoursesPath = (centre: string) =>
-  `${API_BASE}/centres/${centre}/courses.json`;
+  `${API_BASE}/centres/${centre}/courses`;
 
 function cityResource(
   snapshot: Snapshot,
@@ -156,8 +160,8 @@ export function buildApi(snapshot: Snapshot, today: string) {
 
   return {
     entry: (): ApiDocument =>
-      document(snapshot, null, `${API_BASE}/index.json`, {
-        links: { cities: `${API_BASE}/cities.json` },
+      document(snapshot, null, `${API_BASE}/`, {
+        links: { cities: `${API_BASE}/cities` },
         meta: {
           documentation:
             'https://github.com/8beets/urbanlabs/blob/main/docs/api.md',
@@ -170,7 +174,7 @@ export function buildApi(snapshot: Snapshot, today: string) {
         cities.map(({ city, courses }) =>
           cityResource(snapshot, city, courses),
         ),
-        `${API_BASE}/cities.json`,
+        `${API_BASE}/cities`,
       ),
 
     cityIds: () => cities.map(({ city }) => city.id),

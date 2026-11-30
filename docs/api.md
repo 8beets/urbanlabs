@@ -6,15 +6,15 @@ Start from the entry point and follow links; do not build URLs by hand beyond it
 
 ## Documents
 
-| Path                                    | `data`                                             |
-| --------------------------------------- | -------------------------------------------------- |
-| `/api/v1/index.json`                    | `null`; `links.cities` points to the city list     |
-| `/api/v1/cities.json`                   | every city or area with its own section (`cities`) |
-| `/api/v1/cities/<city>.json`            | one city                                           |
-| `/api/v1/cities/<city>/centres.json`    | the city's centres (`centres`)                     |
-| `/api/v1/cities/<city>/courses.json`    | every live course in the city (`courses`)          |
-| `/api/v1/centres/<centre>.json`         | one centre                                         |
-| `/api/v1/centres/<centre>/courses.json` | the centre's live courses (`courses`)              |
+| Path                               | `data`                                             |
+| ---------------------------------- | -------------------------------------------------- |
+| `/api/v1/`                         | `null`; `links.cities` points to the city list     |
+| `/api/v1/cities`                   | every city or area with its own section (`cities`) |
+| `/api/v1/cities/<city>`            | one city                                           |
+| `/api/v1/cities/<city>/centres`    | the city's centres (`centres`)                     |
+| `/api/v1/cities/<city>/courses`    | every live course in the city (`courses`)          |
+| `/api/v1/centres/<centre>`         | one centre                                         |
+| `/api/v1/centres/<centre>/courses` | the centre's live courses (`courses`)              |
 
 - **Collections** are not filtered, sorted or searched on request: the files are static, and query parameters are ignored. Filter on the device, as the website's search does.
 - **No pagination:** every collection is one document with `meta.total`. Since filtering happens on the device, an app needs the whole collection anyway. If a city grows too large, its collection will get JSON:API pagination links (`links.next`), so treat a missing `next` link as the end.
@@ -34,6 +34,7 @@ The data comes from each city's official sources, under their terms. When you sh
 
 ## HTTP
 
+- **URLs** have no extension. A trailing slash (except on the entry point `/api/v1/`) or a `.html` suffix answers with a `307` redirect to the plain URL.
 - **Media type:** documents are served as `application/vnd.api+json`.
 - **CORS:** every response carries `Access-Control-Allow-Origin: *`.
 - **Caching:** `Cache-Control: public, max-age=0, must-revalidate` with an ETag, so a conditional request is cheap.

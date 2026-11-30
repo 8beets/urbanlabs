@@ -29,7 +29,7 @@ export function apiProblem(method: string, path: string): Problem {
     status,
     detail:
       status === 404
-        ? 'No API document exists at this path. Start from /api/v1/index.json.'
+        ? 'No API document exists at this path. Start from /api/v1/.'
         : `The API is read-only; use one of: ${ALLOWED_METHODS}.`,
     instance: path,
   };
