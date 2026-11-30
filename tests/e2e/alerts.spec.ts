@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { signToken } from '../../src/lib/alerts/subscription';
+import { sourceCityLabels } from '../../src/i18n/geography';
 import { E2E_ALERT_SECRET, e2eAlertId } from './alert-fixtures';
 
 // The Turnstile widget is a third-party script; routine tests never load it.
@@ -58,13 +59,7 @@ test('reports invalid input accessibly before any verification', async ({
   );
   await expect(page.locator('#city option')).toHaveText([
     'Tria una ciutat',
-    'Barcelona',
-    'El Prat de Llobregat',
-    'Garraf (comarca)',
-    'Girona',
-    'Madrid',
-    'Màlaga',
-    'Saragossa',
+    ...sourceCityLabels('ca').map((city) => city.label),
   ]);
   // Without the (blocked) Turnstile widget there is no token, so nothing is stored or sent.
   await page.getByLabel('Ciutat').selectOption('barcelona');

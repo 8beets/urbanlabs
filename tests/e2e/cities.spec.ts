@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { sourceCityLabels } from '../../src/i18n/geography';
 
 // Courses and centres live under their city (docs/adr/0010-city-sections.md).
 
@@ -9,16 +10,14 @@ test('the course and centre menus list the cities and work without JavaScript', 
   await page.goto('/es/');
   const courses = page.locator('.nav-menu').filter({ hasText: 'Cursos' });
   await courses.locator('summary').click();
+  // Every section with an approved source, comarques labelled as such.
   await expect(courses.getByRole('link')).toHaveText([
-    'Barcelona',
-    'El Prat de Llobregat',
-    'Garraf (comarca)',
-    'Girona',
-    'Madrid',
-    'Málaga',
-    'Zaragoza',
+    ...sourceCityLabels('es').map((city) => city.label),
     'Todas las ciudades',
   ]);
+  await expect(
+    courses.getByRole('link', { name: 'Garraf (comarca)' }),
+  ).toHaveCount(1);
   // Opening one menu closes the other (exclusive details, no JavaScript).
   const centresEs = page.locator('.nav-menu').filter({ hasText: 'Centros' });
   await centresEs.locator('summary').click();
@@ -42,7 +41,9 @@ test('city lists, city pages and topic pages link into each city', async ({
   page,
 }) => {
   await page.goto('/es/cursos');
-  await expect(page.locator('.city-list a')).toHaveCount(7);
+  await expect(page.locator('.city-list a')).toHaveCount(
+    sourceCityLabels('es').length,
+  );
   await page.locator('.city-list a', { hasText: 'Zaragoza' }).click();
   await expect(page).toHaveURL(/\/es\/zaragoza\/cursos$/);
   await page.goto('/es/zaragoza');

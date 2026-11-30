@@ -12,22 +12,24 @@ import type { CourseRecord, SourceAdapter, SourceConfig } from '../types';
 // The Diputació de Barcelona publishes the agenda of the province's municipal library
 // network as open data (actesbiblioteques_ca on do.diba.cat, CC BY 4.0), updated
 // daily. Each event names its library (`rel_punt`) and municipality (INE code). The
-// adapter reads one municipality's events per run, in pages, shares them among that
-// municipality's libraries, and keeps the workshops and courses (`tipus` "Taller" or
-// "Curs") that have not ended. robots.txt disallows only /uploads/ and asks for a
-// 10-second crawl delay. Contact phones and emails are never read.
+// adapter reads the events that have not ended yet for the whole province once per
+// run (`data_fi` >= the API's `datetime:now`, about 1,400 events in two pages in
+// November 2026), shares them among every library's source, and keeps each library's
+// workshops and courses (`tipus` "Taller" or "Curs"). robots.txt disallows only
+// /uploads/ and asks for a 10-second crawl delay. Contact phones and emails are never
+// read.
 
 export const DATASET_PATH = '/api/dataset/actesbiblioteques_ca/format/json';
 export const COURSE_TYPES = ['Taller', 'Curs'] as const;
 const PAGE_SIZE = 1000;
-// Sitges, the busiest Garraf municipality, had 401 events in November 2026.
+// The province had 1,376 events still to end on 2026-11-29.
 const MAX_PAGES = 10;
 // A full page of 1,000 events was about 2.7 MB in November 2026.
 const MAX_BYTES = 10_000_000;
 
-/** The API path of one page (0-based) of a municipality's events. */
-export const municipalityPath = (ine: string, page: number) =>
-  `${DATASET_PATH}/camp-rel_municipis/${ine}/pag-ini/${page * PAGE_SIZE + 1}/pag-fi/${(page + 1) * PAGE_SIZE}`;
+/** The API path of one page (0-based) of the province's events that have not ended. */
+export const upcomingPath = (page: number) =>
+  `${DATASET_PATH}/camp-data_fi-greaterequal/datetime:now/pag-ini/${page * PAGE_SIZE + 1}/pag-fi/${(page + 1) * PAGE_SIZE}`;
 
 const localDateTime = z
   .string()
@@ -40,6 +42,8 @@ const eventSchema = z.object({
   data_fi: localDateTime,
   acte_url: z.string(),
   rel_punt: z.string(),
+  // Empty for mobile-library (bibliobús) events, which match no library here.
+  rel_municipis: z.object({ ine: z.string().optional() }),
   tipus: z.array(z.string()),
   public: z.array(z.string()),
   preu: z.string(),
@@ -122,27 +126,30 @@ export function dibaRecord(event: DibaEvent): CourseRecord {
   };
 }
 
-/** The workshops and courses of one library that end on or after `today`. */
+/**
+ * The workshops and courses of one library that end on or after `today`. The event's
+ * municipality must be the library's too, so a reused point id can never move courses.
+ */
 export function libraryRecords(
   events: DibaEvent[],
   source: SourceConfig,
   today: string,
 ): CourseRecord[] {
   if (!source.venue) throw new Error('Library source has no point id');
+  if (!source.municipalityCode)
+    throw new Error('Library source has no municipality code');
   return events
     .filter(
       (event) =>
         event.rel_punt === source.venue &&
+        event.rel_municipis.ine === source.municipalityCode &&
         isCourse(event) &&
         splitDateTime(event.data_fi).date >= today,
     )
     .map(dibaRecord);
 }
 
-async function readMunicipality(
-  options: FetchOptions,
-  ine: string,
-): Promise<DibaEvent[]> {
+async function readUpcoming(options: FetchOptions): Promise<DibaEvent[]> {
   const site = createSourceFetcher(DIBA_ORIGIN, {
     // robots.txt asks for a 10-second crawl delay.
     intervalMs: 10_000,
@@ -153,8 +160,8 @@ async function readMunicipality(
   const events: DibaEvent[] = [];
   for (let page = 0; ; page++) {
     if (page === MAX_PAGES)
-      throw new Error(`Library agenda for ${ine} exceeds ${MAX_PAGES} pages`);
-    const path = municipalityPath(ine, page);
+      throw new Error(`Library agenda exceeds ${MAX_PAGES} pages`);
+    const path = upcomingPath(page);
     if (robots !== null) assertRobotsAllowPath(robots, path);
     const batch = dibaEvents((await site(`${DIBA_ORIGIN}${path}`))!);
     events.push(...batch);
@@ -162,16 +169,8 @@ async function readMunicipality(
   }
 }
 
-// One shared read per municipality, so its libraries download the agenda once.
-const caches = new Map<
-  string,
-  ReturnType<typeof createSnapshotCache<DibaEvent[]>>
->();
-function municipalityEvents(options: FetchOptions, ine: string) {
-  let cache = caches.get(ine);
-  if (!cache) caches.set(ine, (cache = createSnapshotCache<DibaEvent[]>()));
-  return cache(options, () => readMunicipality(options, ine));
-}
+// One shared read per process, so every library uses the same download.
+const sharedUpcoming = createSnapshotCache<DibaEvent[]>();
 
 export function createDibaLibrariesAdapter(
   options: FetchOptions = {},
@@ -179,11 +178,9 @@ export function createDibaLibrariesAdapter(
 ): SourceAdapter {
   return {
     async fetchRecords(source: SourceConfig) {
-      if (!source.municipalityCode)
-        throw new Error('Library source has no municipality code');
       const today = localDateIn(source.institution.timezone, now());
       const records = libraryRecords(
-        await municipalityEvents(options, source.municipalityCode),
+        await sharedUpcoming(options, () => readUpcoming(options)),
         source,
         today,
       );

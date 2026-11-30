@@ -1,0 +1,830 @@
+[
+  {
+    "id": "bib-badia-del-valles-vicente-aleixandre",
+    "slug": "biblioteca-vicente-aleixandre-badia-del-valles",
+    "name": "Biblioteca Vicente Aleixandre (Badia del Vallès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/badia-del-valles-biblioteca-vicente-aleixandre",
+    "address": "Avinguda de la Mediterrània, s/n, 08214 Badia del Vallès",
+    "country": "ES",
+    "city": "Badia del Vallès",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "663 709 712",
+      "email": "b.badia.va@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423876/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.50622,
+        "longitude": 2.117296,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423876/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423876",
+      "municipalityCode": "08904",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-barbera-del-valles-esteve-paluzie",
+    "slug": "biblioteca-esteve-paluzie-barbera-del-valles",
+    "name": "Biblioteca Esteve Paluzie (Barberà del Vallès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/barbera-del-valles-biblioteca-esteve-paluzie",
+    "address": "C/Nemesi Valls, 35, 08210 Barberà del Vallès",
+    "country": "ES",
+    "city": "Barberà del Vallès",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 186 866",
+      "email": "b.barberav.ep@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423884/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.5208707,
+        "longitude": 2.1186345,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423884/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423884",
+      "municipalityCode": "08252",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-castellar-del-valles-antoni-tort",
+    "slug": "biblioteca-antoni-tort-castellar-del-valles",
+    "name": "Biblioteca Antoni Tort (Castellar del Vallès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/castellar-del-valles-biblioteca-antoni-tort",
+    "address": "Carrer Sala Boadella, 6, 08211 Castellar del Vallès",
+    "country": "ES",
+    "city": "Castellar del Vallès",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 144 735",
+      "email": "b.castellarv.at@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca98185919/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.615391,
+        "longitude": 2.087888,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca98185919/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca98185919",
+      "municipalityCode": "08051",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-castellbisbal-josep-mateu-i-miro",
+    "slug": "biblioteca-josep-mateu-i-miro-castellbisbal",
+    "name": "Biblioteca Josep Mateu i Miró (Castellbisbal)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/castellbisbal-biblioteca-josep-mateu-i-miro",
+    "address": "Avinguda Pau Casals, 16 (Els Costals), 08755 Castellbisbal",
+    "country": "ES",
+    "city": "Castellbisbal",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "email": "b.castellbisbal.jmm@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca2124695/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.47517,
+        "longitude": 1.98285,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca2124695/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca2124695",
+      "municipalityCode": "08054",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-cerdanyola-del-valles-central",
+    "slug": "biblioteca-central-cerdanyola-del-valles",
+    "name": "Biblioteca Central (Cerdanyola del Vallès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/cerdanyola-del-valles-biblioteca-central",
+    "address": "Pl. Enric Granados, 1, 08290 Cerdanyola del Vallès",
+    "country": "ES",
+    "city": "Cerdanyola del Vallès",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935 807 602",
+      "email": "b.cerdanyola@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422880/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.4928513,
+        "longitude": 2.1423524,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422880/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422880",
+      "municipalityCode": "08266",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-matadepera-angel-guimera",
+    "slug": "biblioteca-angel-guimera-matadepera",
+    "name": "Biblioteca Àngel Guimerà (Matadepera)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/matadepera-biblioteca-angel-guimera",
+    "address": "Carrer Pere Aldavert, 4 (al Casal de Cultura), 08230 Matadepera",
+    "country": "ES",
+    "city": "Matadepera",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 300 192",
+      "email": "b.matadepera.ag@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423900/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.599654,
+        "longitude": 2.028119,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423900/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423900",
+      "municipalityCode": "08120",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-montcada-i-reixac-can-sant-joan",
+    "slug": "biblioteca-can-sant-joan-montcada-i-reixac",
+    "name": "Biblioteca Can Sant Joan (Montcada i Reixac)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/montcada-i-reixac-biblioteca-can-sant-joan",
+    "address": "Carrer Turó, 45, 08110 Montcada i Reixac",
+    "country": "ES",
+    "city": "Montcada i Reixac",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935751901",
+      "email": "b.montcada.csj@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423444/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.471174,
+        "longitude": 2.183066,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423444/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423444",
+      "municipalityCode": "08125",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-montcada-i-reixac-elisenda-de-montcada",
+    "slug": "biblioteca-elisenda-de-montcada-montcada-i-reixac",
+    "name": "Biblioteca Elisenda de Montcada (Montcada i Reixac)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/montcada-i-reixac-biblioteca-elisenda-de-montcada",
+    "address": "Carrer Tarragona, 32, 08110 Montcada i Reixac",
+    "country": "ES",
+    "city": "Montcada i Reixac",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "934 925 959",
+      "email": "b.montcada.em@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423436/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.492383,
+        "longitude": 2.185388,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423436/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423436",
+      "municipalityCode": "08125",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-palau-solita-i-plegamans-l-alzina",
+    "slug": "biblioteca-l-alzina-palau-solita-i-plegamans",
+    "name": "Biblioteca L'Alzina (Palau-solità i Plegamans)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/palau-solita-i-plegamans-biblioteca-l-alzina",
+    "address": "Avinguda Nostra Sra. de Montserrat, 30, 08184 Palau-solità i Plegamans",
+    "country": "ES",
+    "city": "Palau-solità i Plegamans",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935 188 652",
+      "email": "b.palau-solita@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca408611900/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.5897056,
+        "longitude": 2.1791054,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca408611900/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca408611900",
+      "municipalityCode": "08156",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-polinya-neus-catala",
+    "slug": "biblioteca-neus-catala-polinya",
+    "name": "Biblioteca Neus Català (Polinyà)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/polinya-biblioteca-neus-catala",
+    "address": "Avinguda de Sentmenat, 70-72, 08213 Polinyà",
+    "country": "ES",
+    "city": "Polinyà",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "email": "b.polinya@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423748/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.555001,
+        "longitude": 2.159046,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423748/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423748",
+      "municipalityCode": "08167",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-ripollet-biblioteca",
+    "slug": "biblioteca-ripollet",
+    "name": "Biblioteca (Ripollet)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/ripollet-biblioteca",
+    "address": "Carretera Estació, s/n, 08291 Ripollet",
+    "country": "ES",
+    "city": "Ripollet",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935 864 230",
+      "email": "b.ripollet@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422984/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.496442,
+        "longitude": 2.152488,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422984/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422984",
+      "municipalityCode": "08180",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-rubi-mestre-marti-tauler",
+    "slug": "biblioteca-mestre-marti-tauler-rubi",
+    "name": "Biblioteca Mestre Martí Tauler (Rubí)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/rubi-biblioteca-mestre-marti-tauler",
+    "address": "Carrer Aribau, 5, 08191 Rubí",
+    "country": "ES",
+    "city": "Rubí",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "email": "b.rubi.mmt@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca21313829/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.4925749,
+        "longitude": 2.0368541,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca21313829/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca21313829",
+      "municipalityCode": "08184",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-cugat-del-valles-central-gabriel-ferrater",
+    "slug": "biblioteca-central-gabriel-ferrater-sant-cugat-del-valles",
+    "name": "Biblioteca Central Gabriel Ferrater (Sant Cugat del Vallès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-cugat-del-valles-biblioteca-central-gabriel-ferrater",
+    "address": "Avinguda Pla del Vinyet, 40., 08172 Sant Cugat del Vallès",
+    "country": "ES",
+    "city": "Sant Cugat del Vallès",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935 892 749",
+      "email": "b.st.cugatv.gf@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423908/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.469466,
+        "longitude": 2.086996,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423908/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423908",
+      "municipalityCode": "08205",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-cugat-del-valles-mira-sol-marta-pessarrodona",
+    "slug": "biblioteca-mira-sol-marta-pessarrodona-sant-cugat-del-valles",
+    "name": "Biblioteca Mira-sol Marta Pessarrodona (Sant Cugat del Vallès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-cugat-del-valles-biblioteca-mira-sol-marta-pessarrodona",
+    "address": "Plaça Ausias March, 2, 08195 Sant Cugat del Vallès",
+    "country": "ES",
+    "city": "Sant Cugat del Vallès",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935 657 097",
+      "email": "b.st.cugatv.mp@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424376/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.470435,
+        "longitude": 2.06161,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424376/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424376",
+      "municipalityCode": "08205",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-cugat-del-valles-volpelleres-miquel-batllori",
+    "slug": "biblioteca-volpelleres-miquel-batllori-sant-cugat-del-valles",
+    "name": "Biblioteca Volpelleres - Miquel Batllori (Sant Cugat del Vallès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-cugat-del-valles-biblioteca-volpelleres-miquel-batllori",
+    "address": "Pau Muñoz i Castanyer, 3 - 5, 08174 Sant Cugat del Vallès",
+    "country": "ES",
+    "city": "Sant Cugat del Vallès",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935 657 077",
+      "email": "b.st.cugatv.mb@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca29879457/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.484874,
+        "longitude": 2.066623,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca29879457/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca29879457",
+      "municipalityCode": "08205",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sant-quirze-del-valles-marcel-ayats",
+    "slug": "biblioteca-marcel-ayats-sant-quirze-del-valles",
+    "name": "Biblioteca Marcel Ayats (Sant Quirze del Vallès)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sant-quirze-del-valles-biblioteca-marcel-ayats",
+    "address": "Carrer Eduard Toldrà, s/n, 08192 Sant Quirze del Vallès",
+    "country": "ES",
+    "city": "Sant Quirze del Vallès",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 219 547",
+      "email": "b.st.quirzev@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423956/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.534383,
+        "longitude": 2.073415,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423956/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423956",
+      "municipalityCode": "08238",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-santa-perpetua-de-mogoda-josep-jardi",
+    "slug": "biblioteca-josep-jardi-santa-perpetua-de-mogoda",
+    "name": "Biblioteca Josep Jardí (Santa Perpètua de Mogoda)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/santa-perpetua-de-mogoda-biblioteca-josep-jardi",
+    "address": "Passatge de Mas Granollacs, 08130 Santa Perpètua de Mogoda",
+    "country": "ES",
+    "city": "Santa Perpètua de Mogoda",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "935606222",
+      "email": "b.st.perpetua@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423636/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.52731,
+        "longitude": 2.185131,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423636/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423636",
+      "municipalityCode": "08260",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-sentmenat-frederic-alfonso-i-orfila",
+    "slug": "biblioteca-frederic-alfonso-i-orfila-sentmenat",
+    "name": "Biblioteca Frederic Alfonso i Orfila (Sentmenat)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/sentmenat-biblioteca-frederic-alfonso-i-orfila",
+    "address": "Passeig de l'Església, 6, 08181 Sentmenat",
+    "country": "ES",
+    "city": "Sentmenat",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 152 300",
+      "email": "b.sentmenat.fao@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423652/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.606303,
+        "longitude": 2.135944,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423652/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423652",
+      "municipalityCode": "08267",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-terrassa-central",
+    "slug": "biblioteca-central-terrassa",
+    "name": "Biblioteca Central (Terrassa)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/terrassa-biblioteca-central",
+    "address": "Passeig de Les Lletres, 1, 08221 Terrassa",
+    "country": "ES",
+    "city": "Terrassa",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 894 589",
+      "email": "bct@terrassa.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423088/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.568644,
+        "longitude": 2.010145,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423088/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423088",
+      "municipalityCode": "08279",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-terrassa-districte-2",
+    "slug": "biblioteca-districte-2-terrassa",
+    "name": "Biblioteca Districte 2 (Terrassa)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/terrassa-biblioteca-districte-2",
+    "address": "C. Sant Cosme, 157, 08222 Terrassa",
+    "country": "ES",
+    "city": "Terrassa",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 869 162",
+      "email": "bd2@terrassa.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423972/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.564563,
+        "longitude": 2.029417,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423972/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423972",
+      "municipalityCode": "08279",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-terrassa-districte-3",
+    "slug": "biblioteca-districte-3-terrassa",
+    "name": "Biblioteca Districte 3 (Terrassa)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/terrassa-biblioteca-districte-3",
+    "address": "Carrer del Germà Joaquim, 66, 08223 Terrassa",
+    "country": "ES",
+    "city": "Terrassa",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 397 014",
+      "email": "bd3@terrassa.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca13853783/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.555849,
+        "longitude": 2.02052,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca13853783/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca13853783",
+      "municipalityCode": "08279",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-terrassa-districte-4",
+    "slug": "biblioteca-districte-4-terrassa",
+    "name": "Biblioteca Districte 4 (Terrassa)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/terrassa-biblioteca-districte-4",
+    "address": "Carrer de l'Infant Martí, 183, 08224 Terrassa",
+    "country": "ES",
+    "city": "Terrassa",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 397 423",
+      "email": "bd4@terrassa.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424184/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.55805,
+        "longitude": 2.000928,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424184/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424184",
+      "municipalityCode": "08279",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-terrassa-districte-5",
+    "slug": "biblioteca-districte-5-terrassa",
+    "name": "Biblioteca Districte 5 (Terrassa)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/terrassa-biblioteca-districte-5",
+    "address": "Carrer del Jocs Olímpics, 7, 08225 Terrassa",
+    "country": "ES",
+    "city": "Terrassa",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 350 927",
+      "email": "bd5@terrassa.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423684/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.57609,
+        "longitude": 2.0078293,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423684/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423684",
+      "municipalityCode": "08279",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-terrassa-districte-6",
+    "slug": "biblioteca-districte-6-terrassa",
+    "name": "Biblioteca Districte 6 (Terrassa)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/terrassa-biblioteca-districte-6",
+    "address": "Rambla de Francesc Macià, 191-193, 08226 Terrassa",
+    "country": "ES",
+    "city": "Terrassa",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 397 420",
+      "email": "bd6@terrassa.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423692/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.577306,
+        "longitude": 2.026105,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423692/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423692",
+      "municipalityCode": "08279",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-vacarisses-el-castell",
+    "slug": "biblioteca-el-castell-vacarisses",
+    "name": "Biblioteca El Castell (Vacarisses)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/vacarisses-biblioteca-el-castell",
+    "address": "Carrer Major, 3. Edifici El Castell, 08233 Vacarisses",
+    "country": "ES",
+    "city": "Vacarisses",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "email": "b.vacarisses.ec@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424220/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.607198,
+        "longitude": 1.917898,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca424220/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca424220",
+      "municipalityCode": "08291",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-viladecavalls-pere-calders",
+    "slug": "biblioteca-pere-calders-viladecavalls",
+    "name": "Biblioteca Pere Calders (Viladecavalls)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/viladecavalls-biblioteca-pere-calders",
+    "address": "Masia Can Turu, s/n, 08232 Viladecavalls",
+    "country": "ES",
+    "city": "Viladecavalls",
+    "cityId": "valles-occidental",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "937 341 802",
+      "email": "b.viladecavalls.pc@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423724/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.55319,
+        "longitude": 1.95155,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca423724/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca423724",
+      "municipalityCode": "08300",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  }
+]

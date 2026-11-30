@@ -62,9 +62,18 @@ for (const locale of ['es', 'ca'] as const) {
       `${locale}: ${city} centre pages show their exact verified Leaflet marker`,
       { tag: '@mobile' },
       async ({ page }) => {
-        const cityCentres = sources.filter(
-          (s) => s.institution.cityId === city,
+        // Library pages (one template, Diputació data) are sampled: three per section,
+        // to keep the run bounded; a unit test checks every library's location.
+        const inCity = sources.filter((s) => s.institution.cityId === city);
+        const libraries = inCity.filter(
+          (s) => s.platform === 'diba-biblioteques',
         );
+        const cityCentres = [
+          ...inCity.filter((s) => s.platform !== 'diba-biblioteques'),
+          ...libraries
+            .filter((s) => centreProfile(s.institution.id).location)
+            .slice(0, 3),
+        ];
         test.setTimeout(30_000 + cityCentres.length * 3_000);
         for (const source of cityCentres) {
           const profile = centreProfile(source.institution.id);
