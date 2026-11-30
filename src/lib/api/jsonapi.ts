@@ -11,8 +11,6 @@ import type { CourseListing, Snapshot, SnapshotCentre } from '../catalog/types';
 
 export const API_BASE = '/api/v1';
 export const MEDIA_TYPE = 'application/vnd.api+json';
-/** Courses per page of a city's course collection. */
-export const COURSES_PER_PAGE = 500;
 
 type Links = Record<string, string | null>;
 interface ResourceObject {
@@ -47,8 +45,8 @@ const cityPath = (city: string) => `${API_BASE}/cities/${city}.json`;
 const centrePath = (centre: string) => `${API_BASE}/centres/${centre}.json`;
 export const cityCentresPath = (city: string) =>
   `${API_BASE}/cities/${city}/centres.json`;
-export const cityCoursesPath = (city: string, page: number) =>
-  `${API_BASE}/cities/${city}/courses/${page}.json`;
+export const cityCoursesPath = (city: string) =>
+  `${API_BASE}/cities/${city}/courses.json`;
 export const centreCoursesPath = (centre: string) =>
   `${API_BASE}/centres/${centre}/courses.json`;
 
@@ -74,7 +72,7 @@ function cityResource(
     },
     relationships: {
       centres: { links: { related: cityCentresPath(city.id) } },
-      courses: { links: { related: cityCoursesPath(city.id, 1) } },
+      courses: { links: { related: cityCoursesPath(city.id) } },
     },
     links: { self: cityPath(city.id) },
   };
@@ -155,11 +153,6 @@ export function buildApi(snapshot: Snapshot, today: string) {
       ),
     ]),
   );
-  const coursePages = (city: string) =>
-    Math.max(
-      1,
-      Math.ceil((cityCourses.get(city)?.length ?? 0) / COURSES_PER_PAGE),
-    );
 
   return {
     entry: (): ApiDocument =>
@@ -200,27 +193,15 @@ export function buildApi(snapshot: Snapshot, today: string) {
         cityCentresPath(id),
       ),
 
-    coursePages: (id: string) =>
-      Array.from({ length: coursePages(id) }, (_, i) => i + 1),
-
-    cityCourses: (id: string, page: number): ApiDocument => {
+    // Every live course of the city in one document: the API cannot filter, so a
+    // client needs them all anyway (ADR 0015). check:build bounds the file size.
+    cityCourses: (id: string): ApiDocument => {
       const courses = cityCourses.get(id) ?? [];
-      const last = coursePages(id);
       return document(
         snapshot,
-        courses
-          .slice((page - 1) * COURSES_PER_PAGE, page * COURSES_PER_PAGE)
-          .map(courseResource),
-        cityCoursesPath(id, page),
-        {
-          links: {
-            first: cityCoursesPath(id, 1),
-            prev: page > 1 ? cityCoursesPath(id, page - 1) : null,
-            next: page < last ? cityCoursesPath(id, page + 1) : null,
-            last: cityCoursesPath(id, last),
-          },
-          meta: { total: courses.length, pages: last },
-        },
+        courses.map(courseResource),
+        cityCoursesPath(id),
+        { meta: { total: courses.length } },
       );
     },
 

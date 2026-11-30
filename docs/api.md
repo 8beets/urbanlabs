@@ -6,18 +6,18 @@ Start from the entry point and follow links; do not build URLs by hand beyond it
 
 ## Documents
 
-| Path                                     | `data`                                                        |
-| ---------------------------------------- | ------------------------------------------------------------- |
-| `/api/v1/index.json`                     | `null`; `links.cities` points to the city list                |
-| `/api/v1/cities.json`                    | every city or area with its own section (`cities`)            |
-| `/api/v1/cities/<city>.json`             | one city                                                      |
-| `/api/v1/cities/<city>/centres.json`     | the city's centres (`centres`)                                |
-| `/api/v1/cities/<city>/courses/<n>.json` | page `n` of the city's live courses (`courses`), 500 per page |
-| `/api/v1/centres/<centre>.json`          | one centre                                                    |
-| `/api/v1/centres/<centre>/courses.json`  | the centre's live courses (`courses`)                         |
+| Path                                    | `data`                                             |
+| --------------------------------------- | -------------------------------------------------- |
+| `/api/v1/index.json`                    | `null`; `links.cities` points to the city list     |
+| `/api/v1/cities.json`                   | every city or area with its own section (`cities`) |
+| `/api/v1/cities/<city>.json`            | one city                                           |
+| `/api/v1/cities/<city>/centres.json`    | the city's centres (`centres`)                     |
+| `/api/v1/cities/<city>/courses.json`    | every live course in the city (`courses`)          |
+| `/api/v1/centres/<centre>.json`         | one centre                                         |
+| `/api/v1/centres/<centre>/courses.json` | the centre's live courses (`courses`)              |
 
 - **Collections** are not filtered, sorted or searched on request: the files are static, and query parameters are ignored. Filter on the device, as the website's search does.
-- **Pagination:** the city course pages carry `links.first`, `prev`, `next` and `last` (`null` when there is none) and `meta.total` and `meta.pages`.
+- **No pagination:** every collection is one document with `meta.total`. Since filtering happens on the device, an app needs the whole collection anyway. If a city grows too large, its collection will get JSON:API pagination links (`links.next`), so treat a missing `next` link as the end.
 - **Live courses** are those that have not ended as of the build, in the website's listing order. Cancelled and sold-out courses are included and flagged.
 - **`meta.generatedAt`** on every document is when the catalogue was exported from the database.
 - **Unknown values are `null`**, never guessed: for example a `null` `priceCents` means the source does not publish a price, not that the course is free.

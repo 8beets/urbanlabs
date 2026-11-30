@@ -8,7 +8,8 @@ A mobile app needs the catalogue in a stable, documented format. The website is 
 
 ## Decision
 
-- Publish a read-only JSON:API 1.1 under `/api/v1/`, prerendered from the same snapshot as the pages (`src/lib/api/jsonapi.ts`): an entry point, the cities, each city's centres and paged live courses (500 per page), and each centre with its live courses. Documented in `docs/api.md`.
+- Publish a read-only JSON:API 1.1 under `/api/v1/`, prerendered from the same snapshot as the pages (`src/lib/api/jsonapi.ts`): an entry point, the cities, each city's centres and live courses, and each centre with its live courses. Documented in `docs/api.md`.
+- No pagination: each collection, including a city's live courses, is one document. Clients filter on the device, so they need the whole collection anyway, and pages would only add requests. Madrid, the largest city, has about 6,300 live courses (an estimated 400–600 KB gzipped); `check:build` fails a deploy if a city's course document exceeds 1 MiB gzipped, the point at which to page that collection.
 - No per-course documents: with about 10,000 editions they would use about half the per-version file budget. Courses are read through their city or centre.
 - No filtering, sorting or search on request. Clients filter on the device, as the website's search does.
 - Errors use Problem Details (RFC 9457, `application/problem+json`) instead of JSON:API error objects, so a client can tell an error from a document by its media type. Requests that match no file reach the Worker, where `src/pages/api/[...path].ts` answers `404` (or `405` for other methods) with a problem document instead of the HTML 404 page.
