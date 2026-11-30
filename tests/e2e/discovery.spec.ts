@@ -155,7 +155,9 @@ test('start month filter offers the next 12 months and composes through the URL'
   await expect(page.locator('#start')).toHaveValue(month!);
   // Seeded editions start on 2099-01-01; unknown or other months do not match.
   await page.goto('/es/barcelona/cursos?start=2099-01');
-  expect(await page.locator('article.course').count()).toBeGreaterThan(0);
+  // A retrying check: with a query in the URL the page first removes the unfiltered
+  // cards and then renders the filtered ones, so a one-off count can see none.
+  await expect(page.locator('article.course').first()).toBeVisible();
   await expect(
     page
       .getByRole('group', { name: 'Filtros aplicados', exact: true })
@@ -217,6 +219,30 @@ test('categories compose with search, pagination, and locale switching', async (
       name: 'Encara no hi ha cursos que coincideixin amb la teva cerca.',
     }),
   ).toBeVisible();
+});
+
+test('filters chosen while the search index loads are kept', async ({
+  page,
+}) => {
+  // Hold the index back so the choices are made before the search script is ready.
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/search/barcelona/live.json', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/es/barcelona/cursos');
+  await page.getByLabel('Buscar por título').fill('TEST');
+  await pickCentre(page, 'cc-pati-llimona');
+  release();
+  await expect(page.locator('[data-discovery-results]')).not.toHaveAttribute(
+    'aria-busy',
+  );
+  await expect(page.locator('#centre')).toHaveValue('cc-pati-llimona');
+  await expect(page.getByLabel('Buscar por título')).toHaveValue('TEST');
+  await submit(page);
+  expect(query(page).get('centre')).toBe('cc-pati-llimona');
+  expect(query(page).get('q')).toBe('TEST');
 });
 
 test('centre selection composes with categories, keyword, and language switching', async ({
