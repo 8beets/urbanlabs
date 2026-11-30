@@ -18,6 +18,10 @@ const errors = {
   verification: m.alertsVerificationFailed,
 } as const;
 const query = Astro.request.method === 'GET' ? Astro.url.search : '';
+// Labelled and sorted for the locale, like the city menus (stored names are Spanish).
+const cityOptions = data.cities
+  .map((city) => ({ id: city.id, label: sectionLabel(city, locale) }))
+  .sort((a, b) => a.label.localeCompare(b.label, locale));
 ---
 
 <SiteLayout
@@ -84,9 +88,9 @@ const query = Astro.request.method === 'GET' ? Astro.url.search : '';
               <option value="" disabled selected={!values.city}>
                 {m.alertsChooseCity({}, { locale })}
               </option>
-              {data.cities.map((city) => (
+              {cityOptions.map((city) => (
                 <option value={city.id} selected={values.city === city.id}>
-                  {sectionLabel(city, locale)}
+                  {city.label}
                 </option>
               ))}
             </select>

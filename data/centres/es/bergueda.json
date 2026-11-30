@@ -1,0 +1,98 @@
+[
+  {
+    "id": "bib-berga-ramon-vinyes-i-cluet",
+    "slug": "biblioteca-ramon-vinyes-i-cluet-berga",
+    "name": "Biblioteca Ramon Vinyes i Cluet (Berga)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/berga-biblioteca-ramon-vinyes-i-cluet",
+    "address": "Plaça Europa, 1, 08600 Berga",
+    "country": "ES",
+    "city": "Berga",
+    "cityId": "bergueda",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 221 308",
+      "email": "b.berga.rvc@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422856/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 42.099341,
+        "longitude": 1.847337,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422856/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422856",
+      "municipalityCode": "08022",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-gironella-biblioteca",
+    "slug": "biblioteca-gironella",
+    "name": "Biblioteca (Gironella)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/gironella-biblioteca",
+    "address": "Avinguda Països Catalans, 1, 08680 Gironella",
+    "country": "ES",
+    "city": "Gironella",
+    "cityId": "bergueda",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 228 013",
+      "email": "b.gironella@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca19693542/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 42.0311389,
+        "longitude": 1.8832715,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca19693542/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca19693542",
+      "municipalityCode": "08092",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-puig-reig-guillem-de-bergueda",
+    "slug": "biblioteca-guillem-de-bergueda-puig-reig",
+    "name": "Biblioteca Guillem de Berguedà (Puig-reig)",
+    "officialUrl": "https://bibliotecavirtual.diba.cat/ca/puig-reig-biblioteca-guillem-de-bergueda",
+    "address": "Passeig de la Riera de Sala, 5-7., 08692 Puig-Reig",
+    "country": "ES",
+    "city": "Puig-reig",
+    "cityId": "bergueda",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "938 380 191",
+      "email": "b.puigreig.gb@diba.cat",
+      "detailsSourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422976/format/json",
+      "detailsVerifiedAt": "2026-11-29",
+      "location": {
+        "latitude": 41.973859,
+        "longitude": 1.8753,
+        "sourceUrl": "https://do.diba.cat/api/tipus/punt/camp-punt_id/biblioteca422976/format/json",
+        "verifiedAt": "2026-11-29"
+      }
+    },
+    "registration": {
+      "platform": "diba-biblioteques",
+      "origin": "https://do.diba.cat",
+      "pointId": "biblioteca422976",
+      "municipalityCode": "08175",
+      "verifiedAt": "2026-11-29",
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
+    }
+  }
+]
