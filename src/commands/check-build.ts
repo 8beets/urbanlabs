@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { Command } from 'commander';
@@ -47,6 +47,9 @@ export const checkBuildCommand = new Command('check-build')
     const detailChunks = readdirSync(join(CLIENT, SEARCH_DIR)).flatMap(
       (city) => {
         const dir = join(SEARCH_DIR, city, 'details');
+        // A section without any edition (e.g. a new comarca whose libraries have no
+        // upcoming courses) has no detail files, so no directory either.
+        if (!existsSync(join(CLIENT, dir))) return [];
         return readdirSync(join(CLIENT, dir)).map((name) => {
           const path = join(dir, name);
           return {
