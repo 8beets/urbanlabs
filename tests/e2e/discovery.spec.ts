@@ -221,6 +221,30 @@ test('categories compose with search, pagination, and locale switching', async (
   ).toBeVisible();
 });
 
+test('filters chosen while the search index loads are kept', async ({
+  page,
+}) => {
+  // Hold the index back so the choices are made before the search script is ready.
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/search/barcelona/live.json', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/es/barcelona/cursos');
+  await page.getByLabel('Buscar por título').fill('TEST');
+  await pickCentre(page, 'cc-pati-llimona');
+  release();
+  await expect(page.locator('[data-discovery-results]')).not.toHaveAttribute(
+    'aria-busy',
+  );
+  await expect(page.locator('#centre')).toHaveValue('cc-pati-llimona');
+  await expect(page.getByLabel('Buscar por título')).toHaveValue('TEST');
+  await submit(page);
+  expect(query(page).get('centre')).toBe('cc-pati-llimona');
+  expect(query(page).get('q')).toBe('TEST');
+});
+
 test('centre selection composes with categories, keyword, and language switching', async ({
   page,
 }) => {
