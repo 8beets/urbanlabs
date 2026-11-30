@@ -155,7 +155,9 @@ test('start month filter offers the next 12 months and composes through the URL'
   await expect(page.locator('#start')).toHaveValue(month!);
   // Seeded editions start on 2099-01-01; unknown or other months do not match.
   await page.goto('/es/barcelona/cursos?start=2099-01');
-  expect(await page.locator('article.course').count()).toBeGreaterThan(0);
+  // A retrying check: with a query in the URL the page first removes the unfiltered
+  // cards and then renders the filtered ones, so a one-off count can see none.
+  await expect(page.locator('article.course').first()).toBeVisible();
   await expect(
     page
       .getByRole('group', { name: 'Filtros aplicados', exact: true })
