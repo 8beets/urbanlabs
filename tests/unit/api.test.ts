@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   API_BASE,
-  COURSES_PER_PAGE,
   buildApi,
   type ApiDocument,
 } from '../../src/lib/api/jsonapi';
@@ -115,7 +114,7 @@ describe('static JSON:API', () => {
       api.cities(),
       api.city('barcelona'),
       api.cityCentres('barcelona'),
-      api.cityCourses('barcelona', 1),
+      api.cityCourses('barcelona'),
       api.centre('cc-test'),
       api.centreCourses('cc-test'),
     ]) {
@@ -127,9 +126,12 @@ describe('static JSON:API', () => {
   });
 
   it('lists live courses only, cancelled ones flagged, unknown prices null', () => {
-    const courses = api.cityCourses('barcelona', 1);
+    const courses = api.cityCourses('barcelona');
     expect(asArray(courses).map((c) => c.id)).toEqual(['live', 'cancelled']);
-    expect(courses.meta).toMatchObject({ total: 2, pages: 1 });
+    expect(courses.meta).toMatchObject({ total: 2 });
+    expect(courses.links).toEqual({
+      self: '/api/v1/cities/barcelona/courses.json',
+    });
     const [live, cancelled] = courses.data as {
       attributes: Record<string, unknown>;
       relationships: Record<string, { data: unknown }>;
@@ -172,9 +174,7 @@ describe('static JSON:API', () => {
         .flatMap((city) => [
           api.city(city).links.self,
           api.cityCentres(city).links.self,
-          ...api
-            .coursePages(city)
-            .map((n) => api.cityCourses(city, n).links.self),
+          api.cityCourses(city).links.self,
         ]),
       ...api
         .centreIds()
@@ -186,40 +186,15 @@ describe('static JSON:API', () => {
     const related = JSON.stringify([
       api.cities(),
       api.cityCentres('barcelona'),
-      api.cityCourses('barcelona', 1),
+      api.cityCourses('barcelona'),
     ]).match(/\/api\/v1\/[^"]+\.json/g)!;
     for (const link of related) expect(built).toContain(link);
   });
 
-  it('pages a city’s courses with first, prev, next and last links', () => {
-    const many = buildApi(
-      snapshot(
-        Array.from({ length: COURSES_PER_PAGE + 1 }, (_, i) =>
-          edition({ id: `e${String(i).padStart(4, '0')}` }),
-        ),
-      ),
-      TODAY,
-    );
-    expect(many.coursePages('barcelona')).toEqual([1, 2]);
-    const first = many.cityCourses('barcelona', 1);
-    const second = many.cityCourses('barcelona', 2);
-    expect(asArray(first)).toHaveLength(COURSES_PER_PAGE);
-    expect(asArray(second)).toHaveLength(1);
-    expect(first.links).toMatchObject({
-      prev: null,
-      next: `${API_BASE}/cities/barcelona/courses/2.json`,
-      last: `${API_BASE}/cities/barcelona/courses/2.json`,
-    });
-    expect(second.links).toMatchObject({
-      prev: `${API_BASE}/cities/barcelona/courses/1.json`,
-      next: null,
-    });
-  });
-
-  it('gives a city without live courses one empty page', () => {
+  it('gives a city without live courses an empty collection', () => {
     const empty = buildApi(snapshot([]), TODAY);
-    expect(empty.coursePages('barcelona')).toEqual([1]);
-    expect(empty.cityCourses('barcelona', 1).data).toEqual([]);
+    expect(empty.cityCourses('barcelona').data).toEqual([]);
+    expect(empty.cityCourses('barcelona').meta.total).toBe(0);
   });
 });
 

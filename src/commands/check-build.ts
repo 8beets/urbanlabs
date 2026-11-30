@@ -20,6 +20,11 @@ const MAX_DETAIL_CHUNK_GZIP = 20 * 1024;
 // bundling the whole centre registry and zod; a script over this budget usually
 // imports server-only code.
 const MAX_SCRIPT_GZIP = 50 * 1024;
+// Each city's live courses are one JSON:API document (docs/adr/0015-static-json-api.md);
+// an app downloads it whole. If one fails, page that city's collection (or split the
+// city) before raising the budget.
+const API_CITIES_DIR = 'api/v1/cities';
+const MAX_CITY_COURSES_GZIP = 1024 * 1024;
 
 export const checkBuildCommand = new Command('check-build')
   .description('Check the static build against the Workers Free asset budgets')
@@ -53,6 +58,20 @@ export const checkBuildCommand = new Command('check-build')
       .map((path) => ({ path, gzip: gzipSync(readFileSync(path)).length }))
       .sort((a, b) => b.gzip - a.gzip);
     const largestIndex = liveIndexes.sort((a, b) => b.gzip - a.gzip)[0]!;
+    const cityCourses = readdirSync(join(CLIENT, API_CITIES_DIR), {
+      withFileTypes: true,
+    })
+      .filter((entry) => entry.isDirectory())
+      .map((city) => {
+        const path = join(API_CITIES_DIR, city.name, 'courses.json');
+        return {
+          path,
+          gzip: gzipSync(readFileSync(join(CLIENT, path))).length,
+        };
+      })
+      .sort((a, b) => b.gzip - a.gzip);
+    if (!cityCourses.length)
+      throw new Error('No city course document was built');
     console.info(
       JSON.stringify({
         event: 'static_build_budget',
@@ -71,6 +90,9 @@ export const checkBuildCommand = new Command('check-build')
         largestScript: scripts[0]?.path,
         largestScriptGzipBytes: scripts[0]?.gzip ?? 0,
         maxScriptGzipBytes: MAX_SCRIPT_GZIP,
+        largestCityCourses: cityCourses[0]!.path,
+        largestCityCoursesGzipBytes: cityCourses[0]!.gzip,
+        maxCityCoursesGzipBytes: MAX_CITY_COURSES_GZIP,
       }),
     );
     const failures = [
@@ -95,6 +117,12 @@ export const checkBuildCommand = new Command('check-build')
         .map(
           (script) =>
             `${script.path} is ${script.gzip} bytes gzipped (budget ${MAX_SCRIPT_GZIP})`,
+        ),
+      ...cityCourses
+        .filter((file) => file.gzip > MAX_CITY_COURSES_GZIP)
+        .map(
+          (file) =>
+            `${file.path} is ${file.gzip} bytes gzipped (budget ${MAX_CITY_COURSES_GZIP})`,
         ),
     ].filter(Boolean);
     for (const failure of failures) console.error(failure);
