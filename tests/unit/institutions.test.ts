@@ -28,7 +28,14 @@ describe('verified centre locations', () => {
         );
     }
     expect(centreProfile('cc-unknown')).toEqual({ slug: 'unknown' });
-    expect(centreProfile('fab-casa-del-mig').notice).toBe('temporary_closure');
+  });
+  it('uses the provisional FAB Casa del Mig site without a closure notice', () => {
+    const profile = centreProfile('fab-casa-del-mig');
+    expect(profile.notice).toBeUndefined();
+    expect(profile.location).toMatchObject({
+      latitude: 41.375795910633904,
+      longitude: 2.142385285771285,
+    });
   });
   it('links to the exact verified marker on OpenStreetMap', () => {
     const map = openStreetMapLocation(41.43088018380354, 2.1894124386376466)!;

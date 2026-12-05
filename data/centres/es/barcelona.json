@@ -339,22 +339,21 @@
     "slug": "fab-casa-del-mig",
     "name": "FAB Casa del Mig",
     "officialUrl": "https://www.fabcasadelmig.cat/",
-    "address": "C/ de Muntadas, 1–5, 08014 Barcelona",
+    "address": "C/ de Miquel Bleach, 24–30, 08014 Barcelona",
     "country": "ES",
     "city": "Barcelona",
     "cityId": "barcelona",
     "timezone": "Europe/Madrid",
     "profile": {
       "phone": "932914262",
-      "detailsSourceUrl": "https://guia.barcelona.cat/ca/detall/fab-casa-del-mig-punt-multimedia-tancat_2043113906.html",
-      "detailsVerifiedAt": "2026-11-06",
+      "detailsSourceUrl": "https://guia.barcelona.cat/ca/detall/fab-casa-del-mig-punt-multimedia_2043113906.html",
+      "detailsVerifiedAt": "2026-12-05",
       "location": {
-        "latitude": 41.37749033167263,
-        "longitude": 2.140748141715598,
-        "sourceUrl": "https://guia.barcelona.cat/ca/detall/fab-casa-del-mig-punt-multimedia-tancat_2043113906.html",
-        "verifiedAt": "2026-11-06"
+        "latitude": 41.375795910633904,
+        "longitude": 2.142385285771285,
+        "sourceUrl": "https://guia.barcelona.cat/ca/detall/fab-casa-del-mig-punt-multimedia_2043113906.html",
+        "verifiedAt": "2026-12-05"
       },
-      "notice": "temporary_closure",
       "email": "fabcasadelmig@fabcasadelmig.cat"
     },
     "registration": {

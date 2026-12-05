@@ -72,7 +72,7 @@ async function setup() {
         ]);
       }
     }
-    // Deliberately missing location, isolated in E2E state to exercise the honest fallback.
+    // Isolated fixture for the unknown-location fallback and closure notice.
     await db
       .prepare(
         "INSERT OR IGNORE INTO institutions (id,name,official_url,city,country,address,timezone) VALUES ('test-no-location','TEST unverified location','https://example.org','Barcelona','ES','TEST address','Europe/Madrid')",
@@ -80,7 +80,7 @@ async function setup() {
       .run();
     await db
       .prepare(
-        "INSERT OR IGNORE INTO institution_profiles (institution_id,slug) VALUES ('test-no-location','test-no-location')",
+        "INSERT OR IGNORE INTO institution_profiles (institution_id,slug,notice) VALUES ('test-no-location','test-no-location','temporary_closure')",
       )
       .run();
     // Its city (pages live under it) is known; only the map coordinates are missing.
