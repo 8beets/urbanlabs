@@ -144,28 +144,29 @@ for (const locale of ['es', 'ca'] as const) {
       '/search',
     );
     await expect(page.locator('.course')).toHaveCount(0);
+    await expect(page.locator('.error')).toContainText(
+      locale === 'es' ? 'cerrado temporalmente' : 'tancat temporalment',
+    );
     await page.goto(base);
     // Only centres flagged as temporarily closed carry the label, on any directory page.
     const closedNames = (await directoryLinks(page))
       .filter((link) => link.closed)
       .map((link) => link.name);
     expect(closedNames).toHaveLength(1);
-    expect(closedNames[0]).toContain('Casa del Mig');
+    expect(closedNames[0]).toContain('TEST unverified location');
     // The directory filter narrows the static list as the user types, ignoring accents.
     const visible = page.locator('.centre-directory article:visible');
     await page.locator('#centre-q').fill('casa del mig');
-    await expect(visible.locator('.closure-label')).toHaveText(
-      locale === 'es' ? 'Cerrado temporalmente' : 'Tancat temporalment',
-    );
+    await expect(visible).toHaveCount(1);
+    await expect(visible.locator('.closure-label')).toHaveCount(0);
     await page.locator('#centre-q').fill('civic pienc');
     await expect(visible).toHaveCount(1);
     await page.locator('#centre-q').fill('zzzz');
     await expect(visible).toHaveCount(0);
     await expect(page.locator('[data-centre-empty]')).toBeVisible();
     await page.goto(`${base}/fab-casa-del-mig`);
-    await expect(page.locator('.error')).toContainText(
-      locale === 'es' ? 'cerrado temporalmente' : 'tancat temporalment',
-    );
+    await expect(page.locator('main')).toContainText('Miquel Bleach');
+    await expect(page.locator('.error')).toHaveCount(0);
     expect((await page.goto(`${base}/unknown`))?.status()).toBe(404);
   });
 }
