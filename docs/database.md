@@ -27,8 +27,10 @@ centre profiles without fetching or reimporting courses. With Docker, use
 `docker compose exec app npm run centres:sync`. For an explicitly approved
 production update, use `npm run db:migrate:production` followed by
 `npm run centres:sync:production`. These commands update centre metadata only and
-preserve existing course data and provenance. New source imports also register
-profiles automatically.
+preserve existing course data and provenance. Pass `-- --source <approved-source-id>`
+to either npm command to sync only one source, without fetching courses. Sync
+production metadata before rebuilding the site: the build exports it from D1.
+New source imports also register profiles automatically.
 
 `0004_source_records_first_seen.sql` indexes the homepage's first-seen ordering.
 It does not change source timestamps, records or course identities. Latest additions
