@@ -9,3 +9,8 @@ playwright-report/
 test-results/
 src/paraglide/
 project.inlang/cache/
+# Kotlin Multiplatform app: Gradle output and Xcode-managed asset catalogs
+mobile/**/build/
+mobile/.gradle/
+mobile/.kotlin/
+mobile/iosApp/**/*.xcassets/
