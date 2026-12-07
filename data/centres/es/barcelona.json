@@ -345,6 +345,7 @@
     "cityId": "barcelona",
     "timezone": "Europe/Madrid",
     "profile": {
+      "notice": null,
       "phone": "932914262",
       "detailsSourceUrl": "https://guia.barcelona.cat/ca/detall/fab-casa-del-mig-punt-multimedia_2043113906.html",
       "detailsVerifiedAt": "2026-12-05",

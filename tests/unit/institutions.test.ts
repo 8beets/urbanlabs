@@ -31,7 +31,7 @@ describe('verified centre locations', () => {
   });
   it('uses the provisional FAB Casa del Mig site without a closure notice', () => {
     const profile = centreProfile('fab-casa-del-mig');
-    expect(profile.notice).toBeUndefined();
+    expect(profile.notice).toBeNull();
     expect(profile.location).toMatchObject({
       latitude: 41.375795910633904,
       longitude: 2.142385285771285,
