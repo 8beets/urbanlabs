@@ -4,7 +4,8 @@
   "license": "MIT",
   "private": true,
   "overrides": {
-    "minimatch": "^11.0.1"
+    "minimatch": "^11.0.1",
+    "ws": "^8.23.1"
   },
   "type": "module",
   "engines": {
