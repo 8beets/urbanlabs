@@ -404,6 +404,48 @@ describe('SQLite migration and ingestion contract', () => {
         .run('can-baste', 'cc-sant-andreu'),
     ).toThrow();
   });
+  it('clears the previously published FAB Casa del Mig closure when syncing its new address', async () => {
+    const source = getSource('miram-fab-casa-del-mig');
+    const address = 'C/ de Muntadas, 1–5, 08014 Barcelona';
+    await registerSource(db, {
+      ...source,
+      institution: {
+        ...source.institution,
+        address,
+      },
+    });
+
+    sqlite
+      .prepare(
+        'UPDATE institution_profiles SET notice=?, latitude=?, longitude=? WHERE institution_id=?',
+      )
+      .run(
+        'temporary_closure',
+        41.37749033167263,
+        2.140748141715598,
+        source.institution.id,
+      );
+
+    const centre = async () =>
+      (await snapshotOf(db)).centres.find(
+        (row) => row.slug === 'fab-casa-del-mig',
+      );
+    expect(await centre()).toMatchObject({
+      address,
+      latitude: 41.37749033167263,
+      longitude: 2.140748141715598,
+      notice: 'temporary_closure',
+    });
+
+    await registerSource(db, source);
+
+    expect(await centre()).toMatchObject({
+      address: 'C/ de Miquel Bleach, 24–30, 08014 Barcelona',
+      latitude: 41.375795910633904,
+      longitude: 2.142385285771285,
+      notice: null,
+    });
+  });
   it('lists the full directory and fails the export loudly when D1 is unavailable', async () => {
     for (let index = 0; index < 25; index++) {
       await registerSource(db, {
