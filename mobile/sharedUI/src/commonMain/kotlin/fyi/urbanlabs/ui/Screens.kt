@@ -53,6 +53,7 @@ import fyi.urbanlabs.catalog.Course
 import fyi.urbanlabs.catalog.CourseFilters
 import fyi.urbanlabs.catalog.DataCredit
 import fyi.urbanlabs.catalog.Topics
+import fyi.urbanlabs.catalog.formatSchedule
 import org.jetbrains.compose.resources.stringResource
 import urbanlabs.sharedui.generated.resources.Res
 import urbanlabs.sharedui.generated.resources.all_categories
@@ -186,6 +187,12 @@ private fun datesLabel(course: Course): String {
     val language = remember { interfaceLanguage() }
     return dateRange(course) { formatLocalDate(it, language) }
         ?: stringResource(Res.string.unknown_dates)
+}
+
+@Composable
+private fun scheduleLabel(schedule: String): String {
+    val language = remember { interfaceLanguage() }
+    return remember(schedule, language) { formatSchedule(schedule, language) }
 }
 
 // ---- City list ----
@@ -370,7 +377,7 @@ private fun CourseCard(course: Course, centre: Centre?, onOpen: (Course) -> Unit
             Text(course.title, style = MaterialTheme.typography.titleMedium)
             Place(course, centre)
             Text(datesLabel(course), style = MaterialTheme.typography.bodyMedium)
-            course.schedule?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+            course.schedule?.let { Text(scheduleLabel(it), style = MaterialTheme.typography.bodyMedium) }
             if (showsPrice(course)) {
                 Text(priceLabel(course), fontWeight = FontWeight.SemiBold)
             }
@@ -414,7 +421,7 @@ fun CourseDetailScreen(city: City, course: Course, centre: Centre?, onBack: () -
                 StatusLabel(stringResource(Res.string.temporarily_closed))
             }
             Text(datesLabel(course))
-            course.schedule?.let { Text(it) }
+            course.schedule?.let { Text(scheduleLabel(it)) }
             if (showsPrice(course)) Text(priceLabel(course), fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(8.dp))
             // The app only lists courses; registration happens on the official page.
