@@ -1,14 +1,12 @@
 import { sources } from '../sources';
 import { areaMunicipalities } from '../centres/registry';
 import { alertsAdvertised } from '../alerts/page';
-import type { AlertOptions } from '../alerts/options';
 import { defaultFilters, discover, type DiscoveryPageData } from './discovery';
 import { buildDate, loadSnapshot } from './snapshot-file';
 import {
   canonicalListing,
   catalogToday,
   filterCourses,
-  listCategories,
   isLive,
   listLatestCourses,
 } from './query';
@@ -106,18 +104,6 @@ export function loadSearchShell(city: string): DiscoveryPageData {
 
 export function alertsEnabled(): boolean {
   return alertsAdvertised(process.env);
-}
-
-/**
- * Live categories and the cities with their own section, as of this build, for the
- * alert form. Every alert belongs to one of these cities.
- */
-export function alertOptions(): AlertOptions {
-  const { snapshot, today } = context();
-  return {
-    categories: listCategories(snapshot, today),
-    cities: citiesFrom(snapshot, today).map(({ city }) => city),
-  };
 }
 
 export function officialSources(): OfficialSource[] {

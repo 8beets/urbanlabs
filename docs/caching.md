@@ -29,7 +29,7 @@ build assets.
 
 Only the alert pages and the 404 page run on the Worker. Alert pages send
 `Cache-Control: no-store` and keep tokens out of `Referer` headers. The alert
-form's categories and cities come from the prerendered `/alerts/options.json` asset,
+form's categories and cities come from the prerendered API document `/api/v1/cities`,
 so the Worker only reads D1 for subscriptions.
 
 References: [Workers static assets](https://developers.cloudflare.com/workers/static-assets/),

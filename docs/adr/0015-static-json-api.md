@@ -22,3 +22,11 @@ A mobile app needs the catalogue in a stable, documented format. The website is 
 - The API and the pages of a deploy always agree, and the API updates whenever the site is deployed.
 - A non-`GET` method on an existing document is answered by the static asset server with an empty `405`, not a problem document; routing every API request through the Worker would fix it but costs a Worker request per call. Documented as a limitation.
 - The 533 files of the fixture build count towards the per-version file budget, which `check:build` already enforces.
+
+## Addendum (2026-12-08): the website as an API client
+
+The website reads the API where an API document already holds what it needs, instead of publishing a second website-only file:
+
+- The alert pages take their cities and topics from `/api/v1/cities` (each city now carries its live `topics`), replacing `/alerts/options.json`. The Worker reads it through the `ASSETS` binding, so it still costs no D1 reads or extra Worker requests.
+- The browser search keeps its own files under `/search/` (ADR 0013). They are shaped for its size budget: a city's live index must stay under 150 KB gzipped and card details load per page, while the API's city course document carries every attribute of every course (estimated 400–600 KB gzipped for Madrid). Switching the search to the API would multiply the first download of every search.
+- Prerendered pages and the API are both built by the same functions in `src/lib/catalog/pages.ts` from one snapshot, so the pages do not fetch the API at build time.

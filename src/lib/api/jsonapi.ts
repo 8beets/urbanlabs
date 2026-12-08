@@ -1,6 +1,10 @@
 import { geographyCity } from '../locations/registry';
 import { defaultFilters } from '../catalog/discovery';
-import { canonicalListing, filterCourses } from '../catalog/query';
+import {
+  canonicalListing,
+  filterCourses,
+  listCategories,
+} from '../catalog/query';
 import { centrePagesFrom, citiesFrom, directoryFrom } from '../catalog/pages';
 import type { CourseListing, Snapshot, SnapshotCentre } from '../catalog/types';
 
@@ -58,6 +62,7 @@ function cityResource(
   snapshot: Snapshot,
   city: { id: string; name: string; country_code: string; region_id: string },
   courses: number,
+  today: string,
 ): ResourceObject {
   const region = snapshot.geography.regions.find(
     (r) => r.id === city.region_id,
@@ -71,6 +76,8 @@ function cityResource(
       countryCode: city.country_code,
       region: region ? { id: region.id, name: region.name } : null,
       liveCourses: courses,
+      // Topic ids with live courses in the city, in the website's fixed topic order.
+      topics: listCategories(snapshot, today, '', { city: city.id }),
       // Who publishes the city's data and its reuse terms; credit it when showing it.
       dataCredit: credit ? { name: credit.names.es, url: credit.url } : null,
     },
@@ -172,7 +179,7 @@ export function buildApi(snapshot: Snapshot, today: string) {
       document(
         snapshot,
         cities.map(({ city, courses }) =>
-          cityResource(snapshot, city, courses),
+          cityResource(snapshot, city, courses, today),
         ),
         `${API_BASE}/cities`,
       ),
@@ -183,7 +190,7 @@ export function buildApi(snapshot: Snapshot, today: string) {
       const page = cities.find(({ city }) => city.id === id)!;
       return document(
         snapshot,
-        cityResource(snapshot, page.city, page.courses),
+        cityResource(snapshot, page.city, page.courses, today),
         cityPath(id),
       );
     },
