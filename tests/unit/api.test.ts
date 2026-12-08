@@ -5,6 +5,7 @@ import {
   type ApiDocument,
 } from '../../src/lib/api/jsonapi';
 import { apiProblem, problemResponse } from '../../src/lib/api/problem';
+import { alertOptionsFrom } from '../../src/lib/alerts/options';
 import type {
   Snapshot,
   SnapshotCentre,
@@ -102,6 +103,7 @@ describe('static JSON:API', () => {
         id: 'ended',
         start_date: '2026-10-01',
         end_date: '2026-11-01',
+        category: 'CUINA',
       }),
       edition({ id: 'cancelled', is_cancelled: 1 }),
     ]),
@@ -154,6 +156,31 @@ describe('static JSON:API', () => {
       id: 'barcelona',
       attributes: { liveCourses: 2, region: { id: 'catalunya' } },
     });
+  });
+
+  it('lists the topics of live courses only on each city', () => {
+    expect(api.city('barcelona').data).toMatchObject({
+      attributes: { topics: ['idiomes'] },
+    });
+  });
+
+  it('gives the alert form its cities and topics from the city list', () => {
+    expect(alertOptionsFrom(api.cities())).toEqual({
+      categories: ['idiomes'],
+      cities: [{ id: 'barcelona', name: 'Barcelona', country_code: 'ES' }],
+    });
+    // Topics of several cities merge in the fixed topic order.
+    const city = (id: string, topics: string[]) => ({
+      type: 'cities',
+      id,
+      attributes: { name: id, countryCode: 'ES', topics, futureMember: 1 },
+    });
+    expect(
+      alertOptionsFrom({
+        data: [city('a', ['idiomes', 'altres']), city('b', ['musica'])],
+      }).categories,
+    ).toEqual(['musica', 'idiomes', 'altres']);
+    expect(() => alertOptionsFrom({ data: null })).toThrow();
   });
 
   it('links centres to their city and courses, and every related link is a built document', () => {

@@ -24,7 +24,7 @@ Start from the entry point and follow links; do not build URLs by hand beyond it
 
 ## Resources
 
-- **`cities`:** `name`, `countryCode`, `region` (`id`, `name`), `liveCourses`, `dataCredit` (`name`, `url`: who publishes the city's data and its reuse terms). Relationships `centres` and `courses` (links only).
+- **`cities`:** `name`, `countryCode`, `region` (`id`, `name`), `liveCourses`, `topics` (the website's topic ids with live courses in the city, in the website's order), `dataCredit` (`name`, `url`: who publishes the city's data and its reuse terms). Relationships `centres` and `courses` (links only).
 - **`centres`:** `name`, `slug`, `address`, `officialUrl`, `description`, `descriptionLanguage`, `phone`, `email`, `latitude`, `longitude`, `notice` (`temporary_closure` or `null`). Relationships `city` (with data) and `courses` (link).
 - **`courses`:** `title`, `topic` (the website's topic id), `startDate`, `endDate` (ISO dates), `schedule` (text as published by the source), `priceCents`, `currency`, `cancelled`, `soldOut`, `organizer`, `municipality` (only in area sections), `officialUrl` (where to read more and register), `lastVerifiedAt`. Relationships `centre` and `city` (with data). Courses have no document of their own.
 
