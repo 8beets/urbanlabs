@@ -134,8 +134,9 @@ unknown end dates, category groups expanded before pagination). The integration 
 run the same assertions as before through export + pure code.
 
 Only the alert pages use D1 at request time, and only for subscriptions. The categories
-and cities their form offers come from `/alerts/options.json`, prerendered from the
-snapshot and read through the Worker's `ASSETS` binding (`src/lib/alerts/options.ts`).
+and cities their form offers come from the public API's city list (`/api/v1/cities`,
+with each city's live `topics`), prerendered from the snapshot and read through the
+Worker's `ASSETS` binding (`src/lib/alerts/options.ts`).
 
 Discovery sorts unexpired cancelled editions last before pagination; the homepage
 excludes them. Search accepts `cancellation=hide` or `cancellation=only` (omitting it

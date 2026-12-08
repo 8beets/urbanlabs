@@ -1,6 +1,5 @@
 import type { Locale } from '../../i18n/ui';
-import type { City } from '../locations/geography';
-import { loadAlertOptions } from './options';
+import { loadAlertOptions, type AlertCity } from './options';
 import { verifyTurnstile } from './adapters/turnstile';
 import { describeTarget } from './emails';
 import { createEmailSender, type EmailConfig } from './sender';
@@ -51,7 +50,11 @@ export function alertsAdvertised(
   return vars.EMAIL_PROVIDER === 'brevo' && Boolean(vars.EMAIL_FROM);
 }
 
-function context(env: AlertEnv, origin: string, cities: City[]): AlertContext {
+function context(
+  env: AlertEnv,
+  origin: string,
+  cities: AlertCity[],
+): AlertContext {
   return {
     db: env.DB,
     sender: createEmailSender(env),
@@ -67,7 +70,7 @@ export interface SignupPageData {
   error?: 'email' | 'target' | 'verification';
   siteKey: string;
   categories: string[];
-  cities: City[];
+  cities: AlertCity[];
   values: { email: string; category: string; city: string };
 }
 
