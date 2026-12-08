@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish, the default. Wording follows the website's messages/es.json. -->
+<resources>
+    <string name="app_name">UrbanLabs</string>
+    <string name="cities_title">Cursos y talleres por ciudad</string>
+    <string name="cities_intro">Elige una ciudad para buscar sus cursos y talleres.</string>
+    <string name="no_cities">Todavía no hay ciudades con cursos.</string>
+    <string name="city_course_count">%1$d cursos</string>
+    <string name="city_courses_title">Cursos y talleres en %1$s</string>
+    <string name="loading_courses">Cargando los cursos…</string>
+    <string name="load_failed">No se han podido cargar los datos. Comprueba la conexión.</string>
+    <string name="retry">Volver a intentarlo</string>
+    <string name="back">Volver</string>
+    <string name="search">Buscar por título</string>
+    <string name="search_example">Ej. fotografía, yoga…</string>
+    <string name="clear_search">Borrar la búsqueda</string>
+    <string name="all_categories">Todas las categorías</string>
+    <string name="hide_sold_out">Ocultar sin plazas</string>
+    <string name="course_results">Cursos encontrados: %1$d</string>
+    <string name="clear_filters">Limpiar filtros</string>
+    <string name="empty">Todavía no hay cursos que coincidan con tu búsqueda.</string>
+    <string name="cancelled">Cancelado</string>
+    <string name="sold_out">Sin plazas</string>
+    <string name="temporarily_closed">Cerrado temporalmente</string>
+    <string name="unknown_price">Precio por confirmar</string>
+    <string name="price_from_organizer">Precio: consultar con %1$s</string>
+    <string name="free_price">Gratis</string>
+    <string name="unknown_dates">Fechas por confirmar</string>
+    <string name="verified">Consultado el %1$s</string>
+    <string name="source">Consultar fuente oficial</string>
+    <string name="centre_website">Web del centro</string>
+    <string name="data_credit">Origen de los datos: %1$s</string>
+    <string name="topic_arts">Artes plásticas y manualidades</string>
+    <string name="topic_photography">Fotografía y audiovisual</string>
+    <string name="topic_music">Música y canto</string>
+    <string name="topic_dance">Danza y baile</string>
+    <string name="topic_theatre">Teatro y artes escénicas</string>
+    <string name="topic_fitness">Actividad física y salud</string>
+    <string name="topic_wellbeing">Bienestar y crecimiento personal</string>
+    <string name="topic_cooking">Cocina y gastronomía</string>
+    <string name="topic_languages">Idiomas</string>
+    <string name="topic_humanities">Humanidades y ciencia</string>
+    <string name="topic_technology">Tecnología e informática</string>
+    <string name="topic_nature">Naturaleza y medio ambiente</string>
+    <string name="topic_other">Otros</string>
+</resources>

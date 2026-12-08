@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Catalan. Wording follows the website's messages/ca.json. -->
+<resources>
+    <string name="app_name">UrbanLabs</string>
+    <string name="cities_title">Cursos i tallers per ciutat</string>
+    <string name="cities_intro">Tria una ciutat per cercar-ne els cursos i tallers.</string>
+    <string name="no_cities">Encara no hi ha ciutats amb cursos.</string>
+    <string name="city_course_count">%1$d cursos</string>
+    <string name="city_courses_title">Cursos i tallers a %1$s</string>
+    <string name="loading_courses">S’estan carregant els cursos…</string>
+    <string name="load_failed">No s’han pogut carregar les dades. Comprova la connexió.</string>
+    <string name="retry">Torna-ho a provar</string>
+    <string name="back">Tornar</string>
+    <string name="search">Cerca per títol</string>
+    <string name="search_example">P. ex. fotografia, ioga…</string>
+    <string name="clear_search">Esborra la cerca</string>
+    <string name="all_categories">Totes les categories</string>
+    <string name="hide_sold_out">Amaga els cursos sense places</string>
+    <string name="course_results">Cursos trobats: %1$d</string>
+    <string name="clear_filters">Neteja els filtres</string>
+    <string name="empty">Encara no hi ha cursos que coincideixin amb la teva cerca.</string>
+    <string name="cancelled">Cancel·lat</string>
+    <string name="sold_out">Sense places</string>
+    <string name="temporarily_closed">Tancat temporalment</string>
+    <string name="unknown_price">Preu per confirmar</string>
+    <string name="price_from_organizer">Preu: consulteu-lo amb %1$s</string>
+    <string name="free_price">Gratuït</string>
+    <string name="unknown_dates">Dates per confirmar</string>
+    <string name="verified">Consultat el %1$s</string>
+    <string name="source">Consulta la font oficial</string>
+    <string name="centre_website">Web del centre</string>
+    <string name="data_credit">Origen de les dades: %1$s</string>
+    <string name="topic_arts">Arts plàstiques i manualitats</string>
+    <string name="topic_photography">Fotografia i audiovisual</string>
+    <string name="topic_music">Música i cant</string>
+    <string name="topic_dance">Dansa i ball</string>
+    <string name="topic_theatre">Teatre i arts escèniques</string>
+    <string name="topic_fitness">Activitat física i salut</string>
+    <string name="topic_wellbeing">Benestar i creixement personal</string>
+    <string name="topic_cooking">Cuina i gastronomia</string>
+    <string name="topic_languages">Idiomes</string>
+    <string name="topic_humanities">Humanitats i ciència</string>
+    <string name="topic_technology">Tecnologia i informàtica</string>
+    <string name="topic_nature">Natura i medi ambient</string>
+    <string name="topic_other">Altres</string>
+</resources>
