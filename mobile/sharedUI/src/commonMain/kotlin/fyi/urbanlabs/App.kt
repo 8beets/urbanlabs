@@ -1,49 +1,42 @@
 package fyi.urbanlabs
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.safeContentPadding
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import org.jetbrains.compose.resources.painterResource
-
-import urbanlabs.sharedui.generated.resources.Res
-import urbanlabs.sharedui.generated.resources.compose_multiplatform
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import fyi.urbanlabs.ui.CatalogViewModel
+import fyi.urbanlabs.ui.CitiesScreen
+import fyi.urbanlabs.ui.CityCoursesScreen
+import fyi.urbanlabs.ui.CourseDetailScreen
+import fyi.urbanlabs.ui.Load
+import fyi.urbanlabs.ui.Screen
 
 @Composable
-@Preview
-fun App() {
+fun App(viewModel: CatalogViewModel) {
     MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
-        Column(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
-            }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
-                }
-            }
+        val screen by viewModel.screen.collectAsState()
+        when (val current = screen) {
+            Screen.Cities -> CitiesScreen(
+                cities = viewModel.cities.collectAsState().value,
+                onRetry = viewModel::retryCities,
+                onOpen = viewModel::openCity,
+            )
+            is Screen.CityCourses -> CityCoursesScreen(
+                city = current.city,
+                state = viewModel.city.collectAsState().value,
+                onFilters = viewModel::setFilters,
+                onRetry = viewModel::retryCatalog,
+                onOpen = viewModel::openCourse,
+                onBack = { viewModel.back() },
+            )
+            is Screen.CourseDetail -> CourseDetailScreen(
+                city = current.city,
+                course = current.course,
+                centre = current.course.centreId?.let { id ->
+                    (viewModel.city.value.catalog as? Load.Ready)?.value?.centres?.get(id)
+                },
+                onBack = { viewModel.back() },
+            )
         }
     }
 }
