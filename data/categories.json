@@ -69,7 +69,9 @@
       "7- ARTS ESCÈNIQUES I BALL",
       "Dansa i ball - anuals",
       "Dansa i ball - monogràfics",
-      "BALLS I DANCES"
+      "BALLS I DANCES",
+      "BALLS DE SALÓ O BALLS TRADICIONALS",
+      "FARINERA DANSA"
     ],
     "teatre": [
       "TEATRE",
@@ -80,7 +82,8 @@
       "Escola d'Arts Escèniques Tísner (4 a 17 anys)",
       "CIRC",
       "Teatro y Artes Escénicas",
-      "Teatre i arts escèniques"
+      "Teatre i arts escèniques",
+      "FARINERA ARTS ESCÈNIQUES"
     ],
     "activitat-fisica": [
       "ACTIVITAT FÍSICA",
@@ -119,7 +122,7 @@
       "A taula! Tallers de cuina",
       "Vins i altres begudes"
     ],
-    "idiomes": ["IDIOMES", "LLENGÜES", "4- LLENGÜES", "Idiomas"],
+    "idiomes": ["IDIOMES", "LLENGÜES", "4- LLENGÜES", "Idiomas", "Llengua"],
     "humanitats-i-ciencia": [
       "HUMANITATS",
       "CIÈNCIES I HUMANITATS",
@@ -143,7 +146,9 @@
       "Espai Dona",
       "Ciència, literatura i pensament",
       "Lectura i escriptura",
-      "HUMAN. I CIENC. SOC."
+      "HUMAN. I CIENC. SOC.",
+      "Itineraris culturals",
+      "Dissabtes de ciència familiar"
     ],
     "tecnologia": [
       "NOVES TECNOLOGIES",
@@ -161,7 +166,8 @@
       "Comunicació, noves tecnologies i robòtica",
       "Informàtica, internet i noves tecnologies",
       "ESPAI D'INFORMÀTICA",
-      "INFORM. I COMUNIC."
+      "INFORM. I COMUNIC.",
+      "Tecnològics"
     ],
     "natura": [
       "Medi ambient",
@@ -281,7 +287,27 @@
     "TALLERS EN FAMILIA",
     "Adults",
     "Tots els públics",
-    "Nadons"
+    "Nadons",
+    "AVÍS - ULTIMS SEMINARIS - ITINERARIS OD26",
+    "Creatius",
+    "Cultura i Coneixement",
+    "DIVERSOS",
+    "Els més populars",
+    "Especials 8M",
+    "Espectacles familiars",
+    "FARINERA AMB EL TEU NADÓ",
+    "INTENSIUS ADULTS",
+    "INTENSIUS INFANTILS",
+    "INTENSIUS JOVE",
+    "MEMÒRIA I SALUT",
+    "PATI DE BUTAQUES",
+    "PORTES OBERTES",
+    "SALUT I QUALITAT DE VIDA",
+    "SETMANA 7 - Festival de la ciència",
+    "TALLERS DE VOLUNTARIS 2026-2027",
+    "Tallers Infantils i familiars",
+    "Tallers per a gent gran",
+    "VINE A SABER-NE MÉS"
   ],
   "audiences": {
     "families": [
@@ -301,7 +327,11 @@
       "ACTIVITATS EN FAMÍLIA",
       "FAMILIAR",
       "TALLERS EN FAMILIA",
-      "Nadons"
+      "Nadons",
+      "Dissabtes de ciència familiar",
+      "Espectacles familiars",
+      "FARINERA AMB EL TEU NADÓ",
+      "Tallers Infantils i familiars"
     ],
     "infants-i-joves": [
       "Infants",
@@ -321,13 +351,16 @@
       "3_Tallers de fabricació digital i robòtica per infants, adolescents i joves",
       "RACO INF. I JUV.",
       "Tallers infantils",
-      "INFANTIL"
+      "INFANTIL",
+      "INTENSIUS INFANTILS",
+      "INTENSIUS JOVE"
     ],
     "gent-gran": [
       "GENT GRAN",
       "Persones Grans",
       "ESPECIAL GENT GRAN",
-      "4_Tallers d'informàtica per a gent gran"
+      "4_Tallers d'informàtica per a gent gran",
+      "Tallers per a gent gran"
     ],
     "dones": ["DONA", "Espai Dona"]
   },

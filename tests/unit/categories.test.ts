@@ -115,6 +115,67 @@ describe('course topics', () => {
     ).toEqual(['NOVA']);
   });
 
+  it('reviews the categories reported in issue #162', () => {
+    const reported = [
+      'AVÍS - ULTIMS SEMINARIS - ITINERARIS OD26',
+      'BALLS DE SALÓ O BALLS TRADICIONALS',
+      'Creatius',
+      'Cultura i Coneixement',
+      'DIVERSOS',
+      'Dissabtes de ciència familiar',
+      'Els més populars',
+      'Especials 8M',
+      'Espectacles familiars',
+      'FARINERA AMB EL TEU NADÓ',
+      'FARINERA ARTS ESCÈNIQUES',
+      'FARINERA DANSA',
+      'INTENSIUS ADULTS',
+      'INTENSIUS INFANTILS',
+      'INTENSIUS JOVE',
+      'Itineraris culturals',
+      'Llengua',
+      'MEMÒRIA I SALUT',
+      'PATI DE BUTAQUES',
+      'PORTES OBERTES',
+      'SALUT I QUALITAT DE VIDA',
+      'SETMANA 7 - Festival de la ciència',
+      'TALLERS DE VOLUNTARIS 2026-2027',
+      'Tallers Infantils i familiars',
+      'Tallers per a gent gran',
+      'Tecnològics',
+      'VINE A SABER-NE MÉS',
+    ];
+    expect(unmappedCategories(reported)).toEqual([]);
+    expect(
+      courseTopic({ category: 'FARINERA DANSA', title: 'Taller obert' }),
+    ).toBe('dansa');
+    expect(courseTopic({ category: 'Llengua', title: 'Nivell B1' })).toBe(
+      'idiomes',
+    );
+    // Programme and format categories leave the topic to the title.
+    expect(
+      courseTopic({ category: 'PORTES OBERTES', title: 'Ioga suau' }),
+    ).toBe('activitat-fisica');
+    expect(
+      courseTopic({ category: 'INTENSIUS ADULTS', title: 'Ceràmica' }),
+    ).toBe('arts-i-manualitats');
+    expect(
+      courseAudience({
+        category: 'Dissabtes de ciència familiar',
+        title: 'Experiments',
+      }),
+    ).toBe('families');
+    expect(
+      courseAudience({ category: 'INTENSIUS JOVE', title: 'Teatre' }),
+    ).toBe('infants-i-joves');
+    expect(
+      courseAudience({ category: 'Tallers per a gent gran', title: 'Mòbil' }),
+    ).toBe('gent-gran');
+    expect(
+      courseAudience({ category: 'Especials 8M', title: 'Cinema' }),
+    ).toBeNull();
+  });
+
   it('reviews the categories reported in issue #146', () => {
     expect(
       unmappedCategories([
