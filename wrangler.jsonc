@@ -41,5 +41,34 @@
         },
       ],
     },
+    // Pull-request previews (docs/deployment.md, .github/workflows/preview.yml): a
+    // separate Worker and D1 database, so a PR never writes to production data or sends
+    // real email. Pages are built from a read-only export of the production catalogue.
+    // preview.urbanlabs.fyi serves the most recently deployed PR; each PR also gets its
+    // own preview alias on workers.dev.
+    "preview": {
+      "name": "urbanlabs-preview",
+      "workers_dev": false,
+      "preview_urls": true,
+      "routes": [{ "pattern": "preview.urbanlabs.fyi", "custom_domain": true }],
+      // Turnstile's always-pass test keys, a throwaway token secret and the log email
+      // adapter, as in local development: alert sign-ups work but no email is sent.
+      "vars": {
+        "EMAIL_PROVIDER": "log",
+        "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+        "TURNSTILE_SECRET_KEY": "1x0000000000000000000000000000000AA",
+        "ALERT_TOKEN_SECRET": "preview-only-not-a-real-secret-000000000000",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "urbanlabs-preview",
+          // Placeholder until the database is created (docs/deployment.md); the
+          // preview workflow skips deployment while it is still all zeros.
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "migrations",
+        },
+      ],
+    },
   },
 }
