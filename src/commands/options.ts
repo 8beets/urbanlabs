@@ -1,5 +1,5 @@
 import { InvalidArgumentError, Option, type Command } from 'commander';
-import { getSource, sources as approved } from '../lib/sources';
+import { getSource, sources as allSources, ingestionSources } from '../lib/sources';
 import type { SourceConfig } from '../lib/ingestion/types';
 
 /** Commander parser for non-negative integer option values. */
@@ -41,15 +41,21 @@ export function selectedSources({
   source,
   sources,
   city,
-}: SourceSelection): SourceConfig[] {
+}: SourceSelection, includePausedIngestion = false): SourceConfig[] {
+  const approved = includePausedIngestion ? allSources : ingestionSources;
+  const select = (id: string) => {
+    const config = getSource(id);
+    if (!approved.includes(config)) throw new Error(`Ingestion paused for source: ${id}`);
+    return config;
+  };
   if ([source, sources, city].filter((value) => value !== undefined).length > 1)
     throw new Error('Use only one of --source, --sources or --city');
-  if (source !== undefined) return [getSource(source)];
+  if (source !== undefined) return [select(source)];
   if (sources !== undefined) {
     const ids = sources.split(',').map((id) => id.trim());
     if (ids.some((id) => !id) || new Set(ids).size !== ids.length)
       throw new Error('--sources must list each approved source ID once');
-    return ids.map((id) => getSource(id));
+    return ids.map(select);
   }
   if (city !== undefined) {
     const matches = approved.filter(
