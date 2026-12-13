@@ -10,7 +10,7 @@ import {
   checkFreshness,
   renderFreshnessReport,
 } from '../lib/centres/freshness';
-import { sources } from '../lib/sources';
+import { ingestionSources as sources } from '../lib/sources';
 
 // Read-only.
 export const freshnessCommand = new Command('freshness')
