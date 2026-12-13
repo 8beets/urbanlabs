@@ -23,15 +23,48 @@ describe('shared snapshot cache', () => {
     expect(await get('2027')).toBe(3);
   });
 
-  it('drops a failed read so the next source tries again', async () => {
+  it('keeps a failed read for ten minutes, then tries again', async () => {
+    let now = 0;
     let calls = 0;
     const cache = createSnapshotCache<string>();
     const read = async () => {
-      if (++calls === 1) throw new Error('offline');
+      if (++calls === 1) throw new Error('Source HTTP 500; retry later');
       return 'ok';
     };
-    await expect(cache({}, read)).rejects.toThrow('offline');
-    expect(await cache({}, read)).toBe('ok');
+    const get = () => cache({}, read, '', () => now);
+    await expect(get()).rejects.toThrow('retry later');
+    // The platform's next sources fail at once instead of reading again.
+    now = 10 * 60 * 1000;
+    await expect(get()).rejects.toThrow('retry later');
+    expect(calls).toBe(1);
+    now += 1;
+    expect(await get()).toBe('ok');
+    expect(calls).toBe(2);
+  });
+
+  it('reads a new key at once, even within an old failure window', async () => {
+    const cache = createSnapshotCache<string>();
+    await expect(
+      cache({}, async () => Promise.reject(new Error('offline')), '2026'),
+    ).rejects.toThrow('offline');
+    expect(await cache({}, async () => 'ok', '2027')).toBe('ok');
+  });
+
+  it('counts the failure window from the failure, not the start of the read', async () => {
+    let now = 0;
+    let calls = 0;
+    const cache = createSnapshotCache<string>();
+    const read = async () => {
+      calls++;
+      // A read that fails after retrying for an hour and a half.
+      now += 90 * 60 * 1000;
+      throw new Error('offline');
+    };
+    const get = () => cache({}, read, '', () => now);
+    await expect(get()).rejects.toThrow('offline');
+    now += 60 * 1000;
+    await expect(get()).rejects.toThrow('offline');
+    expect(calls).toBe(1);
   });
 
   it('never caches for injected fetchers (tests)', async () => {
