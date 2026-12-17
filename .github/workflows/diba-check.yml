@@ -4,12 +4,12 @@ on:
     paths:
       - '.github/workflows/diba-check.yml'
       - 'src/lib/ingestion/adapters/diba-biblioteques.ts'
-      - 'src/commands/source-verify.ts'
+      - 'tests/live/diba.ts'
 permissions:
   contents: read
 jobs:
   diba:
-    name: Verify DIBA live (Cubelles)
+    name: Verify DIBA live (Barcelona province)
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -25,5 +25,5 @@ jobs:
         run: curl --fail --silent --show-error --max-time 30 https://do.diba.cat/robots.txt
       - name: Respect the crawl delay
         run: sleep 10
-      - name: Fetch the upcoming agenda and show Cubelles courses
-        run: npm run source:verify -- diba-biblioteques-biblioteca-mn-joan-avinyo-cubelles
+      - name: Import the live agenda twice in memory
+        run: node --import tsx tests/live/diba.ts
