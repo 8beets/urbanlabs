@@ -396,7 +396,7 @@ https://ajuntament.barcelona.cat/casalsdebarri/ca
 
 **Diputació de Barcelona library agenda** ("Biblioteques i bibliobusos: agenda d'activitats", dataset `actesbiblioteques_ca`):
 
-- **Ingestion paused across the province** ([#174](https://github.com/8beets/urbanlabs/issues/174)). Run `npm run source:verify -- diba-biblioteques-biblioteca-mn-joan-avinyo-cubelles` for a read-only probe. Check robots.txt and dataset completeness before resuming imports. A single library can legitimately have no upcoming courses.
+- To check recovery after an outage, run `npm run source:verify -- diba-biblioteques-biblioteca-mn-joan-avinyo-cubelles` for a read-only probe. The live CI check also imports the shared agenda twice into in-memory SQLite and checks record identities. A single library can legitimately have no upcoming courses.
 - **Source:** `https://do.diba.cat/api/dataset/actesbiblioteques_ca/format/json`, licensed CC BY 4.0 (`llicencia` in the dataset metadata), updated daily (`freq_actualitzacio: 1`), maintained by the Gerència de Serveis de Biblioteques. On 2026-11-25 it held 36,475 events from the municipal libraries of the whole province of Barcelona.
 - **robots.txt:** `do.diba.cat/robots.txt` disallows only `/uploads/` and sets `Crawl-delay: 10`.
 - **Fields:**
