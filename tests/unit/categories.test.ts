@@ -115,6 +115,32 @@ describe('course topics', () => {
     ).toEqual(['NOVA']);
   });
 
+  it('reviews the categories reported in issue #175', () => {
+    expect(
+      unmappedCategories([
+        'Creació Sonora',
+        'Creació Visual',
+        'Itineraris temàtics',
+        'Tallers per a persones grans',
+        'Temps de Dona',
+        'Vivertimento!',
+        'Xerrades',
+      ]),
+    ).toEqual([]);
+    expect(
+      courseAudience({
+        category: 'Tallers per a persones grans',
+        title: 'Mòbil',
+      }),
+    ).toBe('gent-gran');
+    expect(courseAudience({ category: 'Temps de Dona', title: 'Cinema' })).toBe(
+      'dones',
+    );
+    expect(courseTopic({ category: 'Xerrades', title: 'Ceràmica' })).toBe(
+      'arts-i-manualitats',
+    );
+  });
+
   it('reviews the categories reported in issue #162', () => {
     const reported = [
       'AVÍS - ULTIMS SEMINARIS - ITINERARIS OD26',

@@ -11,7 +11,7 @@ export const centresSyncCommand = withSourceOptions(
 )
   .option('--remote', 'write to production D1')
   .action(async (options: SourceSelection & { remote?: boolean }) => {
-    const sources = selectedSources(options, true);
+    const sources = selectedSources(options);
     await withDatabase(options, async (db) => {
       for (const source of sources) await registerSource(db, source);
     });
