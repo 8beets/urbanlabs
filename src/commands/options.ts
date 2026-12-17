@@ -1,5 +1,9 @@
 import { InvalidArgumentError, Option, type Command } from 'commander';
-import { getSource, sources as allSources, ingestionSources } from '../lib/sources';
+import {
+  getSource,
+  sources as allSources,
+  ingestionSources,
+} from '../lib/sources';
 import type { SourceConfig } from '../lib/ingestion/types';
 
 /** Commander parser for non-negative integer option values. */
@@ -37,15 +41,15 @@ export function withSourceOptions(command: Command): Command {
 }
 
 /** Sources chosen on the command line; none given means every approved source. */
-export function selectedSources({
-  source,
-  sources,
-  city,
-}: SourceSelection, includePausedIngestion = false): SourceConfig[] {
+export function selectedSources(
+  { source, sources, city }: SourceSelection,
+  includePausedIngestion = false,
+): SourceConfig[] {
   const approved = includePausedIngestion ? allSources : ingestionSources;
   const select = (id: string) => {
     const config = getSource(id);
-    if (!approved.includes(config)) throw new Error(`Ingestion paused for source: ${id}`);
+    if (!approved.includes(config))
+      throw new Error(`Ingestion paused for source: ${id}`);
     return config;
   };
   if ([source, sources, city].filter((value) => value !== undefined).length > 1)

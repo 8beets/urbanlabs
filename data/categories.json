@@ -33,6 +33,7 @@
       "EXPRESSIO PLASTICA"
     ],
     "fotografia-i-audiovisual": [
+      "Creació Visual",
       "FOTOGRAFIA",
       "ESPAI FOTOGRÀFIC",
       "ESPAI FOTOGRÀFIC PATI LLIMONA",
@@ -49,6 +50,7 @@
       "PROJECCIONS DE CINEMA"
     ],
     "musica": [
+      "Creació Sonora",
       "MÚSICA",
       "MÚSICA I VEU",
       "MUSICA I VEU",
@@ -141,6 +143,7 @@
       "CREACIÓ LITERÀRIA",
       "EL MON DE LA PARAULA",
       "Itineraris",
+      "Itineraris temàtics",
       "SORTIDES",
       "VISITES CULTURALS,VISITES GUIADES, SORTIDES i EXCURSIONS",
       "Espai Dona",
@@ -307,6 +310,10 @@
     "TALLERS DE VOLUNTARIS 2026-2027",
     "Tallers Infantils i familiars",
     "Tallers per a gent gran",
+    "Tallers per a persones grans",
+    "Temps de Dona",
+    "Vivertimento!",
+    "Xerrades",
     "VINE A SABER-NE MÉS"
   ],
   "audiences": {
@@ -356,13 +363,14 @@
       "INTENSIUS JOVE"
     ],
     "gent-gran": [
+      "Tallers per a persones grans",
       "GENT GRAN",
       "Persones Grans",
       "ESPECIAL GENT GRAN",
       "4_Tallers d'informàtica per a gent gran",
       "Tallers per a gent gran"
     ],
-    "dones": ["DONA", "Espai Dona"]
+    "dones": ["DONA", "Espai Dona", "Temps de Dona"]
   },
   "refinements": {
     "MÚSICA": ["dansa"],

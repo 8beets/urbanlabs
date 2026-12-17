@@ -1,0 +1,29 @@
+name: DIBA recovery check
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/diba-check.yml'
+      - 'src/lib/ingestion/adapters/diba-biblioteques.ts'
+      - 'src/commands/source-verify.ts'
+permissions:
+  contents: read
+jobs:
+  diba:
+    name: Verify DIBA live (Cubelles)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check robots.txt
+        run: curl --fail --silent --show-error --max-time 30 https://do.diba.cat/robots.txt
+      - name: Respect the crawl delay
+        run: sleep 10
+      - name: Fetch the upcoming agenda and show Cubelles courses
+        run: npm run source:verify -- diba-biblioteques-biblioteca-mn-joan-avinyo-cubelles
