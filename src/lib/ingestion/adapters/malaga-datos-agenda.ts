@@ -39,9 +39,59 @@ export type MalagaRow = Record<(typeof COLUMNS)[number], string>;
 export const agendaPath = (year: string) =>
   `/recursos/cultura/agenda/${year}.csv`;
 
+/**
+ * The 2026 export contains one truncated festivities row (#178). It has no
+ * registered venue and cannot be a course. Ignore only that identified row,
+ * and only if both sides still parse as complete CSV records.
+ */
+function parseAgendaCsv(csv: string): string[][] {
+  try {
+    return parseCsv(csv, ',');
+  } catch (error) {
+    const matches = [
+      ...csv.matchAll(
+        /(?:^|\r\n|\n|\r)(53048,[^\r\n]*,"ORGANIZADO: A\.V\. LA PAZ)(?:\r\n|\n|\r)(?=\d+,")/gu,
+      ),
+    ];
+    const [match] = matches;
+    if (matches.length !== 1 || !match?.[1]) throw error;
+
+    const start = match.index + match[0].indexOf(match[1]);
+    const [header, ...before] = parseCsv(csv.slice(0, start), ',');
+    const [broken] = parseCsv(match[1] + '"', ',');
+    const after = parseCsv(csv.slice(match.index + match[0].length), ',');
+    const activity = header?.indexOf('ID_ACTIVIDAD') ?? -1;
+    const venue = header?.indexOf('ID_LUGAR') ?? -1;
+    const category = header?.indexOf('CATEGORIA') ?? -1;
+    const organizer = header?.indexOf('ORGANIZA') ?? -1;
+    if (
+      !header ||
+      !broken ||
+      activity < 0 ||
+      venue < 0 ||
+      category < 0 ||
+      organizer <= Math.max(activity, venue, category) ||
+      broken.length !== organizer + 1 ||
+      broken[activity] !== '150346' ||
+      broken[venue] !== '0' ||
+      broken[category] !== 'Fiestas populares' ||
+      broken[organizer] !== 'ORGANIZADO: A.V. LA PAZ' ||
+      !after.some((row) => row.some(Boolean)) ||
+      [...before, ...after].some(
+        (row) =>
+          row[activity] === '150346' &&
+          (row[venue] !== '0' || row[category] === COURSE_CATEGORY),
+      )
+    ) {
+      throw error;
+    }
+    return [header, ...before, ...after];
+  }
+}
+
 /** The rows of the agenda CSV with the columns the adapter uses, values as published. */
 export function malagaRows(csv: string): MalagaRow[] {
-  const [header, ...lines] = parseCsv(csv, ',');
+  const [header, ...lines] = parseAgendaCsv(csv);
   const index = COLUMNS.map((column) => {
     const i = header?.indexOf(column) ?? -1;
     if (i < 0) throw new Error(`Málaga CSV lacks column ${column}`);
