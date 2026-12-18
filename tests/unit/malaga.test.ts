@@ -11,6 +11,7 @@ import {
   venueRecords,
 } from '../../src/lib/ingestion/adapters/malaga-datos-agenda';
 import { createSourceFetcher } from '../../src/lib/ingestion/http';
+import { parseCsv } from '../../src/lib/ingestion/normalization/csv';
 import { plainText } from '../../src/lib/ingestion/normalization/html';
 import { courseRecordSchema } from '../../src/lib/ingestion/validation/record';
 import { centres } from '../../src/lib/centres/registry';
@@ -63,6 +64,61 @@ describe('Málaga agenda dataset', () => {
     expect(() =>
       groupActivities([{ ...rows[0]!, ID_ACTIVIDAD: 'x1' }]),
     ).toThrow('not numeric');
+  });
+
+  describe('truncated 2026 festivities row', () => {
+    const [header, ...records] = parseCsv(csv, ',');
+    const encode = (fields: string[]) =>
+      fields.map((field) => '"' + field.replaceAll('"', '""') + '"').join(',');
+    const fields = header!.slice(0, header!.indexOf('ORGANIZA') + 1).map(
+      (column) =>
+        (
+          ({
+            EVENTO: 'Local festivities',
+            ID_ACTIVIDAD: '150346',
+            ID_LUGAR: '0',
+            CATEGORIA: 'Fiestas populares',
+            ORGANIZA: 'ORGANIZADO: A.V. LA PAZ',
+          }) as Record<string, string>
+        )[column] ?? '',
+    );
+    fields[0] = '53048';
+    const malformed = (values: string[]) =>
+      encode(values)
+        .replace(/^"53048"/u, '53048')
+        .slice(0, -1);
+    const prefix = [header!, records[0]!].map(encode).join('\r\n') + '\r\n';
+    const suffix = records
+      .slice(1)
+      .map((record) => encode(record).replace(/^"(\d+)"/u, '$1'))
+      .join('\r\n');
+    const broken = malformed(fields);
+
+    it('keeps all library records before and after the damaged record', () => {
+      expect(malagaRows(prefix + broken + '\r\n' + suffix)).toEqual(rows);
+    });
+
+    it('preserves the valid multiline copy of the same event', () => {
+      const complete = header!.map((_, index) => fields[index] ?? '');
+      complete[header!.indexOf('ORGANIZA')] += '\r\nCOLABORA: Ayuntamiento';
+      const valid = encode(complete).replace(/^"53048"/u, '53048');
+      const baseline = prefix + valid + '\r\n' + suffix;
+      expect(
+        malagaRows(prefix + valid + '\r\n' + broken + '\r\n' + suffix),
+      ).toEqual(malagaRows(baseline));
+    });
+
+    it('rejects a truncated download and unrelated malformed rows', () => {
+      expect(() => malagaRows(prefix + broken + '\r\n')).toThrow();
+      const different = [...fields];
+      different[header!.indexOf('ID_LUGAR')] = '116';
+      expect(() =>
+        malagaRows(prefix + malformed(different) + '\r\n' + suffix),
+      ).toThrow();
+      expect(() =>
+        malagaRows(prefix + broken + '\r\n' + suffix + '\r\n42,"broken'),
+      ).toThrow();
+    });
   });
 
   it('reads local dates only in the dataset form', () => {
