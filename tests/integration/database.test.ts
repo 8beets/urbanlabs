@@ -601,16 +601,16 @@ describe('SQLite migration and ingestion contract', () => {
     await runIngestion(db, adapter, santAndreu);
     const unchanged = changes() - afterFirst;
     // Unchanged data rewrites no institution, source, profile, course or edition rows:
-    // only each record's verification timestamps and the run's own two rows.
-    expect(unchanged).toBe(records.length + 2);
+    // or source record rows: only the run's own two rows.
+    expect(unchanged).toBe(2);
     expect(firstRun).toBeGreaterThan(unchanged * 2);
     const afterSecond = changes();
     const repriced = records.map((record, index) =>
       index === 0 ? { ...record, priceCents: 12345 } : record,
     );
     await runIngestion(db, { fetchRecords: async () => repriced }, santAndreu);
-    // One edition row changed in addition to the same timestamps.
-    expect(changes() - afterSecond).toBe(records.length + 2 + 1);
+    // The changed record writes its edition and source record rows.
+    expect(changes() - afterSecond).toBe(2 + 2);
     expect(
       sqlite
         .prepare(
@@ -1230,6 +1230,7 @@ describe('SQLite migration and ingestion contract', () => {
   it('records an empty snapshot as a success only for centres that may be empty', async () => {
     await runIngestion(db, { fetchRecords: async () => records }, santAndreu);
     const before = sqlite.prepare('SELECT * FROM source_records').all();
+    expect(before.every((row) => row.is_listed === 1)).toBe(true);
     await expect(
       runIngestion(db, { fetchRecords: async () => [] }, santAndreu),
     ).rejects.toThrow('1–1000');
@@ -1238,9 +1239,10 @@ describe('SQLite migration and ingestion contract', () => {
       { fetchRecords: async () => [] },
       { ...santAndreu, mayBeEmpty: true },
     );
-    // Nothing is deleted or marked stale: existing editions stay as imported.
+    // Nothing is deleted and no verification time moves: existing editions stay as
+    // imported and are only recorded as no longer listed.
     expect(sqlite.prepare('SELECT * FROM source_records').all()).toEqual(
-      before,
+      before.map((row) => ({ ...row, is_listed: 0 })),
     );
     expect(
       sqlite
@@ -1337,6 +1339,79 @@ describe('SQLite migration and ingestion contract', () => {
         )
         .get()?.n,
     ).toBe(1);
+  });
+  it('publishes exact verification times without rewriting unchanged records', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      const day = (n: number) => `2026-11-0${n}T06:00:00.000Z`;
+      const importOn = async (n: number, listed: typeof records) => {
+        vi.setSystemTime(new Date(day(n)));
+        await runIngestion(
+          db,
+          { fetchRecords: async () => listed },
+          santAndreu,
+        );
+      };
+      const verified = async () =>
+        Object.fromEntries(
+          (await snapshotOf(db)).editions.map((edition) => [
+            edition.external_id,
+            edition.last_successfully_verified_at,
+          ]),
+        );
+      const [left, ...rest] = records;
+      const all = (time: string) =>
+        Object.fromEntries(records.map((r) => [r.externalId, time]));
+
+      await importOn(1, records);
+      // Rows from before the migration: exact times, not yet marked as listed.
+      sqlite.exec('UPDATE source_records SET is_listed=0');
+      expect(await verified()).toEqual(all(day(1)));
+      await importOn(2, records);
+      await importOn(3, records);
+      expect(await verified()).toEqual(all(day(3)));
+
+      // A failed run verifies nothing.
+      vi.setSystemTime(new Date(day(4)));
+      await expect(
+        runIngestion(
+          db,
+          {
+            fetchRecords: async () => {
+              throw new Error('Network failure');
+            },
+          },
+          santAndreu,
+        ),
+      ).rejects.toThrow('Network failure');
+      expect(await verified()).toEqual(all(day(3)));
+
+      // A record that leaves the listing keeps the last time it was really there.
+      await importOn(5, rest);
+      await importOn(6, rest);
+      expect(await verified()).toEqual({
+        ...all(day(6)),
+        [left!.externalId]: day(3),
+      });
+      expect(
+        sqlite
+          .prepare(
+            'SELECT is_listed, last_seen_at FROM source_records WHERE external_id=?',
+          )
+          .get(left!.externalId),
+      ).toEqual({ is_listed: 0, last_seen_at: day(3) });
+
+      // And is verified again, with its first-seen time intact, when it returns.
+      await importOn(7, records);
+      expect(await verified()).toEqual(all(day(7)));
+      expect(
+        sqlite
+          .prepare('SELECT DISTINCT first_seen_at FROM source_records')
+          .all(),
+      ).toEqual([{ first_seen_at: day(1) }]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
   it('does not delete records absent from a later snapshot and rejects invalid input', async () => {
     await runIngestion(db, { fetchRecords: async () => records }, santAndreu);

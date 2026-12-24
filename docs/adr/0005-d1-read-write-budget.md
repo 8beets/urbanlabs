@@ -15,7 +15,8 @@ daily row-write limit with hundreds of centres.
 - Index liveness with a virtual generated column (`live_until`) so discovery queries
   are bounded by live editions, not history. Expired editions stay stored.
 - Guard every ingestion upsert with `DO UPDATE ... WHERE <values differ>`; keep one
-  unavoidable write per unchanged record for provenance timestamps.
+  unavoidable write per unchanged record for provenance timestamps (superseded by
+  [ADR 0016](0016-verification-per-run.md)).
 - Memoize reference lookups per isolate for five minutes with a small shared utility,
   matching the page-cache window, instead of adding KV or other infrastructure.
 - Decide "has this edition ended" from the time zones of the institutions in the
