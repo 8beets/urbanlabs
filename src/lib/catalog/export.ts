@@ -1,4 +1,5 @@
 import type { IngestionDatabase } from '../db/ingestion-port';
+import { loadLastSuccesses } from '../db/ingestion-status';
 import {
   SNAPSHOT_VERSION,
   snapshotSchema,
@@ -37,16 +38,32 @@ const editionColumns = `e.id, coalesce(c.reviewed_title, c.title) AS title,
   i.name AS institution, i.id AS institution_id, coalesce(p.slug, i.id) AS institution_slug, il.city_id,
   e.start_date, e.end_date, e.schedule_text, e.price_cents, e.currency, e.is_cancelled, e.is_sold_out, e.organizer,
   sr.official_url, sr.last_successfully_verified_at,
-  sr.first_seen_at, sr.source_id, sr.external_id`;
+  sr.first_seen_at, sr.source_id, sr.external_id, sr.is_listed`;
+
+/**
+ * A listed record was seen by its source's latest successful run, so that run's time is
+ * its verification time; the row itself is only written when the record changes. The
+ * row can be newer if an import finished after the run history was read.
+ */
+function withVerification(
+  { is_listed, ...edition }: SnapshotEdition & { is_listed: number },
+  lastSuccess: Map<string, string | null>,
+): SnapshotEdition {
+  const run = lastSuccess.get(edition.source_id);
+  return is_listed && run && run > edition.last_successfully_verified_at
+    ? { ...edition, last_successfully_verified_at: run }
+    : edition;
+}
 
 async function exportEditions(
   db: IngestionDatabase,
 ): Promise<SnapshotEdition[]> {
+  const lastSuccess = await loadLastSuccesses(db);
   const editions: SnapshotEdition[] = [];
   let after: [string, string] = ['', ''];
   for (;;) {
     // Walks source_records by its primary key, so pages never skip or repeat a row.
-    const page = await rows<SnapshotEdition>(
+    const page = await rows<SnapshotEdition & { is_listed: number }>(
       db,
       `SELECT ${editionColumns} FROM source_records sr
       JOIN course_editions e ON e.id=sr.edition_id
@@ -60,7 +77,7 @@ async function exportEditions(
       after[1],
       EDITION_PAGE,
     );
-    editions.push(...page);
+    editions.push(...page.map((row) => withVerification(row, lastSuccess)));
     bounded(editions, SNAPSHOT_EDITION_LIMIT, 'Course editions');
     if (page.length < EDITION_PAGE) return editions;
     const last = page[page.length - 1]!;

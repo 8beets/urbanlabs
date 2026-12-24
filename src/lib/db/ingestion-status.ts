@@ -2,15 +2,13 @@ import type { IngestionDatabase } from './ingestion-port';
 import type { SourceStatus } from '../ingestion/plan';
 
 /**
- * Last successful run per approved source. One indexed lookup per source (the
- * runs_source_started index), so the cost follows the number of sources, not the
- * growing run history. Sources never registered in the database have no row and are
- * reported as never imported.
+ * Finish time of each registered source's last successful run. One indexed lookup per
+ * source (the runs_source_started index), so the cost follows the number of sources,
+ * not the growing run history.
  */
-export async function loadSourceStatuses(
+export async function loadLastSuccesses(
   db: IngestionDatabase,
-  sourceIds: string[],
-): Promise<SourceStatus[]> {
+): Promise<Map<string, string | null>> {
   const result = await db
     .prepare(
       `SELECT s.id AS id,
@@ -20,9 +18,18 @@ export async function loadSourceStatuses(
     FROM sources s ORDER BY s.id LIMIT 1000`,
     )
     .all<{ id: string; last_success_at: string | null }>();
-  const known = new Map(
-    result.results.map((row) => [row.id, row.last_success_at]),
-  );
+  return new Map(result.results.map((row) => [row.id, row.last_success_at]));
+}
+
+/**
+ * Last successful run per approved source. Sources never registered in the database have
+ * no row and are reported as never imported.
+ */
+export async function loadSourceStatuses(
+  db: IngestionDatabase,
+  sourceIds: string[],
+): Promise<SourceStatus[]> {
+  const known = await loadLastSuccesses(db);
   return sourceIds.map((id) => ({ id, lastSuccessAt: known.get(id) ?? null }));
 }
 

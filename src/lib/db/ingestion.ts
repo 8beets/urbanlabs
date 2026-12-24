@@ -132,14 +132,31 @@ export async function saveSnapshot(
   const statements: IngestionStatement[] = [];
   const existing = await db
     .prepare(
-      `SELECT sr.external_id, e.course_id FROM source_records sr
+      `SELECT sr.external_id, sr.is_listed, e.course_id FROM source_records sr
     JOIN course_editions e ON e.id=sr.edition_id WHERE sr.source_id=?`,
     )
     .bind(source.id)
-    .all<{ external_id: string; course_id: string }>();
+    .all<{ external_id: string; is_listed: number; course_id: string }>();
   const existingCourseIds = new Map(
     existing.results.map((row) => [row.external_id, row.course_id]),
   );
+  const observed = new Set(records.map((record) => record.externalId));
+  for (const row of existing.results) {
+    if (!row.is_listed || observed.has(row.external_id)) continue;
+    // The record left the listing: store when it was last there, which is the previous
+    // successful run. This runs before the current run is marked as succeeded.
+    statements.push(
+      db
+        .prepare(
+          `UPDATE source_records SET is_listed=0, last_seen_at=run.finished_at,
+          last_successfully_verified_at=run.finished_at
+          FROM (SELECT finished_at FROM ingestion_runs
+            WHERE source_id=? AND status='succeeded' ORDER BY started_at DESC LIMIT 1) AS run
+          WHERE source_id=? AND external_id=? AND is_listed=1`,
+        )
+        .bind(source.id, source.id, row.external_id),
+    );
+  }
   for (const record of records) {
     // Conservative exact-title identity. Similar titles are never merged automatically.
     const courseId =
@@ -150,6 +167,8 @@ export async function saveSnapshot(
     const editionId = await hash(`${source.id}\n${record.externalId}`);
     const payload = JSON.stringify(record);
     const contentHash = await hash(payload);
+    // The edition ID follows from the source and external IDs, so the source_records upsert
+    // never updates it: setting an indexed column costs an extra row write.
     statements.push(
       db
         .prepare(
@@ -194,11 +213,12 @@ export async function saveSnapshot(
         ),
       db
         .prepare(
-          `INSERT INTO source_records (source_id, external_id, edition_id, official_url, payload_json, content_hash, first_seen_at, last_seen_at, last_successfully_verified_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(source_id, external_id) DO UPDATE SET
-        edition_id=excluded.edition_id, official_url=excluded.official_url, payload_json=excluded.payload_json,
+          `INSERT INTO source_records (source_id, external_id, edition_id, official_url, payload_json, content_hash, first_seen_at, last_seen_at, last_successfully_verified_at, is_listed)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1) ON CONFLICT(source_id, external_id) DO UPDATE SET
+        official_url=excluded.official_url, payload_json=excluded.payload_json,
         content_hash=excluded.content_hash, last_seen_at=excluded.last_seen_at,
-        last_successfully_verified_at=excluded.last_successfully_verified_at`,
+        last_successfully_verified_at=excluded.last_successfully_verified_at, is_listed=1
+        WHERE is_listed=0 OR content_hash IS NOT excluded.content_hash`,
         )
         .bind(
           source.id,

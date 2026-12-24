@@ -96,14 +96,26 @@ unary `+` stops the planner from preferring the liveness index there).
 Ingestion upserts every record on every run, and D1 Free allows 100,000 row writes per
 day. Every upsert (`institutions`, locations, `sources`, profiles, `courses`,
 `course_editions`) now carries a `DO UPDATE ... WHERE` guard that compares the stored
-values, so an unchanged record writes nothing there. The only unavoidable write per
-unchanged record is its `source_records` row, which advances the last-seen and
-last-verified timestamps required for provenance, plus the run's own two rows. For the
-four-record fixture an unchanged re-import went from 18 row changes to 6; at hundreds
-of centres this is roughly a third of the writes. Reviewed titles and manual
+values, so an unchanged record writes nothing there. Its `source_records` row is not
+written either: verification is tracked per run (see below), so an unchanged import
+writes only the run's own rows, however many records it has. D1 also counts one written
+row per index entry an update touches. Reviewed titles and manual
 corrections are never in the compared columns, and the search-index triggers only fire
-when a title actually changes. If writes ever become the limit again, the next step is
-to track verification per run instead of per record.
+when a title actually changes.
+
+`0015_source_record_listing.sql` adds `source_records.is_listed`
+([ADR 0016](adr/0016-verification-per-run.md)). It decides where a record's last-seen
+and last-verified times come from:
+
+- `1`: the source's latest successful run contained the record, so both times are that
+  run's `ingestion_runs.finished_at`. The times on the row are when it last changed.
+- `0`: the times on the row are exact. When a record leaves its listing, the import
+  stores the previous successful run's time and clears the flag.
+
+Do not read the two columns directly; the snapshot export (`src/lib/catalog/export.ts`)
+resolves them. The latest successful run of each source must never be pruned. Existing
+rows start at `0`, which is correct for them, and are written once more by the next
+import of their source. Apply the migration before running the updated importer.
 
 ### Calendar dates and time zones
 

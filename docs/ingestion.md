@@ -18,7 +18,7 @@ The typed adapter contract lives in `src/lib/ingestion/types.ts`. Miram-specific
 
 All pages must succeed before persistence. A single D1 transaction writes the snapshot and successful status. Source failures and database write failures leave previous courses and verification timestamps intact. Interrupted attempts may remain `running`; automatic run recovery and overlapping-run coordination are deferred. Run only one local importer at a time.
 
-Missing records are retained. There is no deletion or automatic staleness inference. A future stale policy needs explicit, successful complete-snapshot semantics and tests. Unseen retained records keep their earlier verification timestamp.
+Missing records are retained. There is no deletion or automatic staleness inference. A future stale policy needs explicit, successful complete-snapshot semantics and tests. Unseen retained records keep their earlier verification timestamp: when a record leaves its listing, the import stores the time of the last run that contained it. Records still listed take the time of their source's latest successful run and are not rewritten ([ADR 0016](adr/0016-verification-per-run.md)).
 
 ## Identity and provenance
 
