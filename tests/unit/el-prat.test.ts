@@ -172,6 +172,17 @@ describe('El Prat adapter', () => {
     );
   });
 
+  it('accepts a centre without listed courses only when it may be empty', async () => {
+    // Sant Jordi - Ribera Baixa had none on 2026-12-25.
+    expect(santJordi.mayBeEmpty).toBe(true);
+    const { adapter } = run();
+    const quiet = { ...santJordi, venue: '/cultura/no-courses' };
+    expect(await adapter.fetchRecords(quiet)).toEqual([]);
+    await expect(
+      adapter.fetchRecords({ ...quiet, mayBeEmpty: false }),
+    ).rejects.toThrow('No course records');
+  });
+
   it('applies the crawl delay unless told otherwise', async () => {
     const delays: number[] = [];
     const adapter = createElPratAdapter({

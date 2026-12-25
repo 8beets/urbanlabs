@@ -44,6 +44,16 @@ describe('Miram source fixture', () => {
         url,
       ).unpublishedPreviews,
     ).toBe(1);
+    // Baró de Viver's wording, without the hyphen (live 2026-12-25).
+    expect(
+      parseMiramPage(
+        html.replace(
+          'Podreu realitzar les inscripcions en línia',
+          'Les inscripcions on line les podreu fer',
+        ),
+        url,
+      ).unpublishedPreviews,
+    ).toBe(1);
     // Can Basté's wording (live 2026-11-14).
     expect(
       parseMiramPage(

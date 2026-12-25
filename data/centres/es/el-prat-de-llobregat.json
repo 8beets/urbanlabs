@@ -56,7 +56,8 @@
       "origin": "https://www.elprat.cat",
       "centrePage": "/cultura/centre-civic-sant-jordi-ribera-baixa",
       "verifiedAt": "2026-11-13",
-      "robotsTxt": "allows-requested-paths"
+      "robotsTxt": "allows-requested-paths",
+      "mayBeEmpty": true
     }
   },
   {
