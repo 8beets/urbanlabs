@@ -115,6 +115,30 @@ describe('course topics', () => {
     ).toEqual(['NOVA']);
   });
 
+  it('reviews the categories reported in issue #180', () => {
+    expect(
+      unmappedCategories([
+        'Entrades Auditori',
+        'FARINERA MÚSICA',
+        'Fabularum Locus',
+      ]),
+    ).toEqual([]);
+    expect(
+      courseTopic({ category: 'FARINERA MÚSICA', title: 'Taller obert' }),
+    ).toBe('musica');
+    // A family reading space whose own name says nothing the title rules match.
+    const fabularum = { category: 'Fabularum Locus', title: 'Fabularum Locus' };
+    expect(courseTopic(fabularum)).toBe('humanitats-i-ciencia');
+    expect(courseAudience(fabularum)).toBe('families');
+    // Auditorium tickets cover any kind of show, so the title decides.
+    expect(
+      courseTopic({ category: 'Entrades Auditori', title: 'Concert de piano' }),
+    ).toBe('musica');
+    expect(
+      courseTopic({ category: 'Entrades Auditori', title: 'Obra de teatre' }),
+    ).toBe('teatre');
+  });
+
   it('reviews the categories reported in issue #175', () => {
     expect(
       unmappedCategories([
