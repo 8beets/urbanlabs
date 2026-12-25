@@ -16,9 +16,10 @@ const fullNotice =
   /^(?:(?:\d+ \d{2}\/\d{2}\/\d{4} )?Places exhaurides\b|En aquests moments no queden places online per aquesta activitat\.$)/iu;
 
 // Advance-preview footers seen live on cards without an identifier (Vil·la Urània, Sant Martí,
-// Can Basté, and Cotxeres Borrell's "presencials i on-line a partir de 09/12/2026 a les 9h").
+// Can Basté, Cotxeres Borrell's "presencials i on-line a partir de 09/12/2026 a les 9h", and
+// Baró de Viver's "on line" with a space, live 2026-12-25).
 const previewNotice =
-  /^(?:Podreu realitzar les inscripcions (?:en línia|on-line|presencials i on-line) a partir d(?:el|e)|Les inscripcions on-line les podreu fer a partir del) \d{2}\/\d{2}\/\d{4}(?: a les \d{1,2}(?:[.:]\d{2})?h)?$/u;
+  /^(?:Podreu realitzar les inscripcions (?:en línia|on-line|presencials i on-line) a partir d(?:el|e)|Les inscripcions on[- ]line les podreu fer a partir del) \d{2}\/\d{2}\/\d{4}(?: a les \d{1,2}(?:[.:]\d{2})?h)?$/u;
 
 // Free-entry activities without booking (exhibitions, talks) carry no identifier and
 // are not courses (Joan Oliver - Pere Quart, live 2026-11-17).
