@@ -13,10 +13,12 @@ export const sourceVerifyCommand = withSourceOptions(
     )
     .argument('[source]', 'approved source ID (same as --source)'),
 ).action(async (source: string | undefined, options: SourceSelection) => {
-  for (const config of selectedSources({
-    ...options,
-    source: source ?? options.source,
-  })) {
+  // A single read-only probe can check recovery during an ingestion pause.
+  const id = source ?? options.source;
+  for (const config of selectedSources(
+    { ...options, source: id },
+    id !== undefined,
+  )) {
     const records = await adapterFor(config).fetchRecords(config);
     console.info(
       JSON.stringify(

@@ -3,7 +3,7 @@ import { Command } from 'commander';
 import { WranglerIngestionDatabase } from '../lib/db/wrangler-ingestion';
 import { loadSourceStatuses } from '../lib/db/ingestion-status';
 import { planIngestion } from '../lib/ingestion/plan';
-import { sources } from '../lib/sources';
+import { ingestionSources as sources } from '../lib/sources';
 import {
   integer,
   isExplicit,
