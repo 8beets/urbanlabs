@@ -5,7 +5,10 @@ import {
   selectedSources as selectFromOptions,
   withSourceOptions,
 } from '../../src/commands/options';
-import { sources } from '../../src/lib/sources';
+import {
+  ingestionSources as sources,
+  sources as allSources,
+} from '../../src/lib/sources';
 
 // Parses like the commands do, so invalid flags are covered too.
 const selectedSources = (args: string[]) => {
@@ -107,6 +110,19 @@ describe('ingestion plan', () => {
 describe('command-line source selection', () => {
   it('defaults to every approved source', () => {
     expect(selectedSources(['--live'])).toHaveLength(sources.length);
+  });
+
+  it('excludes DIBA from ingestion but retains approved catalogue sources', () => {
+    const diba = allSources.filter((s) => s.platform === 'diba-biblioteques');
+    expect(diba.length).toBeGreaterThan(0);
+    expect(
+      selectedSources([]).some((s) => s.platform === 'diba-biblioteques'),
+    ).toBe(false);
+    expect(() => selectedSources(['--source', diba[0]!.id])).toThrow(
+      'Ingestion paused',
+    );
+    expect(selectFromOptions({ source: diba[0]!.id }, true)).toEqual([diba[0]]);
+    expect(selectFromOptions({}, true)).toEqual(allSources);
   });
 
   it('selects one source or an explicit batch in the given order', () => {
