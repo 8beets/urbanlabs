@@ -56,7 +56,8 @@
       "MUSICA I VEU",
       "Música i cant",
       "EXPRESSIÓ MUSICAL",
-      "TALLERS DE MÚSICA CLÀSSICA"
+      "TALLERS DE MÚSICA CLÀSSICA",
+      "FARINERA MÚSICA"
     ],
     "dansa": [
       "BALL",
@@ -151,7 +152,8 @@
       "Lectura i escriptura",
       "HUMAN. I CIENC. SOC.",
       "Itineraris culturals",
-      "Dissabtes de ciència familiar"
+      "Dissabtes de ciència familiar",
+      "Fabularum Locus"
     ],
     "tecnologia": [
       "NOVES TECNOLOGIES",
@@ -296,6 +298,7 @@
     "Cultura i Coneixement",
     "DIVERSOS",
     "Els més populars",
+    "Entrades Auditori",
     "Especials 8M",
     "Espectacles familiars",
     "FARINERA AMB EL TEU NADÓ",
@@ -338,6 +341,7 @@
       "Dissabtes de ciència familiar",
       "Espectacles familiars",
       "FARINERA AMB EL TEU NADÓ",
+      "Fabularum Locus",
       "Tallers Infantils i familiars"
     ],
     "infants-i-joves": [
