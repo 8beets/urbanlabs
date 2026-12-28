@@ -302,6 +302,7 @@ async function setup() {
       'miram-casinet-d-hostafrancs',
       'miram-josep-maria-trias-i-peitx',
       'miram-la-cadena',
+      'miram-can-verdaguer',
     ].entries()) {
       const source = getSource(id);
       await runIngestion(
