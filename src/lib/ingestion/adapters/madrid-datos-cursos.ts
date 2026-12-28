@@ -54,20 +54,27 @@ const packageSchema = z.object({
   }),
 });
 
-/** The newest CSV snapshot's path on datos.madrid.es. */
-export function newestCsvPath(json: string): string {
-  const csv = packageSchema
+/** The path and date of a datos.madrid.es dataset's newest file in a format. */
+export function newestResource(
+  json: string,
+  format: 'CSV' | 'JSON',
+): { path: string; lastModified: string | null } {
+  const newest = packageSchema
     .parse(JSON.parse(json))
-    .result.resources.filter((r) => r.format.toUpperCase() === 'CSV')
+    .result.resources.filter((r) => r.format.toUpperCase() === format)
     .sort((a, b) =>
       (b.last_modified ?? '').localeCompare(a.last_modified ?? ''),
     )[0];
-  if (!csv) throw new Error('Madrid dataset has no CSV resource');
-  const url = new URL(csv.url);
+  if (!newest) throw new Error(`Madrid dataset has no ${format} resource`);
+  const url = new URL(newest.url);
   if (url.origin !== MADRID_ORIGIN)
     throw new Error(`Unexpected Madrid resource URL: ${url.href}`);
-  return url.pathname;
+  return { path: url.pathname, lastModified: newest.last_modified };
 }
+
+/** The newest CSV snapshot's path on datos.madrid.es. */
+export const newestCsvPath = (json: string): string =>
+  newestResource(json, 'CSV').path;
 
 export { parseCsv };
 

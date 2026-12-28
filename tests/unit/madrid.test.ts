@@ -30,7 +30,9 @@ const CSV_PATH =
 
 describe('Madrid cultural-centre courses dataset', () => {
   it('is ingested from datos.madrid.es', () => {
-    const madrid = centres.filter((c) => c.cityId === 'madrid');
+    const madrid = centres.filter(
+      (c) => c.registration.platform === 'madrid-datos-cursos',
+    );
     expect(madrid).toHaveLength(83);
     expect(madrid.some((c) => c.pausedReason)).toBe(false);
     expect(

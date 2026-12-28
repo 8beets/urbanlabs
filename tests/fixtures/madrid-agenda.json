@@ -1,0 +1,153 @@
+{
+  "@graph": [
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/evento/50439694-encuentros-conversar-frances.json",
+      "@type": "https://datos.madrid.es/egob/kos/actividades/CursosTalleres/Idiomas",
+      "id": "50439694",
+      "title": "Encuentros para conversar en francés",
+      "free": 0,
+      "price": "",
+      "dtstart": "2026-10-06 11:00:00.0",
+      "dtend": "2027-06-29 23:59:00.0",
+      "time": "11:00",
+      "excluded-days": "",
+      "recurrence": {
+        "days": "TU",
+        "frequency": "WEEKLY",
+        "interval": 1
+      },
+      "link": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=e2e402bc2b7f0a10VgnVCM100000891ecb1aRCRD",
+      "event-location": "Biblioteca Pública Municipal José Hierro (San Blas-Canillejas)",
+      "relation": {
+        "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/115056-biblioteca-publica-municipal-jose-hierro-san-blas-canillejas-.json"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/evento/50483401-lunes-encuentro-emociones.json",
+      "@type": "https://datos.madrid.es/egob/kos/actividades/CursosTalleres",
+      "id": "50483401",
+      "title": "Lunes de encuentro: Entre emociones",
+      "free": 1,
+      "price": "",
+      "dtstart": "2026-11-16 19:00:00.0",
+      "dtend": "2027-05-24 23:59:00.0",
+      "time": "19:00",
+      "excluded-days": "",
+      "recurrence": {
+        "days": "MO,TU,WE,TH,FR,SA,SU",
+        "frequency": "WEEKLY",
+        "interval": 1
+      },
+      "link": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=9f2eded07f5c1a10VgnVCM100000891ecb1aRCRD",
+      "event-location": "Biblioteca Pública Municipal Mario Vargas Llosa (Centro)",
+      "relation": {
+        "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/7697128-biblioteca-publica-municipal-mario-vargas-llosa-centro-.json"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/evento/50458190-taller-comic-biblioteca-gerardo-diego.json",
+      "@type": "https://datos.madrid.es/egob/kos/actividades/CursosTalleres",
+      "id": "50458190",
+      "title": "Taller de cómic en la Biblioteca Gerardo Diego",
+      "free": 1,
+      "price": "",
+      "dtstart": "2026-10-13 18:00:00.0",
+      "dtend": "2027-06-08 23:59:00.0",
+      "time": "18:00",
+      "excluded-days": "",
+      "recurrence": {
+        "days": "TU",
+        "frequency": "WEEKLY",
+        "interval": 1
+      },
+      "audience": "Jovenes,Niños",
+      "link": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=b7272bd123861a10VgnVCM100000891ecb1aRCRD",
+      "event-location": "Biblioteca Pública Municipal Gerardo Diego (Villa de Vallecas)",
+      "relation": {
+        "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/1748-biblioteca-publica-municipal-gerardo-diego-villa-vallecas-.json"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/evento/50517840-taller-comic-biblioteca-victoria-prego.json",
+      "@type": "https://datos.madrid.es/egob/kos/actividades/CursosTalleres",
+      "id": "50517840",
+      "title": "Taller de cómic en la Biblioteca Victoria Prego",
+      "free": 1,
+      "price": "",
+      "dtstart": "2027-01-14 17:30:00.0",
+      "dtend": "2027-06-10 23:59:00.0",
+      "time": "17:30",
+      "excluded-days": "21/1/2027;4/2/2027;18/2/2027;4/3/2027;18/3/2027;/6/2027;20/5/2027;6/5/2027;22/4/2027;8/4/2027;",
+      "recurrence": {
+        "days": "TH",
+        "frequency": "WEEKLY",
+        "interval": 1
+      },
+      "audience": "Jovenes,Niños",
+      "link": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=f34024e58fe72a10VgnVCM200000f921e388RCRD",
+      "event-location": "Biblioteca Pública Municipal Victoria Prego (Carabanchel)",
+      "relation": {
+        "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/50313615-biblioteca-publica-municipal-victoria-prego-carabanchel-.json"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/evento/50467774-emociones-mil-lecciones-laura-herrera-caro.json",
+      "@type": "https://datos.madrid.es/egob/kos/actividades/CursosTalleres",
+      "id": "50467774",
+      "title": "¡Emociones y mil lecciones! con Laura Herrera Caro",
+      "free": 1,
+      "price": "",
+      "dtstart": "2026-12-28 12:00:00.0",
+      "dtend": "2026-12-28 23:59:00.0",
+      "time": "12:00",
+      "excluded-days": "",
+      "audience": "Niños",
+      "link": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=bd882a69efd71a10VgnVCM100000891ecb1aRCRD",
+      "event-location": "Biblioteca Pública Municipal San Fermín (Usera)",
+      "relation": {
+        "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/11572165-biblioteca-publica-municipal-san-fermin-usera-.json"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/evento/50032894-club-lectura-soledad-no-deseada-cms-vicalvaro-moratalaz.json",
+      "@type": "https://datos.madrid.es/egob/kos/actividades/ClubesLectura",
+      "id": "50032894",
+      "title": "Club de lectura 'Soledad no deseada', CMS Vicálvaro-Moratalaz",
+      "free": 1,
+      "price": "",
+      "dtstart": "2026-10-29 17:00:00.0",
+      "dtend": "2027-06-24 23:59:00.0",
+      "time": "17:00",
+      "excluded-days": "24/12/2026;25/3/2027;",
+      "recurrence": {
+        "days": "TH",
+        "frequency": "WEEKLY",
+        "interval": 1
+      },
+      "link": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=79194b3d57a09910VgnVCM100000891ecb1aRCRD",
+      "event-location": "Biblioteca Pública Municipal Miguel Delibes (Moratalaz)",
+      "relation": {
+        "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/1752-biblioteca-publica-municipal-miguel-delibes-moratalaz-.json"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/evento/50428923-clases-magistrales-robotica-enero-2027.json",
+      "@type": "https://datos.madrid.es/egob/kos/actividades/CursosTalleres",
+      "id": "50428923",
+      "title": "Clases magistrales de robótica. Enero 2027",
+      "free": 1,
+      "price": "",
+      "dtstart": "2027-01-16 11:00:00.0",
+      "dtend": "2027-01-30 23:59:00.0",
+      "time": "11:00",
+      "excluded-days": "",
+      "recurrence": {
+        "days": "SA",
+        "frequency": "WEEKLY",
+        "interval": 1
+      },
+      "link": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=8b58bf06ed7c0a10VgnVCM200000f921e388RCRD",
+      "event-location": ""
+    }
+  ]
+}

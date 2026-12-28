@@ -8,6 +8,7 @@ import { createElPratAdapter } from './el-prat-cursos';
 import { createSabadellAdapter } from './sabadell-centres-civics';
 import { createReusAdapter } from './reus-inscripcions';
 import { createMadridAdapter } from './madrid-datos-cursos';
+import { createMadridAgendaAdapter } from './madrid-datos-agenda';
 import { createMalagaAdapter } from './malaga-datos-agenda';
 import { createBarcelonaAgendaAdapter } from './barcelona-agenda';
 import { createDibaLibrariesAdapter } from './diba-biblioteques';
@@ -40,6 +41,8 @@ export function adapterFor(
       return createReusAdapter(options);
     case 'madrid-datos-cursos':
       return createMadridAdapter(options);
+    case 'madrid-datos-agenda':
+      return createMadridAgendaAdapter(options);
     case 'malaga-datos-agenda':
       return createMalagaAdapter(options);
     case 'barcelona-agenda':

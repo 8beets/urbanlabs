@@ -1669,6 +1669,37 @@
     }
   },
   {
+    "id": "cc-can-verdaguer",
+    "slug": "can-verdaguer",
+    "name": "Centre Cívic Can Verdaguer",
+    "officialUrl": "https://ajuntament.barcelona.cat/centrescivics/es/centre-civic/centre-civic-can-verdaguer",
+    "address": "Carrer de Piferrer, 94, 08016 Barcelona",
+    "country": "ES",
+    "city": "Barcelona",
+    "cityId": "barcelona",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "932768077",
+      "detailsSourceUrl": "https://guia.barcelona.cat/ca/detall/centre-civic-can-verdaguer_99400313145.html",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 41.43410459884157,
+        "longitude": 2.1792048887112854,
+        "sourceUrl": "https://guia.barcelona.cat/ca/detall/centre-civic-can-verdaguer_99400313145.html",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "miram",
+      "origin": "https://canverdaguer.inscripcionscc.com",
+      "centreCode": 24,
+      "activityType": "AC",
+      "verifiedAt": "2026-12-28",
+      "robotsTxt": "absent",
+      "mayBeEmpty": true
+    }
+  },
+  {
     "id": "associacio-juvenil-casal-de-joves-zona-nord",
     "slug": "associacio-juvenil-casal-de-joves-zona-nord",
     "name": "Associació Juvenil Casal de Joves Zona Nord",
