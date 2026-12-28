@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import process from 'node:process';
 import { URL } from 'node:url';
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
@@ -17,6 +18,9 @@ import paraglideConfig from './paraglide.config.mjs';
 const notIndexed =
   /\/(alertas|alertes|alerts|search|api)(\/|$)|\/404(\.html)?\/?$/;
 
+// Where the adapter writes the static assets.
+const assets = '.cloudflare/output/v1/workers/default/assets';
+
 export default defineConfig({
   // Canonical URLs, the sitemap and hreflang links are absolute on this origin.
   site: 'https://urbanlabs.fyi',
@@ -33,7 +37,7 @@ export default defineConfig({
       serialize: (item) => {
         const path = new URL(item.url).pathname;
         return !path.endsWith('/') &&
-          existsSync(join('dist', 'client', path, 'index.html'))
+          existsSync(join(assets, path, 'index.html'))
           ? { ...item, url: `${item.url}/` }
           : item;
       },
@@ -55,6 +59,8 @@ export default defineConfig({
     imageService: 'passthrough',
     // Prerendering reads the snapshot file from disk, so it runs in Node.
     prerenderEnvironment: 'node',
+    // The state directory `npm run db:migrate` and the importer use; browser tests set their own.
+    persistState: { path: process.env.URBANLABS_D1_STATE ?? '.wrangler/state' },
   }),
   session: false,
   vite: { plugins: [tailwindcss(), paraglideVitePlugin(paraglideConfig)] },

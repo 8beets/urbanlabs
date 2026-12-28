@@ -14,5 +14,5 @@ export const e2eAlertId = (
   project: string,
   test: 'flow' | 'oneClick' = 'flow',
 ): string => ids[project === 'mobile' ? 'mobile' : 'desktop'][test];
-// Matches the local-only ALERT_TOKEN_SECRET in wrangler.jsonc.
+// Matches the local-only ALERT_TOKEN_SECRET in cloudflare.config.ts.
 export const E2E_ALERT_SECRET = 'local-development-only-not-a-real-secret-000';

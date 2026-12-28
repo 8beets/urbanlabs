@@ -127,7 +127,7 @@ npm run e2e   # reuses the build; npm run test:e2e builds first
 `npm run test:d1` exercises the actual local D1 runtime separately. Playwright covers
 Spanish and Catalan discovery, filtering, pagination, centre pages, embedded-map
 URLs, language switching, the root redirect, and desktop/mobile behaviour, against the
-static build served by `wrangler dev` (assets first, alert pages on the Worker). Routine
+static build served by `astro preview` (assets first, alert pages on the Worker). Routine
 tests do not contact source websites or map services.
 
 `npm run coverage` runs the `npm test` suite with coverage. On pull requests, CI passes

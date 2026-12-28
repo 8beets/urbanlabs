@@ -87,5 +87,6 @@ jobs:
         if: steps.current.outputs.deploy == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npm exec --no -- wrangler deploy --config dist/server/wrangler.json
+        # Publishes the files built and checked above. The account comes from
+        # cloudflare.config.ts.
+        run: npm exec --no -- cf deploy --prebuilt
