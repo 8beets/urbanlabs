@@ -52,7 +52,7 @@
     "precoverage": "npm run i18n:compile"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.5",
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/sitemap": "^3.7.4",
     "@date-fns/tz": "^1.5.0",
     "@tailwindcss/vite": "^4.3.4",
