@@ -18,6 +18,10 @@ import {
   madridRows,
 } from '../../src/lib/ingestion/adapters/madrid-datos-cursos';
 import {
+  madridAgendaRecord,
+  madridEvents,
+} from '../../src/lib/ingestion/adapters/madrid-datos-agenda';
+import {
   malagaRows,
   venueRecords,
 } from '../../src/lib/ingestion/adapters/malaga-datos-agenda';
@@ -458,6 +462,35 @@ async function setup() {
       await runIngestion(
         db,
         { fetchRecords: async () => madridRecords },
+        source,
+      );
+    }
+    // Madrid's libraries: one explicitly synthetic course each, shaped like a saved
+    // agenda workshop, so each active source has a centre page and marker.
+    const madridWorkshop = madridAgendaRecord(
+      madridEvents(
+        readFileSync(
+          new URL('../fixtures/madrid-agenda.json', import.meta.url),
+          'utf8',
+        ),
+      )[0]!,
+    );
+    for (const source of sources.filter(
+      (s) => s.platform === 'madrid-datos-agenda',
+    )) {
+      await runIngestion(
+        db,
+        {
+          fetchRecords: async () => [
+            {
+              ...madridWorkshop,
+              externalId: `99${source.centreCode}`,
+              title: `TEST workshop ${source.institution.name}`,
+              startDate: '2099-01-01',
+              endDate: '2099-01-01',
+            },
+          ],
+        },
         source,
       );
     }

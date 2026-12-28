@@ -317,7 +317,14 @@
     "Temps de Dona",
     "Vivertimento!",
     "Xerrades",
-    "VINE A SABER-NE MÉS"
+    "VINE A SABER-NE MÉS",
+    "Niños",
+    "Jovenes",
+    "Jovenes,Niños",
+    "Niños,Familias",
+    "Familias",
+    "Mayores",
+    "Mujeres"
   ],
   "audiences": {
     "families": [
@@ -342,7 +349,9 @@
       "Espectacles familiars",
       "FARINERA AMB EL TEU NADÓ",
       "Fabularum Locus",
-      "Tallers Infantils i familiars"
+      "Tallers Infantils i familiars",
+      "Niños,Familias",
+      "Familias"
     ],
     "infants-i-joves": [
       "Infants",
@@ -364,7 +373,10 @@
       "Tallers infantils",
       "INFANTIL",
       "INTENSIUS INFANTILS",
-      "INTENSIUS JOVE"
+      "INTENSIUS JOVE",
+      "Niños",
+      "Jovenes",
+      "Jovenes,Niños"
     ],
     "gent-gran": [
       "Tallers per a persones grans",
@@ -372,9 +384,10 @@
       "Persones Grans",
       "ESPECIAL GENT GRAN",
       "4_Tallers d'informàtica per a gent gran",
-      "Tallers per a gent gran"
+      "Tallers per a gent gran",
+      "Mayores"
     ],
-    "dones": ["DONA", "Espai Dona", "Temps de Dona"]
+    "dones": ["DONA", "Espai Dona", "Temps de Dona", "Mujeres"]
   },
   "refinements": {
     "MÚSICA": ["dansa"],

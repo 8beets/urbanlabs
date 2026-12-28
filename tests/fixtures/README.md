@@ -106,3 +106,9 @@ It keeps the category heading, selector and two cards serialized with Cheerio: c
 `diba-biblioteques-garraf.json` is an excerpt of the Diputació de Barcelona's open dataset "Biblioteques i bibliobusos: agenda d'activitats" (`actesbiblioteques_ca`, CC BY 4.0), fetched on 2026-11-29 from https://do.diba.cat/api/dataset/actesbiblioteques_ca/format/json/camp-rel_comarca/17 (two pages). It keeps the dataset metadata and every Garraf event ending on or after 2026-11-01 (83), plus two earlier workshops, with `entitats` set to the kept events. Event and town-hall phone numbers, emails and fax numbers were blanked; everything else is as published. It covers workshops for children, families and adults at four municipalities' libraries, storytimes, talks and exhibitions (left out by the adapter), and Vilanova events without a library. It documents past content, not current availability; `tests/unit/diba-biblioteques.test.ts` and the E2E seed use it.
 
 `miram-can-baste-empty-category.html` is Can Basté's "Tallers Culturals (ALTRES)" category page (`f=14`) as served on 2026-11-29 (scripts and styles removed, the centre's two email addresses blanked), when the centre's listing linked it but it had no activity cards. It failed scheduled ingestion #60 as an empty listing; `tests/unit/miram.test.ts` uses it to check that an empty category page is skipped while an empty centre listing still fails.
+
+`madrid-agenda.json` contains seven real events from Madrid's 100-day agenda (CC BY 4.0, "Origen de los datos: Ayuntamiento de Madrid"), downloaded on 2026-12-28, without descriptions, addresses or organisers; `madrid-agenda-package.json` is the dataset record's resource list:
+
+https://datos.madrid.es/dataset/206974-0-agenda-eventos-culturales-100
+
+It includes a Monday activity marked for all seven days, a malformed excluded day ("/6/2027"), a reading club and an event without a facility. It documents past content, not current availability.

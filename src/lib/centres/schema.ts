@@ -178,6 +178,17 @@ const madridRegistrationSchema = z.strictObject({
   mayBeEmpty: z.boolean().optional(),
 });
 
+// Madrid's municipal libraries: the city's 100-day events agenda on datos.madrid.es
+// (CKAN, fixed dataset id in the adapter); each event names its facility by number.
+const madridAgendaRegistrationSchema = z.strictObject({
+  platform: z.literal('madrid-datos-agenda'),
+  origin: z.literal(MADRID_ORIGIN),
+  // The facility's number (PK) in the city's datasets, e.g. 5975465 is Iván de Vargas.
+  placeId: z.number().int().positive(),
+  verifiedAt: z.iso.date(),
+  mayBeEmpty: z.boolean().optional(),
+});
+
 // Reus's civic centres: the city's registration platform (inscripcions.reus.cat,
 // fixed listing in the adapter); each activity names its centre in "Lloc".
 export const REUS_ORIGIN = 'https://inscripcions.reus.cat';
@@ -255,6 +266,7 @@ export const registrationSchema = z.discriminatedUnion('platform', [
   elPratRegistrationSchema,
   sabadellRegistrationSchema,
   madridRegistrationSchema,
+  madridAgendaRegistrationSchema,
   reusRegistrationSchema,
   malagaRegistrationSchema,
   barcelonaAgendaRegistrationSchema,
@@ -378,6 +390,14 @@ function platformSource(
         // the newest CSV snapshot of the city's dataset.
         listingUrl: centre.officialUrl,
         venue: registration.organism,
+      };
+    case 'madrid-datos-agenda':
+      return {
+        name: `${centre.name} · Agenda municipal de Madrid`,
+        // The library's madrid.es page (listing URLs are unique); the adapter reads
+        // the city's agenda and keeps this library's events.
+        listingUrl: centre.officialUrl,
+        centreCode: registration.placeId,
       };
     case 'reus-inscripcions':
       return {

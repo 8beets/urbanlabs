@@ -1,0 +1,37 @@
+{
+  "success": true,
+  "result": {
+    "resources": [
+      {
+        "format": "JSON",
+        "url": "https://datos.madrid.es/dataset/206974-0-agenda-eventos-culturales-100/resource/206974-0-agenda-eventos-culturales-100-json/download/206974-0-agenda-eventos-culturales-100.json",
+        "last_modified": "2026-12-27T19:42:23.956887"
+      },
+      {
+        "format": "RDF",
+        "url": "https://datos.madrid.es/dataset/206974-0-agenda-eventos-culturales-100/resource/206974-1-agenda-eventos-culturales-100-rdf/download/206974-0-agenda-eventos-culturales-100.rdf",
+        "last_modified": "2026-12-27T19:42:34.721559"
+      },
+      {
+        "format": "XML",
+        "url": "https://datos.madrid.es/dataset/206974-0-agenda-eventos-culturales-100/resource/206974-2-agenda-eventos-culturales-100-xml/download/206974-0-agenda-eventos-culturales-100.xml",
+        "last_modified": "2026-12-27T19:42:27.920815"
+      },
+      {
+        "format": "PDF",
+        "url": "https://datos.madrid.es/dataset/206974-0-agenda-eventos-culturales-100/resource/206974-3-agenda-eventos-culturales-100/download/estructura_ds_eventos_wwwmadrid.pdf",
+        "last_modified": null
+      },
+      {
+        "format": "CSV",
+        "url": "https://datos.madrid.es/dataset/206974-0-agenda-eventos-culturales-100/resource/206974-4-agenda-eventos-culturales-100-csv/download/206974-0-agenda-eventos-culturales-100.csv",
+        "last_modified": "2026-12-27T19:42:19.801621"
+      },
+      {
+        "format": "GEO",
+        "url": "https://datos.madrid.es/dataset/206974-0-agenda-eventos-culturales-100/resource/206974-5-agenda-eventos-culturales-100-geo/download/206974-0-agenda-eventos-culturales-100.geo",
+        "last_modified": "2026-12-27T19:42:30.804534"
+      }
+    ]
+  }
+}

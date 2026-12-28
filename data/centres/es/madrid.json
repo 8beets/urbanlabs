@@ -2073,5 +2073,1085 @@
       "organism": "ESPACIO CULTURAL ANTONIO LÓPEZ",
       "verifiedAt": "2026-11-12"
     }
+  },
+  {
+    "id": "bib-mad-aluche",
+    "slug": "madrid-biblioteca-aluche",
+    "name": "Biblioteca Pública Municipal Aluche (Latina)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=7f0e3d0b5e71c010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE CAMARENA 10, 28047 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 719 89 96",
+      "email": "bpaluche@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.395971,
+        "longitude": -3.756272,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1757,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-ana-maria-matute",
+    "slug": "madrid-biblioteca-ana-maria-matute",
+    "name": "Biblioteca Pública Municipal Ana María Matute (Carabanchel)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=628e3d0b5e71c010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE ISAAC ALBENIZ 1, 28019 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 588 08 30",
+      "email": "bpanammatute@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.397867,
+        "longitude": -3.720088,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1755,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-benito-perez-galdos",
+    "slug": "madrid-biblioteca-benito-perez-galdos",
+    "name": "Biblioteca Pública Municipal Benito Pérez Galdós (Centro)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=13ec3d0b5e71c010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE CONDE DUQUE 9, 28015 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 588 59 10",
+      "email": "bpperezgaldos@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.427387,
+        "longitude": -3.7106,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1882,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-benjamin-palencia",
+    "slug": "madrid-biblioteca-benjamin-palencia",
+    "name": "Biblioteca Pública Municipal Benjamín Palencia (Villa de Vallecas)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=fbbd2743fba3e910VgnVCM100000891ecb1aRCRD",
+    "address": "AVENIDA LA GAVIA 55, 28051 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "919246766",
+      "email": "bpbenjaminpalencia@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.366911,
+        "longitude": -3.616442,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 50313490,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-canillejas",
+    "slug": "madrid-biblioteca-canillejas",
+    "name": "Biblioteca Pública Municipal Canillejas (San Blas-Canillejas)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=eb9e995a8bf5d010VgnVCM2000000c205a0aRCRD",
+    "address": "CALLE BOLTAÑA 23, 28022 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 741 11 34",
+      "email": "bpcanillejas@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.446402,
+        "longitude": -3.611793,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1745,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-ciudad-lineal",
+    "slug": "madrid-biblioteca-ciudad-lineal",
+    "name": "Biblioteca Pública Municipal Ciudad Lineal (Ciudad Lineal)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=82ce995a8bf5d010VgnVCM2000000c205a0aRCRD",
+    "address": "CALLE HERMANOS GARCIA NOBLEJAS 14, 28037 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "915 887 566",
+      "email": "bpciudadlineal@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.436447,
+        "longitude": -3.637292,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1794,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-david-gistau",
+    "slug": "madrid-biblioteca-david-gistau",
+    "name": "Biblioteca Pública Municipal David Gistau (Salamanca)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=c53e3d0b5e71c010VgnVCM1000000b205a0aRCRD",
+    "address": "AVENIDA TOREROS 5, 28028 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 724 08 04",
+      "email": "bpdavidgistau@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.431993,
+        "longitude": -3.670929,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1762,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-damaso-alonso",
+    "slug": "madrid-biblioteca-damaso-alonso",
+    "name": "Biblioteca Pública Municipal Dámaso Alonso (Chamartín)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=5870007f8441f010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE MANUEL FERRERO 1, 28036 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 350 31 50",
+      "email": "bpdamasoalonso@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.467453,
+        "longitude": -3.684611,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 51188,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-eugenio-trias-casa-de-fieras-de-el-retiro",
+    "slug": "madrid-biblioteca-eugenio-trias-casa-de-fieras-de-el-retiro",
+    "name": "Biblioteca Pública Municipal Eugenio Trías. Casa de Fieras de El Retiro (Retiro)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=e791bed05ceed310VgnVCM1000000b205a0aRCRD",
+    "address": "PASEO FERNÁN NÚÑEZ 24, 28009 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 480 48 38",
+      "email": "bpeugeniotrias@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.416609,
+        "longitude": -3.679593,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 6893633,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-francisco-ayala",
+    "slug": "madrid-biblioteca-francisco-ayala",
+    "name": "Biblioteca Pública Municipal Francisco Ayala (Vicálvaro)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=f05279262ef5d010VgnVCM1000000b205a0aRCRD",
+    "address": "BULEVAR INDALECIO PRIETO 21, 28032 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 301 64 66",
+      "email": "bpfranciscoayala@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.399829,
+        "longitude": -3.621282,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 167128,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-francisco-ibanez",
+    "slug": "madrid-biblioteca-francisco-ibanez",
+    "name": "Biblioteca Pública Municipal Francisco Ibáñez (Chamartín)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=0fce3d0b5e71c010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE MANTUANO 51, 28002 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 510 37 56",
+      "email": "bpfranciscoibanez@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.448106,
+        "longitude": -3.676231,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1760,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-francisco-umbral",
+    "slug": "madrid-biblioteca-francisco-umbral",
+    "name": "Biblioteca Pública Municipal Francisco Umbral (Villaverde)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=b41595f0512c6910VgnVCM2000001f4a900aRCRD",
+    "address": "CALLE CALCIO 1, 28021 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "915883223",
+      "email": "bpfranciscoumbral@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.351187,
+        "longitude": -3.679346,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 12773298,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-gabriel-garcia-marquez",
+    "slug": "madrid-biblioteca-gabriel-garcia-marquez",
+    "name": "Biblioteca Pública Municipal Gabriel García Márquez (Usera)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=e4bf3d0b5e71c010VgnVCM1000000b205a0aRCRD",
+    "address": "PLAZA PUEBLO 2, 28041 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 318 86 91",
+      "email": "bpgarciamarquez@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.366768,
+        "longitude": -3.701141,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1754,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-gerardo-diego",
+    "slug": "madrid-biblioteca-gerardo-diego",
+    "name": "Biblioteca Pública Municipal Gerardo Diego (Villa de Vallecas)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=ca903d0b5e71c010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE MONTE AYA 12, 28031 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 380 66 33",
+      "email": "bpgerardodiego@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.377902,
+        "longitude": -3.62273,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1748,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-gloria-fuertes",
+    "slug": "madrid-biblioteca-gloria-fuertes",
+    "name": "Biblioteca Pública Municipal Gloria Fuertes (Barajas)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=1f64c2c6e051c010VgnVCM2000000c205a0aRCRD",
+    "address": "AVENIDA LOGROÑO 179, 28042 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 312 02 58",
+      "email": "bpgloriafuertes@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.460559,
+        "longitude": -3.593746,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 79941,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-huerta-de-la-salud",
+    "slug": "madrid-biblioteca-huerta-de-la-salud",
+    "name": "Biblioteca Pública Municipal Huerta de la Salud (Hortaleza)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=9c5879262ef5d010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE MAR DE LAS ANTILLAS 10, 28033 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 764 52 43",
+      "email": "bphuertasalud@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.475717,
+        "longitude": -3.646673,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1750,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-ivan-de-vargas",
+    "slug": "madrid-biblioteca-ivan-de-vargas",
+    "name": "Biblioteca Pública Municipal Iván de Vargas (Centro)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=0b60e92be3c5e210VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE SAN JUSTO 5, 28005 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "917 586 211",
+      "email": "bpivandevargas@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.414103,
+        "longitude": -3.709859,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 5975465,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-jose-hierro",
+    "slug": "madrid-biblioteca-jose-hierro",
+    "name": "Biblioteca Pública Municipal José Hierro (San Blas-Canillejas)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=338879262ef5d010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE MARIA SEVILLA DIAGO 15, 28022 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 313 55 28",
+      "email": "bpjosehierro@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.433292,
+        "longitude": -3.610566,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 115056,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-jose-saramago",
+    "slug": "madrid-biblioteca-jose-saramago",
+    "name": "Biblioteca Pública Municipal José Saramago (Fuencarral-El Pardo)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=70d879262ef5d010VgnVCM1000000b205a0aRCRD",
+    "address": "AVENIDA MONFORTE DE LEMOS 38, 28029 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 588 68 91",
+      "email": "bpjosesaramago@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.478601,
+        "longitude": -3.709441,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1790,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-la-chata",
+    "slug": "madrid-biblioteca-la-chata",
+    "name": "Biblioteca Pública Municipal La Chata (Carabanchel)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=d9a879262ef5d010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE GENERAL RICARDOS 252, 28025 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 422 05 33",
+      "email": "bplachata@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.383306,
+        "longitude": -3.742063,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1756,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-la-elipa",
+    "slug": "madrid-biblioteca-la-elipa",
+    "name": "Biblioteca Pública Municipal La Elipa (Ciudad Lineal)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=697c598d1351c010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE NUESTRA SEÑORA DEL VILLAR 6, 28017 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 403 63 22",
+      "email": "bplaelipa@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.423434,
+        "longitude": -3.651829,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 51849,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-manuel-vazquez-montalban",
+    "slug": "madrid-biblioteca-manuel-vazquez-montalban",
+    "name": "Biblioteca Pública Municipal Manuel Vázquez Montalbán (Tetuán)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=b5ca89e2c9e5d010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE FRANCOS RODRIGUEZ 67, 28039 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 398 07 23 91 398 07 26",
+      "email": "bpvazquezmontalban@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.457495,
+        "longitude": -3.71054,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 185595,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-mario-vargas-llosa",
+    "slug": "madrid-biblioteca-mario-vargas-llosa",
+    "name": "Biblioteca Pública Municipal Mario Vargas Llosa (Centro)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=6c4dbc2658739410VgnVCM2000000c205a0aRCRD",
+    "address": "CALLE BARCELO 4, 28004 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "914 802 433",
+      "email": "bpvargasllosa@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.426642,
+        "longitude": -3.699723,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 7697128,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-maria-lejarraga",
+    "slug": "madrid-biblioteca-maria-lejarraga",
+    "name": "Biblioteca Pública Municipal María Lejárraga (Hortaleza)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=d862492de8c8c510VgnVCM2000001f4a900aRCRD",
+    "address": "CALLE PRINCESA DE EBOLI 29, 28050 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 513 33 83",
+      "email": "bpmarialejarraga@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.490416,
+        "longitude": -3.655357,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 10395362,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-maria-zambrano",
+    "slug": "madrid-biblioteca-maria-zambrano",
+    "name": "Biblioteca Pública Municipal María Zambrano (Tetuán)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=74703d0b5e71c010VgnVCM1000000b205a0aRCRD",
+    "address": "PLAZA DONOSO 5, 28029 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 733 90 43",
+      "email": "bpmariazambrano@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.469033,
+        "longitude": -3.697662,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1759,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-miguel-delibes",
+    "slug": "madrid-biblioteca-miguel-delibes",
+    "name": "Biblioteca Pública Municipal Miguel Delibes (Moratalaz)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=9e8f3d0b5e71c010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE ARROYO BELINCOSO 11, 28030 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 328 73 00",
+      "email": "bpmigueldelibes@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.409717,
+        "longitude": -3.652982,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1752,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-pablo-neruda",
+    "slug": "madrid-biblioteca-pablo-neruda",
+    "name": "Biblioteca Pública Municipal Pablo Neruda (Ciudad Lineal)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=d5c548d20675e010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE ASCAO 4, 28017 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 406 14 72",
+      "email": "bppabloneruda@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.429411,
+        "longitude": -3.64169,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 186714,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-portazgo",
+    "slug": "madrid-biblioteca-portazgo",
+    "name": "Biblioteca Pública Municipal Portazgo (Puente de Vallecas)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=89a40a47f441f010VgnVCM2000000c205a0aRCRD",
+    "address": "CALLE CANTALAPIEDRA 11, 28038 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 757 03 23",
+      "email": "bpportazgo@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.39319,
+        "longitude": -3.655415,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1753,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-pozo-del-tio-raimundo",
+    "slug": "madrid-biblioteca-pozo-del-tio-raimundo",
+    "name": "Biblioteca Pública Municipal Pozo del Tío Raimundo (Puente de Vallecas)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=d7203d0b5e71c010VgnVCM1000000b205a0aRCRD",
+    "address": "AVENIDA GLORIETAS 19, 28053 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 507 07 34",
+      "email": "bppozotr@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.373586,
+        "longitude": -3.660255,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1792,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-pio-baroja",
+    "slug": "madrid-biblioteca-pio-baroja",
+    "name": "Biblioteca Pública Municipal Pío Baroja (Arganzuela)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=17f879262ef5d010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE ARGANDA 12, 28005 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 474 16 03",
+      "email": "bppiobaroja@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.400037,
+        "longitude": -3.707449,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1763,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-san-blas",
+    "slug": "madrid-biblioteca-san-blas",
+    "name": "Biblioteca Pública Municipal San Blas (San Blas-Canillejas)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=2e403d0b5e71c010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE SAN ROMAN DEL VALLE 8, 28037 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 313 52 97",
+      "email": "bpsanblas@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.420232,
+        "longitude": -3.621811,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1746,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-san-fermin",
+    "slug": "madrid-biblioteca-san-fermin",
+    "name": "Biblioteca Pública Municipal San Fermín (Usera)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=83e748aaf535e710VgnVCM1000001d4a900aRCRD",
+    "address": "AVENIDA SAN FERMIN 10, 28041 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 480 47 25",
+      "email": "bpsanfermin@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.371162,
+        "longitude": -3.692743,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 11572165,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-vallecas",
+    "slug": "madrid-biblioteca-vallecas",
+    "name": "Biblioteca Pública Municipal Vallecas (Puente de Vallecas)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=11c03d0b5e71c010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE PUERTO DEL MONASTERIO 1, 28053 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 588 60 51",
+      "email": "bpvallecas@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.395024,
+        "longitude": -3.665554,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1761,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-victoria-prego",
+    "slug": "madrid-biblioteca-victoria-prego",
+    "name": "Biblioteca Pública Municipal Victoria Prego (Carabanchel)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=05c64694aea3e910VgnVCM100000891ecb1aRCRD",
+    "address": "AVENIDA CARABANCHEL ALTO 53, 28054 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "914801084",
+      "email": "bpvictoriaprego@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.361618,
+        "longitude": -3.753702,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 50313615,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-vicalvaro",
+    "slug": "madrid-biblioteca-vicalvaro",
+    "name": "Biblioteca Pública Municipal Vicálvaro",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=67e03d0b5e71c010VgnVCM1000000b205a0aRCRD",
+    "address": "CALLE VILLARDONDIEGO 36, 28032 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 775 31 43",
+      "email": "bpvicalvaro@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.405284,
+        "longitude": -3.608628,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 1747,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "bib-mad-angel-gonzalez",
+    "slug": "madrid-biblioteca-angel-gonzalez",
+    "name": "Biblioteca Pública Municipal Ángel González (Latina)",
+    "officialUrl": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=ec750a2153ef9210VgnVCM2000000c205a0aRCRD",
+    "address": "CALLE GRANJA DE TORREHERMOSA 1, 28024 Madrid",
+    "country": "ES",
+    "city": "Madrid",
+    "cityId": "madrid",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "91 512 35 42",
+      "email": "bpangelgonzalez@madrid.es",
+      "detailsSourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+      "detailsVerifiedAt": "2026-12-28",
+      "location": {
+        "latitude": 40.397075,
+        "longitude": -3.766489,
+        "sourceUrl": "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+        "verifiedAt": "2026-12-28"
+      }
+    },
+    "registration": {
+      "platform": "madrid-datos-agenda",
+      "origin": "https://datos.madrid.es",
+      "placeId": 5768564,
+      "verifiedAt": "2026-12-28",
+      "mayBeEmpty": true
+    }
   }
 ]
