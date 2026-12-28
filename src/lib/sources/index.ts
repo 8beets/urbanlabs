@@ -9,11 +9,6 @@ export const sources: SourceConfig[] = centres
   .filter((centre) => !centre.pausedReason)
   .map(toSourceConfig);
 
-// Temporary upstream outage; see https://github.com/8beets/urbanlabs/issues/174.
-export const ingestionSources = sources.filter(
-  (source) => source.platform !== 'diba-biblioteques',
-);
-
 export function selectSources(sourceId?: string) {
   if (!sourceId) return sources;
   return [getSource(sourceId)];
