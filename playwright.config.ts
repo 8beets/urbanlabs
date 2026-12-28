@@ -21,8 +21,9 @@ export default defineConfig({
   webServer: {
     // Serves the build like Cloudflare does (assets first, then the Worker for alert
     // pages) with the seeded local D1 state.
-    command:
-      'wrangler dev --config dist/server/wrangler.json --persist-to .wrangler/e2e-state --port 4322 --ip 127.0.0.1',
+    // --ignore-lock keeps Astro in the foreground when a coding agent runs the tests.
+    command: 'astro preview --port 4322 --host 127.0.0.1 --ignore-lock',
+    env: { URBANLABS_D1_STATE: '.wrangler/e2e-state' },
     url: 'http://127.0.0.1:4322',
     reuseExistingServer: false,
     stdout: 'pipe',

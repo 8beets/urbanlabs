@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { checkBuildCommand } from '../../../src/commands/check-build';
 import { runCommand, useCommandSandbox } from '../../helpers/command';
 
-const CLIENT = 'dist/client';
+const CLIENT = '.cloudflare/output/v1/workers/default/assets';
 const write = (path: string, content: string | Buffer = '{}') => {
   const file = join(CLIENT, path);
   mkdirSync(dirname(file), { recursive: true });

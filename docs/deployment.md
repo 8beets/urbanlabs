@@ -10,25 +10,27 @@ The site is public and served at https://urbanlabs.fyi. It is open to search eng
 
 ## Explicit deployment commands
 
-Sign in to the intended Cloudflare account with `npx --no-install wrangler login`, then inspect `npx --no-install wrangler whoami`. Credentials stay in Wrangler's user configuration, outside the repository. Account and database IDs in `wrangler.jsonc` are identifiers, not credentials.
+Two tools are used ([ADR 0018](adr/0018-cf-deploys.md)): `cf` deploys the Worker described in `cloudflare.config.ts`, and Wrangler runs the D1 commands with `wrangler.jsonc`. Sign in to the intended Cloudflare account with both `npx --no-install cf auth login` and `npx --no-install wrangler login`. Credentials stay in each tool's user configuration, outside the repository. Account and database IDs in both files are identifiers, not credentials.
 
 After approval for any new remote schema/resource changes:
 
 ```sh
 npm run db:migrate:production
 npm run build:production
-npx --no-install wrangler deploy --config dist/server/wrangler.json --dry-run
+npx --no-install cf deploy --prebuilt --dry-run
 ```
 
-Review the generated configuration: Worker `learnaprop`, `workers_dev: true`, and `DB` pointing to the cloud database above. Then deploy the same artifact:
+Check `.cloudflare/output/v1/workers/default/worker.config.json`: Worker `learnaprop`, `workersDev: true`, and `DB` pointing to the cloud database above. Then deploy the same artifact:
 
 ```sh
-npx --no-install wrangler deploy --config dist/server/wrangler.json
+npx --no-install cf deploy --prebuilt
 ```
 
-For subsequent explicitly authorized deployments, `npm run deploy:production` builds and deploys. Astro's Cloudflare Vite adapter selects the production environment **at build time** via `CLOUDFLARE_ENV=production`; changing the environment only during deployment does not retarget a build. See [Cloudflare environments](https://developers.cloudflare.com/workers/vite-plugin/reference/cloudflare-environments/).
+Keep `--prebuilt`: without it, `cf deploy` builds again first.
 
-The base environment remains local-only with `workers_dev: false` and a placeholder D1 ID. Local migration/type-generation scripts explicitly read `wrangler.jsonc`; the production binding is defined separately under `env.production`. Never point local test fixtures at the production database. Sessions and image transformation are disabled, so the build has only D1 and static asset bindings, without automatic KV or Images provisioning.
+For subsequent explicitly authorized deployments, `npm run deploy:production` builds and deploys. `cloudflare.config.ts` selects production **at build time** when `CLOUDFLARE_ENV=production`; setting it only during deployment does not retarget a build.
+
+Every other build is local-only: Worker `learnaprop-local`, `workersDev: false` and a placeholder D1 ID. The D1 commands read `wrangler.jsonc`, whose production database is under `env.production`; a unit test keeps the D1 names and IDs equal in both files. Never point local test fixtures at the production database. Sessions and image transformation are disabled, so the build has only D1 and static asset bindings, without automatic KV or Images provisioning.
 
 ## Initial data import
 
@@ -127,8 +129,9 @@ failed run uploads the report and traces as an artifact. After both jobs pass, a
 deploys the exact tested commit.
 The deployment job rebuilds with `npm run build:production`, verifies the commit is
 still the head of `main`, and runs `npm run db:migrate:production` before deploying
-the generated `dist/server/wrangler.json`. The migration command targets the remote
-production D1 binding in `wrangler.jsonc`; the build selects that same binding.
+the build output with `cf deploy --prebuilt`. The migration command targets the remote
+production D1 binding in `wrangler.jsonc`; the build uses the same database from
+`cloudflare.config.ts`.
 A failed migration stops the job before the Worker deployment. Migrations must be
 compatible with the currently deployed Worker because they run before its replacement.
 Pull requests and other branches run checks only.
@@ -144,8 +147,7 @@ serialized, and a job skips deployment if its commit is no longer the head of `m
 An active deployment is allowed to finish before the next job starts. Both migration
 and deployment steps use the current-commit guard. The workflow does not import
 course data or synchronize centre metadata; those remain separate operations
-requiring explicit approval. Worker and database names continue to come from
-`wrangler.jsonc`.
+requiring explicit approval. The Worker name comes from `cloudflare.config.ts`.
 
 See [Cloudflare GitHub Actions authentication](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/)
 and [GitHub concurrency](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
@@ -169,13 +171,13 @@ search link is hidden and `/es/alertas` answers 503 until all of these exist:
    DMARC) authenticated in Brevo with SPF, DKIM and DMARC records.
 2. A Brevo API key, stored as Worker secret and repository secret `BREVO_API_KEY`.
 3. A Turnstile widget for the production hostname. Put its site key in
-   `env.production.vars.TURNSTILE_SITE_KEY`, and store the secret with
+   the production `env` of `cloudflare.config.ts` as `TURNSTILE_SITE_KEY`, and store the secret with
    `wrangler secret put TURNSTILE_SECRET_KEY --env production`.
 4. A random secret of at least 32 characters (for example `openssl rand -base64 48`)
    as Worker secret and repository secret `ALERT_TOKEN_SECRET`. Use the same value in
    both places: digest links are signed in Actions and verified by the Worker.
    Rotating it invalidates every outstanding link.
-5. `EMAIL_FROM` (for example `avisos@<domain>`) in `env.production.vars`, and the
+5. `EMAIL_FROM` (for example `avisos@<domain>`) in the same production `env`, and the
    repository variables `EMAIL_FROM` and `SITE_URL` (the public https origin).
 6. Migration `0011_course_alerts.sql`, which the deployment workflow applies.
 
@@ -186,8 +188,8 @@ sends at most `ALERT_DAILY_LIMIT` (default 250) emails, below Brevo's free
 300/day, leaving room for confirmations sent by the Worker.
 
 Local development and E2E use the `log` adapter, Turnstile's documented always-pass
-test keys and a throwaway token secret from the top-level `vars` in `wrangler.jsonc`.
-Those values are not inherited by `env.production`.
+test keys and a throwaway token secret from the local `env` in `cloudflare.config.ts`.
+Production builds do not get those values.
 
 ## Static site — issue #89
 
@@ -202,7 +204,7 @@ static assets; only the alert pages and the 404 page run on the Worker
 4. `npm run check:build` (Free-plan static asset limits, a 150 KB gzipped budget
    for each city's `/search/<city>/live.json` and 20 KB for each detail file,
    [ADR 0013](adr/0013-split-search-index.md))
-5. `wrangler deploy --config dist/server/wrangler.json`
+5. `cf deploy --prebuilt`
 
 It is called by CI for pushes to `main`, and also runs after every finished
 `Scheduled ingestion` run and daily at 23:17 UTC (just after midnight in Madrid), as
@@ -213,7 +215,7 @@ locally after explicit approval.
 
 Whether static pages link to email alerts is decided at build time: they do when
 `TURNSTILE_SITE_KEY` and the sender configuration (`EMAIL_PROVIDER=brevo` with
-`EMAIL_FROM`) are in `env.production.vars`. After adding them, redeploy (or wait for
+`EMAIL_FROM`) are in the production `env` of `cloudflare.config.ts`. After adding them, redeploy (or wait for
 the next scheduled build) so the links appear.
 
 Verified locally with `wrangler dev` on the build output: prerendered pages, the

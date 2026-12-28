@@ -9,6 +9,7 @@ export default defineConfig(
       'src/paraglide/**',
       '.astro/**',
       '.wrangler/**',
+      '.cloudflare/**',
       'worker-configuration.d.ts',
       'playwright-report/**',
       'test-results/**',

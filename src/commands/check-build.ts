@@ -6,7 +6,7 @@ import { Command } from 'commander';
 // Budgets for the static build (docs/adr/0008-static-site.md). Run after `astro build`.
 // Workers Free allows 20,000 static asset files per version and 25 MiB per file
 // (https://developers.cloudflare.com/workers/platform/limits/#static-assets).
-const CLIENT = 'dist/client';
+const CLIENT = '.cloudflare/output/v1/workers/default/assets';
 const MAX_FILES = 20_000;
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 // The browser downloads its city's live index for every search; keep each one small
