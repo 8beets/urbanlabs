@@ -7,6 +7,13 @@ export default getViteConfig(
       include: ['tests/unit/**/*.test.ts', 'tests/integration/**/*.test.ts'],
       testTimeout: 30000,
       hookTimeout: 30000,
+      coverage: {
+        // Astro components are covered by Playwright, not by these tests.
+        include: ['src/**/*.ts'],
+        exclude: ['src/paraglide/**', '**/*.d.ts'],
+        // The quality report reads the two JSON files.
+        reporter: ['text-summary', 'json-summary', 'json'],
+      },
     },
   },
   {
