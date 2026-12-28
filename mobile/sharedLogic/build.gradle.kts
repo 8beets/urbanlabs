@@ -38,6 +38,7 @@ kotlin {
         commonMain.dependencies {
             api(libs.ktor.client.core)
             api(libs.kotlinx.coroutines.core)
+            implementation(libs.jsonapi)
             implementation(libs.kotlinx.serialization.json)
         }
         androidMain.dependencies {

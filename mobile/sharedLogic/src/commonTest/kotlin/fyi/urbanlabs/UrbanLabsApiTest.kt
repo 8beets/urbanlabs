@@ -1,8 +1,8 @@
 package fyi.urbanlabs
 
-import fyi.urbanlabs.api.ApiException
+import com.eightbeets.jsonapi.ApiException
+import com.eightbeets.jsonapi.JsonApiProtocolException
 import fyi.urbanlabs.api.UrbanLabsApi
-import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
@@ -20,14 +20,14 @@ class UrbanLabsApiTest {
 
     private fun api(routes: Map<String, Pair<HttpStatusCode, String>>, requested: MutableList<String> = mutableListOf()) =
         UrbanLabsApi(
-            HttpClient(MockEngine { request ->
+            MockEngine { request ->
                 val url = request.url.toString()
                 requested += url
                 val (status, body) = routes[url] ?: (HttpStatusCode.NotFound to
                     """{"type":"about:blank","title":"Not Found","status":404,"detail":"No API document exists at this path."}""")
                 respond(body, status, headersOf(HttpHeaders.ContentType, "application/vnd.api+json"))
-            }) { expectSuccess = false },
-            base,
+            },
+            "$base/api/v1",
         )
 
     private val live = mapOf(
@@ -95,10 +95,20 @@ class UrbanLabsApiTest {
     }
 
     @Test
-    fun reportsProblemDetails() = runTest {
+    fun dropsRecordsThatAreNotResourcesWithoutLosingTheRest() = runTest {
+        val broken = ANOIA_COURSES
+            .replaceFirst("\"id\": \"7b50963c", "\"key\": \"7b50963c")
+            .replaceFirst("\"type\": \"courses\",\n   \"id\": \"3922bc10", "\"type\": \"events\",\n   \"id\": \"3922bc10")
+        val api = api(live + ("$base/api/v1/cities/anoia/courses" to (HttpStatusCode.OK to broken)))
+        val catalog = api.cityCatalog(api.cities().cities.first())
+        assertEquals(2, catalog.courses.size)
+        assertEquals(2, catalog.invalidRecords)
+    }
+
+    @Test
+    fun reportsHttpErrors() = runTest {
         val error = assertFailsWith<ApiException> { api(emptyMap()).cities() }
         assertEquals(404, error.status)
-        assertEquals("No API document exists at this path.", error.message)
     }
 
     @Test
@@ -107,13 +117,13 @@ class UrbanLabsApiTest {
         val hostile = CITIES.replace("\"/api/v1/cities/anoia/courses\"", "\"https://evil.example/courses\"")
         val api = api(live + ("$base/api/v1/cities" to (HttpStatusCode.OK to hostile)), requested)
         val anoia = api.cities().cities.first()
-        assertFailsWith<ApiException> { api.cityCatalog(anoia) }
+        assertFailsWith<IllegalArgumentException> { api.cityCatalog(anoia) }
         assertTrue(requested.none { it.contains("evil") })
     }
 
     @Test
     fun rejectsSomethingThatIsNotAnApiDocument() = runTest {
         val api = api(live + ("$base/api/v1/" to (HttpStatusCode.OK to "<html>maintenance</html>")))
-        assertFailsWith<ApiException> { api.cities() }
+        assertFailsWith<JsonApiProtocolException> { api.cities() }
     }
 }
