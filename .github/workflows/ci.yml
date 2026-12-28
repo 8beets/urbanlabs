@@ -55,6 +55,64 @@ jobs:
             test-results/
           retention-days: 7
 
+  # Advisory: neither job is needed by deploy, and findings do not fail the run.
+  # Pushes to main only save the coverage that pull requests are compared with.
+  quality:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      report: ${{ steps.report.outputs.report }}
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          # The first parent of the merge commit is the baseline.
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run coverage
+      - id: coverage
+        uses: 8beets/quality-report-action/vitest@v1
+        with:
+          base-command: npm ci && npm run coverage
+          components: |
+            [
+              {"name": "Library", "source": "src/lib"},
+              {"name": "Commands", "source": "src/commands"}
+            ]
+      - if: github.event_name == 'pull_request'
+        run: git worktree add --detach "$RUNNER_TEMP/base" HEAD^1
+      - id: scans
+        uses: 8beets/quality-report-action/kimun@v1
+        with:
+          components: ${{ steps.coverage.outputs.components }}
+          base: ${{ github.event_name == 'pull_request' && format('{0}/base', runner.temp) || '' }}
+      - id: report
+        uses: 8beets/quality-report-action@v1
+        with:
+          components: ${{ steps.scans.outputs.components }}
+
+  # Publishes from a job that never runs the pull request's code.
+  quality-report:
+    needs: quality
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: 8beets/quality-report-action@v1
+        with:
+          artifact: 'true'
+          markdown: ${{ needs.quality.outputs.report }}
+
   deploy:
     needs: [check, e2e]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

@@ -130,6 +130,11 @@ URLs, language switching, the root redirect, and desktop/mobile behaviour, again
 static build served by `wrangler dev` (assets first, alert pages on the Worker). Routine
 tests do not contact source websites or map services.
 
+`npm run coverage` runs the `npm test` suite with coverage. On pull requests, CI passes
+it to the [quality report action](https://github.com/8beets/quality-report-action), which
+publishes coverage, code health and complexity against the base branch as a pull request
+artifact. The report is advisory and does not block merging or deployment.
+
 The [CI workflow](https://github.com/8beets/urbanlabs/actions/workflows/ci.yml)
 runs formatting, lint, TypeScript, unit/D1 tests, migrations, a fixture build and its
 asset budgets on Linux, then deploys successful pushes to `main` to Cloudflare. The
