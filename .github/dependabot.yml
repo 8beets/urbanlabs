@@ -1,0 +1,34 @@
+# Weekly version updates for npm packages and the GitHub Actions the workflows use.
+# Minor and patch npm bumps share one pull request; majors get their own.
+# The cooldown waits a week after a release so broken or malicious versions are caught first.
+# mobile/ is left out because CI does not build the app, so its updates would be untested.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+        # Gets its own pull request: the Playwright container tag in ci.yml must be
+        # changed by hand to the same version.
+        exclude-patterns: ['@playwright/test']
+    ignore:
+      # Follows the Node.js major in .nvmrc.
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ['*']
