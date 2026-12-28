@@ -1,5 +1,6 @@
 import { m } from '../paraglide/messages.js';
 import { locales } from '../paraglide/runtime.js';
+import type { DayPart } from '../lib/courses/sessions';
 import type { Locale } from './ui';
 
 // Source schedules name weekdays in Spanish (Zaragoza, Vitoria) or Catalan (Barcelona,
@@ -16,6 +17,28 @@ const names = Object.fromEntries(
     ),
   ]),
 ) as Record<Locale, string[]>;
+
+/** The weekday's name (1 = Monday), in lower case. */
+export const weekdayName = (day: number, locale: Locale): string =>
+  names[locale][day - 1]!;
+
+/** "los sábados", "els dilluns": a weekday as it reads in the search sentence. */
+export function onWeekday(day: number, locale: Locale): string {
+  const name = weekdayName(day, locale);
+  return m.sentenceDay(
+    { day: name.endsWith('s') ? name : `${name}s` },
+    { locale },
+  );
+}
+
+const dayPartMessages: Record<DayPart, typeof m.timeMorning> = {
+  morning: m.timeMorning,
+  afternoon: m.timeAfternoon,
+  evening: m.timeEvening,
+};
+export const dayPartLabel = (part: DayPart, locale: Locale): string =>
+  dayPartMessages[part]({}, { locale });
+
 const sourceWeekday = (locale: Locale) =>
   new RegExp(`(?<!\\p{L})(${names[locale].join('|')})(s?)(?!\\p{L})`, 'giu');
 const other = (locale: Locale): Locale => (locale === 'es' ? 'ca' : 'es');

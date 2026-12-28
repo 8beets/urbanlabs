@@ -115,11 +115,7 @@ const menus = [
         set:html={jsonLd(structuredData)}
       />
     )}
-    <link
-      rel="icon"
-      type="image/png"
-      href="/images/brand/learnaprop-logo.png"
-    />
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
     <title>{title}</title>
   </head>
   <body>
@@ -127,13 +123,11 @@ const menus = [
       {m.skip({}, { locale })}
     </a>
     <header class="shell header">
-      <a href={base} class="brand">
-        <img
-          src="/images/brand/learnaprop-logo.png"
-          alt=""
-          width="56"
-          height="56"
-        />
+      <a
+        href={base}
+        class="brand"
+        aria-current={section === 'home' ? 'page' : undefined}
+      >
         UrbanLabs
       </a>
       <div class="header-actions">
@@ -141,9 +135,6 @@ const menus = [
           class="primary-nav"
           aria-label={m.primaryNavigation({}, { locale })}
         >
-          <a href={base} aria-current={section === 'home' ? 'page' : undefined}>
-            {m.homeNav({}, { locale })}
-          </a>
           {menus.map((menu) => (
             <details
               class="nav-menu"
@@ -165,15 +156,13 @@ const menus = [
           ))}
         </nav>
         <nav class="language-nav" aria-label={m.language({}, { locale })}>
-          {locales.map((target) => (
-            <a
-              href={languagePaths[target]}
-              lang={target}
-              aria-current={target === locale ? 'page' : undefined}
-            >
-              {m.languageName({}, { locale: target })}
-            </a>
-          ))}
+          {locales
+            .filter((target) => target !== locale)
+            .map((target) => (
+              <a href={languagePaths[target]} lang={target}>
+                {m.languageName({}, { locale: target })}
+              </a>
+            ))}
         </nav>
       </div>
     </header>
@@ -210,11 +199,6 @@ const menus = [
             </ul>
           </section>
         )}
-        <p class="photo-credit">
-          {m.photoNote({}, { locale })}{' '}
-          <a href="https://www.pexels.com/">{m.photoCredits({}, { locale })}</a>
-          .
-        </p>
       </div>
     </footer>
   </body>

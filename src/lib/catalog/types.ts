@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { GeographicFilters } from '../locations/geography';
 import type { Audience } from '../courses/categories';
+import type { DayPart } from '../courses/sessions';
 
 export type { GeographicFilters };
 
@@ -35,6 +36,11 @@ export const courseListingSchema = z.object({
    * shown on cards. Added at build time from the centre registry, never stored.
    */
   municipality: z.string().nullable().optional(),
+  /**
+   * Weekdays and parts of the day packed by `sessionsMask`. Set only on editions decoded
+   * from the search index, which has no schedule text; elsewhere it is computed.
+   */
+  sessions_mask: z.number().int().nonnegative().optional(),
 });
 
 /** Snapshot rows also carry the provenance used to order the latest additions. */
@@ -141,6 +147,10 @@ export interface DiscoveryFilters extends GeographicFilters {
   page: number;
   maxPriceCents: number | null;
   startMonth?: string;
+  /** ISO weekday (1 = Monday) of a session; 0 is any day. */
+  weekday?: number;
+  /** Part of the day in which a session starts. */
+  dayPart?: '' | DayPart;
   /** A topic id, or a legacy source category from an old link. */
   category: string;
   audience?: '' | Audience;

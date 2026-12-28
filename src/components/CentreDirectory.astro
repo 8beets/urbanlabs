@@ -57,7 +57,7 @@ const title = m.cityCentresTitle({ city: cityLabel(city, locale) }, { locale });
   <div id="centre-list" class="grid centre-directory">
     {data.centres.map((centre) => (
       <article
-        class="course"
+        class="centre-card"
         data-centre-name={`${centre.name} ${centre.address}`}
       >
         <h2>

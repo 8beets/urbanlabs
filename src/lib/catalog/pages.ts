@@ -55,11 +55,6 @@ export function catalogTimeZones(): string[] {
   return loadSnapshot().timeZones;
 }
 
-export function loadHomepage(): { courses: CourseListing[] } {
-  const { snapshot, today } = context();
-  return { courses: listLatestCourses(snapshot.editions, today) };
-}
-
 export interface CityPage {
   city: City;
   /** Live editions in the city as of the build. */
@@ -77,6 +72,29 @@ export function citiesFrom(snapshot: Snapshot, today: string): CityPage[] {
         (edition) => edition.city_id === city.id && isLive(edition, today),
       ).length,
     }));
+}
+
+export interface HomepageData {
+  courses: CourseListing[];
+  /** Sections with live courses, the largest first: the search starts on that one. */
+  cities: CityPage[];
+  /** Topics with live courses in the first city; each links to its page there. */
+  topics: string[];
+}
+
+export function loadHomepage(): HomepageData {
+  const { snapshot, today } = context();
+  const cities = citiesFrom(snapshot, today)
+    .filter((page) => page.courses > 0)
+    .sort((a, b) => b.courses - a.courses);
+  const first = cities[0];
+  return {
+    courses: listLatestCourses(snapshot.editions, today),
+    cities,
+    topics: first
+      ? discover(snapshot, cityParams(first.city.id), today).categories
+      : [],
+  };
 }
 
 export function loadCities(): CityPage[] {

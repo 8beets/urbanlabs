@@ -8,11 +8,12 @@ import {
   localizedPaths,
 } from '../i18n/paths';
 import { cityLabel } from '../i18n/geography';
-import { categoryLabel, type Locale } from '../i18n/ui';
+import type { Locale } from '../i18n/ui';
 import type { CategoryPage } from '../lib/catalog/pages';
 import type { City } from '../lib/locations/geography';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import Icon from './Icon.astro';
+import SentenceFields from './SentenceFields.astro';
+import TopicTiles from './TopicTiles.astro';
 interface Props {
   locale: Locale;
   city: City;
@@ -21,9 +22,6 @@ interface Props {
 }
 const { locale, city, topics } = Astro.props;
 const name = cityLabel(city, locale);
-const sorted = topics
-  .map((page) => ({ ...page, label: categoryLabel(page.category, locale) }))
-  .sort((a, b) => a.label.localeCompare(b.label, locale));
 ---
 
 <SiteLayout
@@ -33,32 +31,37 @@ const sorted = topics
   section="courses"
   languagePaths={localizedPaths((l) => cityPath(l, city.id))}
 >
-  <section class="centre-heading">
-    <h1>{name}</h1>
-    <p class="intro">{m.cityIntro({ city: name }, { locale })}</p>
-    <p class="city-actions">
-      <a class="hero-link" href={courseSearchPath(locale, city.id)}>
-        {m.searchCityCourses({ city: name }, { locale })} <Icon name="arrow" />
-      </a>
-      <a href={centreDirectoryPath(locale, city.id)}>
-        {m.browseCityCentres({ city: name }, { locale })}
-      </a>
-    </p>
+  <section class="band" aria-labelledby="title">
+    <h1 id="title">{name}</h1>
+    <form
+      class="sentence-form"
+      method="get"
+      action={courseSearchPath(locale, city.id)}
+    >
+      <SentenceFields
+        locale={locale}
+        topics={topics.map((page) => page.category)}
+        city={name}
+      />
+      <button type="submit">{m.submit({}, { locale })}</button>
+    </form>
   </section>
   <section aria-labelledby="topics">
-    <h2 id="topics">{m.categoriesTitle({}, { locale })}</h2>
-    <p>{m.categoriesIntro({}, { locale })}</p>
-    <ul class="category-list">
-      {sorted.map((page) => (
-        <li>
-          <a
-            class="course-category"
-            href={topicPath(locale, city.id, page.slug)}
-          >
-            {page.label} ({page.courses.length})
-          </a>
-        </li>
-      ))}
-    </ul>
+    <h2 id="topics" class="visually-hidden">
+      {m.categoriesTitle({}, { locale })}
+    </h2>
+    <TopicTiles
+      locale={locale}
+      topics={topics.map((page) => ({
+        id: page.category,
+        href: topicPath(locale, city.id, page.slug),
+        count: page.courses.length,
+      }))}
+    />
   </section>
+  <p class="city-actions">
+    <a href={centreDirectoryPath(locale, city.id)}>
+      {m.browseCityCentres({ city: name }, { locale })}
+    </a>
+  </p>
 </SiteLayout>

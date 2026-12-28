@@ -28,13 +28,13 @@ Topic ids are the `?category=` values and the category page slugs. Any other `ca
 
 Spanish and Catalan Paraglide catalogs provide topic and audience labels. Source titles and descriptions are unaffected. Selecting a different centre retains other filters; an incompatible category can yield an empty result and can be removed using the all-categories link or clear-filters action.
 
-Search, centre, category, and price controls share one GET form in `CourseFilters.astro`. The form occupies a sidebar beside results from 800px upward and a native `<details>` panel above results on smaller screens. A small client script sets the initial/resized disclosure state; without JavaScript the panel starts open and remains keyboard-collapsible. Applied filters remain visible outside the panel, each with a removal link, alongside a clear-all action. The footer links to the GitHub repository with a locally served Octicons mark and a localized text label.
+Search, centre, category, and price controls share one GET form in `CourseFilters.astro`. The fill-in sentence (`SentenceFields.astro`: topic, day and time) and the title search are always visible; centre, start month, audience, cancellation and places are in a native `<details>` panel that starts closed at every width. Changing a control never submits the form. The homepage and city pages reuse the sentence as a GET form to a city's search; on the homepage a small script points the form and the topic tiles at the chosen city (`src/lib/courses/sentence.ts`). Applied filters remain visible outside the panel, each with a removal link, alongside a clear-all action. The footer links to the GitHub repository with a locally served Octicons mark and a localized text label.
 
 ## Responsive filtering (issue #3)
 
 Centre/category selects retain combined filter values, including a visible current-selection fallback when a category is unavailable at the selected centre. Submitting the GET form omits `page`, resetting pagination. Removing one applied filter also resets the page and retains other parameters. Language links and result pagination retain the query string. Extra query parameters survive form submissions. The form has no location controls: every search page belongs to a city, which comes from the path ([ADR 0010](adr/0010-city-sections.md)).
 
-Future location/date/time fields belong in the existing sidebar form and must be added to its `formFields` set, validated by the service, and reflected in the applied-filter summary. Do not add placeholder controls for unimplemented filters. Mobile validation errors leave the panel open, labels use native associations, and keyboard disclosure/focus works with and without JavaScript. Browser coverage exercises both layouts, combined filters, centre-specific options, legacy category URLs, incompatible selections, pagination, clear/remove actions, locale switching, and responsive disclosure.
+Day and time come from the published schedule text ([ADR 0017](adr/0017-day-and-time-filters.md)). New filters belong in the same form and must be added to its `formFields` set, validated by the service, and reflected in the applied-filter summary. Do not add placeholder controls for unimplemented filters. Validation errors leave the panel open, labels use native associations, and keyboard disclosure/focus works with and without JavaScript. Browser coverage exercises phone and desktop widths, combined filters, centre-specific options, legacy category URLs, incompatible selections, pagination, clear/remove actions, locale switching, and the disclosure.
 
 Centre navigation uses `/es/<city>/centros` and `/es/<city>/centros/[slug]` in Spanish, and
 `/ca/<city>/centres` and `/ca/<city>/centres/[slug]` in Catalan; `/es/centros` lists the cities. A shared native Astro layout provides primary
@@ -96,9 +96,8 @@ manual review intent in the same way.
 
 The shared page shell uses the viewport width with 20px side gutters, rather than a
 fixed desktop maximum. Header, main content and footer align at every viewport size.
-Course/directory grids add columns as space permits; text paragraphs and decorative
-hero images retain readable bounds. The filter sidebar keeps its existing desktop
-width and mobile disclosure behaviour.
+Course/directory grids add columns as space permits and text paragraphs retain readable
+bounds. The colour bands (`.band`) reach the window edges through negative margins.
 
 ## Homepage and dedicated search
 
@@ -109,13 +108,14 @@ do not promote older courses. Unknown end dates remain eligible without inferrin
 availability. Migration `0004_source_records_first_seen.sql` adds the ordering index.
 
 Search and filters live at `/es/<city>/cursos` and `/ca/<city>/cursos`, retaining the existing
-30-item pagination, sidebar, validation and URL state. The homepage has no filters
-or pagination. Its primary action, header Courses link and course-category links
-lead to search. Recognized filter parameters on old homepage URLs redirect with
+30-item pagination, filters, validation and URL state. The homepage has the search
+sentence, one tile per topic and the city list, but no results filters or pagination.
+Its sentence starts on the city with most live courses; without JavaScript the form
+searches that city and the city list leads to the others. Recognized filter parameters on old homepage URLs redirect with
 HTTP 308 to the corresponding search page, preserving the query string. Unrelated
 homepage parameters, such as campaign links, do not cause a redirect. Both homepage
 and search pages retain shared course cards, verified source links, title casing
-and language switching. The current visual design and centre routes are preserved.
+and language switching.
 
 ## Geographic discovery
 

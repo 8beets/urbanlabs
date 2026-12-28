@@ -1,6 +1,7 @@
 import { parseGeography } from '../locations/geography';
 import type { DiscoveryFilters } from '../catalog/types';
 import { isAudience, isTopic } from './categories';
+import { isDayPart } from './sessions';
 import { parsePage } from '../pagination';
 import { isStartMonth } from './start-month';
 
@@ -33,6 +34,10 @@ export function parseFilters(params: URLSearchParams): DiscoveryFilters {
   const startMonth = params.get('start') ?? '';
   if (startMonth && !isStartMonth(startMonth))
     throw new Error('Invalid start month');
+  const day = params.get('day') ?? '';
+  if (day && !/^[1-7]$/.test(day)) throw new Error('Invalid day');
+  const time = params.get('time') ?? '';
+  if (time && !isDayPart(time)) throw new Error('Invalid time');
   return {
     ...parseGeography(params),
     q,
@@ -42,6 +47,8 @@ export function parseFilters(params: URLSearchParams): DiscoveryFilters {
     cancellation,
     page,
     startMonth,
+    weekday: Number(day),
+    dayPart: isDayPart(time) ? time : '',
     places,
     archive: archive === '1',
     maxPriceCents: maxPrice ? Math.round(Number(maxPrice) * 100) : null,

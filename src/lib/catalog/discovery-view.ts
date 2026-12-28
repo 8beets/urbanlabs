@@ -10,6 +10,7 @@ import {
   pageErrorMessage,
   type Locale,
 } from '../../i18n/ui';
+import { dayPartLabel, onWeekday } from '../../i18n/schedule';
 import { startMonthLabel } from '../courses/start-month';
 import { courseCardHtml } from '../courses/card';
 import { escapeHtml } from '../html';
@@ -66,6 +67,16 @@ export function appliedFilters({
     applied.push({
       key: 'category',
       label: `${m.category({}, { locale })}: ${categoryLabel(filters.category, locale)}`,
+    });
+  if (filters.weekday)
+    applied.push({
+      key: 'day',
+      label: `${m.day({}, { locale })}: ${onWeekday(filters.weekday, locale)}`,
+    });
+  if (filters.dayPart)
+    applied.push({
+      key: 'time',
+      label: `${m.time({}, { locale })}: ${dayPartLabel(filters.dayPart, locale)}`,
     });
   if (filters.audience)
     applied.push({
@@ -127,6 +138,12 @@ export function discoveryResultsHtml(view: DiscoveryView): string {
   if (filters.city) alertParams.set('city', filters.city);
   const alertUrl = `${alertPath(locale)}${alertParams.size ? `?${alertParams}` : ''}`;
   const sources = officialSourcesFor(view);
+  const heading =
+    error || !data.total
+      ? m.results({}, { locale })
+      : data.total === 1
+        ? m.resultsOne({}, { locale })
+        : m.resultsMany({ count: data.total }, { locale });
   const t = (text: string) => escapeHtml(text);
   return [
     error
@@ -134,7 +151,7 @@ export function discoveryResultsHtml(view: DiscoveryView): string {
       : '',
     '<section aria-labelledby="results" class="results">',
     '<div class="results-heading"><div>',
-    `<h2 id="results">${t(m.results({}, { locale }))}</h2>`,
+    `<h2 id="results">${t(heading)}</h2>`,
     `<p class="results-intro">${t(m.resultsIntro({}, { locale }))}</p>`,
     '</div>',
     applied.length > 0 || filters.page > 1 || error === 'invalid'

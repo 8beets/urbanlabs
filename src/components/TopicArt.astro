@@ -1,0 +1,43 @@
+---
+// Flat drawings of the topics, made for this project. Decorative: the topic's name is
+// always next to them. The markup is constant, never source data.
+interface Props {
+  topic: string;
+}
+const art: Record<string, string> = {
+  idiomes:
+    '<path d="M10 14h70v44H42L24 74V58H10z" fill="#FFC72E"/><path d="M92 34h58v40h-12v14L122 74H92z" fill="#fff"/><path d="M24 30h42M24 42h28" stroke="#1B1A1F" stroke-width="6"/><path d="M104 48h34M104 60h20" stroke="#E8472B" stroke-width="6"/>',
+  cuina:
+    '<rect x="14" y="40" width="72" height="42" fill="#E8472B"/><path d="M86 48h52v10H86z" fill="#1B1A1F"/><path d="M14 30h72v8H14z" fill="#1B1A1F"/><circle cx="50" cy="24" r="7" fill="#1B1A1F"/><path d="M28 14c-6-5 6-8 0-14M72 14c-6-5 6-8 0-14" fill="none" stroke="#1B1A1F" stroke-width="4"/>',
+  musica:
+    '<ellipse cx="34" cy="70" rx="20" ry="14" fill="#1B1A1F"/><ellipse cx="104" cy="60" rx="20" ry="14" fill="#1B1A1F"/><path d="M46 70V16l70-12v56" fill="none" stroke="#1B1A1F" stroke-width="9"/><path d="M46 34l70-12" stroke="#fff" stroke-width="9"/>',
+  dansa:
+    '<circle cx="56" cy="14" r="11" fill="#1B1A1F"/><path d="M56 28l46 56H22z" fill="#E8472B"/><path d="M58 36L104 8M54 36L16 22" stroke="#1B1A1F" stroke-width="8"/><path d="M35 66h54" stroke="#fff" stroke-width="6"/>',
+  tecnologia:
+    '<rect x="14" y="8" width="14" height="14" fill="#fff"/><rect x="34" y="8" width="14" height="14" fill="#FFC72E"/><rect x="54" y="8" width="14" height="14" fill="#fff"/><rect x="74" y="8" width="14" height="14" fill="#FFC72E"/><rect x="94" y="8" width="14" height="14" fill="#fff"/><rect x="114" y="8" width="14" height="14" fill="#FFC72E"/><rect x="14" y="28" width="14" height="14" fill="#122A8A"/><rect x="34" y="28" width="14" height="14" fill="#FFC72E"/><rect x="54" y="28" width="14" height="14" fill="#FFC72E"/><rect x="74" y="28" width="14" height="14" fill="#122A8A"/><rect x="94" y="28" width="14" height="14" fill="#122A8A"/><rect x="114" y="28" width="14" height="14" fill="#FFC72E"/><rect x="14" y="48" width="14" height="14" fill="#F6B6CF"/><rect x="34" y="48" width="14" height="14" fill="#FFC72E"/><rect x="54" y="48" width="14" height="14" fill="#F6B6CF"/><rect x="74" y="48" width="14" height="14" fill="#FFC72E"/><rect x="94" y="48" width="14" height="14" fill="#F6B6CF"/><rect x="114" y="48" width="14" height="14" fill="#FFC72E"/><rect x="14" y="68" width="14" height="14" fill="#FFC72E"/><rect x="34" y="68" width="14" height="14" fill="#FFC72E"/><rect x="54" y="68" width="14" height="14" fill="#122A8A"/><rect x="74" y="68" width="14" height="14" fill="#122A8A"/><rect x="94" y="68" width="14" height="14" fill="#FFC72E"/><rect x="114" y="68" width="14" height="14" fill="#FFC72E"/>',
+  'fotografia-i-audiovisual':
+    '<rect x="14" y="22" width="112" height="62" fill="#F6B6CF"/><rect x="28" y="10" width="34" height="14" fill="#F6B6CF"/><circle cx="76" cy="53" r="25" fill="#1B1A1F"/><circle cx="76" cy="53" r="14" fill="#FFC72E"/><rect x="108" y="30" width="10" height="8" fill="#1B1A1F"/>',
+  'arts-i-manualitats':
+    '<path d="M20 12h22v44H20z" fill="#1F3FBF"/><path d="M17 56h28v10H17z" fill="#1B1A1F"/><path d="M20 66h22L31 88z" fill="#E8472B"/><circle cx="92" cy="34" r="24" fill="#FFC72E"/><circle cx="112" cy="62" r="20" fill="#1F3FBF"/><circle cx="76" cy="66" r="15" fill="#E8472B"/>',
+  'humanitats-i-ciencia':
+    '<path d="M12 18l58 10v60L12 76z" fill="#fff"/><path d="M128 18L70 28v60l58-12z" fill="#F6B6CF"/><path d="M24 36l34 6M24 50l34 6" stroke="#0E6B4F" stroke-width="5"/><circle cx="100" cy="50" r="11" fill="#1B1A1F"/>',
+  'activitat-fisica':
+    '<circle cx="70" cy="76" r="11" fill="#fff"/><path d="M70 62V34L48 4M70 36L98 8" fill="none" stroke="#fff" stroke-width="9"/><path d="M68 56L46 86M72 56l22 30" stroke="#FFC72E" stroke-width="8"/>',
+  teatre:
+    '<path d="M12 10h56v34a28 28 0 0 1-56 0z" fill="#fff"/><path d="M76 24h52v32a26 26 0 0 1-52 0z" fill="#1b1a1f"/><circle cx="29" cy="32" r="5" fill="#1b1a1f"/><circle cx="51" cy="32" r="5" fill="#1b1a1f"/><path d="M27 48q13 14 26 0" fill="none" stroke="#1b1a1f" stroke-width="5"/><circle cx="92" cy="44" r="5" fill="#ffc72e"/><circle cx="112" cy="44" r="5" fill="#ffc72e"/><path d="M91 66q11-12 22 0" fill="none" stroke="#ffc72e" stroke-width="5"/>',
+  benestar:
+    '<circle cx="70" cy="40" r="32" fill="#ffc72e"/><circle cx="70" cy="28" r="10" fill="#1b1a1f"/><path d="M70 40c14 0 20 12 22 26H48c2-14 8-26 22-26z" fill="#1f3fbf"/><path d="M34 66h72a10 10 0 0 1 0 18H34a10 10 0 0 1 0-18z" fill="#e8472b"/>',
+  natura:
+    '<path d="M70 88V36" stroke="#fff" stroke-width="7"/><path d="M70 50C40 52 24 36 22 10c30 0 48 14 48 40z" fill="#ffc72e"/><path d="M70 66c0-24 16-38 46-38 0 26-18 40-46 38z" fill="#f6b6cf"/><path d="M36 84h68v8H36z" fill="#1b1a1f"/>',
+  altres:
+    '<path d="M14 14h32v32H14z" fill="#1f3fbf"/><circle cx="82" cy="30" r="17" fill="#e8472b"/><path d="M118 14l18 32h-36z" fill="#0e6b4f"/><path d="M14 58h122v14H14z" fill="#ffc72e"/>',
+};
+---
+
+<svg
+  class="topic-art"
+  aria-hidden="true"
+  viewBox="0 0 160 92"
+  preserveAspectRatio="xMinYMid meet"
+  set:html={art[Astro.props.topic] ?? art.altres}
+/>

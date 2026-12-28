@@ -1,20 +1,22 @@
 ---
 import { m } from '../paraglide/messages.js';
 import { courseSearchPath } from '../i18n/paths';
-import { audienceLabel, categoryLabel, type Locale } from '../i18n/ui';
+import { audienceLabel, type Locale } from '../i18n/ui';
 import { AUDIENCES } from '../lib/courses/categories';
 import type { DiscoveryPageData } from '../lib/catalog/discovery';
 import { startMonthLabel } from '../lib/courses/start-month';
-import Icon from './Icon.astro';
+import SentenceFields from './SentenceFields.astro';
 
 interface Props {
   locale: Locale;
+  /** The city's name, fixed by the page. */
+  city: string;
   data: Pick<
     DiscoveryPageData,
     'filters' | 'centres' | 'categories' | 'error' | 'startMonths'
   >;
 }
-const { locale, data } = Astro.props;
+const { locale, city, data } = Astro.props;
 const { filters, centres, categories, error, startMonths } = data;
 // Search pages always belong to a city (docs/adr/0010-city-sections.md).
 const base = courseSearchPath(locale, filters.city ?? '');
@@ -23,6 +25,8 @@ const formFields = new Set([
   'q',
   'centre',
   'category',
+  'day',
+  'time',
   'audience',
   'start',
   'page',
@@ -33,192 +37,157 @@ const formFields = new Set([
 // (such as `archive`, or `maxPrice` from older links) so a submission keeps them.
 ---
 
-<aside class="filter-sidebar" aria-label={m.filters({}, { locale })}>
+<form
+  action={base}
+  method="get"
+  class="sentence-form filter-form"
+  aria-label={m.submit({}, { locale })}
+  data-dynamic-filters
+  data-form-fields={[...formFields].join(' ')}
+  data-locale={locale}
+  data-all-centres={m.allCentres({}, { locale })}
+  data-all-categories={m.sentenceAnyTopic({}, { locale })}
+>
+  <SentenceFields
+    locale={locale}
+    topics={categories}
+    city={city}
+    filters={filters}
+  />
+  <div class="search-row">
+    <div class="search-title">
+      <label for="q">{m.search({}, { locale })}</label>
+      <input
+        id="q"
+        name="q"
+        type="search"
+        placeholder={m.searchExample({}, { locale })}
+        value={filters.q}
+        aria-describedby={error === 'invalid' ? 'filter-error' : undefined}
+      />
+    </div>
+    <button type="submit">{m.submit({}, { locale })}</button>
+  </div>
   <details
     id="filter-panel"
     class="filter-panel"
-    open
+    open={error === 'invalid'}
     data-invalid={error === 'invalid' ? 'true' : undefined}
   >
     <summary>{m.filters({}, { locale })}</summary>
-    <form
-      action={base}
-      method="get"
-      class="filter-form"
-      aria-label={m.submit({}, { locale })}
-      data-dynamic-filters
-      data-form-fields={[...formFields].join(' ')}
-      data-locale={locale}
-      data-all-centres={m.allCentres({}, { locale })}
-      data-all-categories={m.allCategories({}, { locale })}
-    >
+    <div class="filter-group">
       <div>
-        <label for="q">{m.search({}, { locale })}</label>
+        <label for="centre">{m.centre({}, { locale })}</label>
+        {/* Shown by the script, which hides the select below and keeps it as the
+            submitted field. The box has no name, so it never changes the URL. */}
         <input
-          id="q"
-          name="q"
-          type="search"
-          placeholder={m.searchExample({}, { locale })}
-          value={filters.q}
-          aria-describedby={error === 'invalid' ? 'filter-error' : undefined}
+          id="centre-search"
+          class="combobox-input"
+          type="text"
+          role="combobox"
+          maxlength="100"
+          autocomplete="off"
+          hidden
+          placeholder={m.centreFilterSearch({}, { locale })}
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="centre-options"
+          aria-describedby="centre-search-status"
+          data-for="centre"
+          data-count-template={m.centreSearchResults(
+            { count: '{count}' },
+            { locale },
+          )}
         />
+        <ul
+          id="centre-options"
+          class="combobox-options"
+          role="listbox"
+          aria-label={m.centre({}, { locale })}
+          hidden
+        ></ul>
+        <p
+          id="centre-search-status"
+          class="visually-hidden"
+          aria-live="polite"
+          data-search-status="centre-search"
+        ></p>
+        <select id="centre" name="centre">
+          <option value="" selected={!filters.centre}>
+            {m.allCentres({}, { locale })}
+          </option>
+          {filters.centre &&
+            !centres.some((centre) => centre.id === filters.centre) && (
+              <option value={filters.centre} selected>
+                {m.currentSelection({}, { locale })}
+              </option>
+            )}
+          {centres.map((centre) => (
+            <option value={centre.id} selected={filters.centre === centre.id}>
+              {centre.name}
+            </option>
+          ))}
+        </select>
       </div>
-      <fieldset class="filter-group">
-        <legend>{m.refine({}, { locale })}</legend>
-        <div>
-          <label for="centre">{m.centre({}, { locale })}</label>
-          {/* Shown by the script, which hides the select below and keeps it as the
-              submitted field. The box has no name, so it never changes the URL. */}
-          <input
-            id="centre-search"
-            class="combobox-input"
-            type="text"
-            role="combobox"
-            maxlength="100"
-            autocomplete="off"
-            hidden
-            placeholder={m.centreFilterSearch({}, { locale })}
-            aria-autocomplete="list"
-            aria-expanded="false"
-            aria-controls="centre-options"
-            aria-describedby="centre-search-status"
-            data-for="centre"
-            data-count-template={m.centreSearchResults(
-              { count: '{count}' },
-              { locale },
-            )}
-          />
-          <ul
-            id="centre-options"
-            class="combobox-options"
-            role="listbox"
-            aria-label={m.centre({}, { locale })}
-            hidden
-          ></ul>
-          <p
-            id="centre-search-status"
-            class="visually-hidden"
-            aria-live="polite"
-            data-search-status="centre-search"
-          ></p>
-          <select id="centre" name="centre">
-            <option value="" selected={!filters.centre}>
-              {m.allCentres({}, { locale })}
+      <div>
+        <label for="start">{m.startMonth({}, { locale })}</label>
+        <select id="start" name="start">
+          <option value="" selected={!filters.startMonth}>
+            {m.anyStartMonth({}, { locale })}
+          </option>
+          {filters.startMonth && !startMonths.includes(filters.startMonth) && (
+            <option value={filters.startMonth} selected>
+              {startMonthLabel(filters.startMonth, locale)} (
+              {m.currentSelection({}, { locale })})
             </option>
-            {filters.centre &&
-              !centres.some((centre) => centre.id === filters.centre) && (
-                <option value={filters.centre} selected>
-                  {m.currentSelection({}, { locale })}
-                </option>
-              )}
-            {centres.map((centre) => (
-              <option value={centre.id} selected={filters.centre === centre.id}>
-                {centre.name}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label for="category">{m.category({}, { locale })}</label>
-          <select id="category" name="category">
-            <option value="" selected={!filters.category}>
-              {m.allCategories({}, { locale })}
+          )}
+          {startMonths.map((month) => (
+            <option value={month} selected={filters.startMonth === month}>
+              {startMonthLabel(month, locale)}
             </option>
-            {filters.category && !categories.includes(filters.category) && (
-              <option value={filters.category} selected>
-                {categoryLabel(filters.category, locale)} (
-                {m.currentSelection({}, { locale })})
-              </option>
-            )}
-            {categories.map((category) => (
-              <option value={category} selected={filters.category === category}>
-                {categoryLabel(category, locale)}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label for="start">{m.startMonth({}, { locale })}</label>
-          <select id="start" name="start">
-            <option value="" selected={!filters.startMonth}>
-              {m.anyStartMonth({}, { locale })}
+          ))}
+        </select>
+      </div>
+      <div>
+        <label for="audience">{m.audience({}, { locale })}</label>
+        <select id="audience" name="audience">
+          <option value="" selected={!filters.audience}>
+            {m.allAudiences({}, { locale })}
+          </option>
+          {AUDIENCES.map((audience) => (
+            <option value={audience} selected={filters.audience === audience}>
+              {audienceLabel(audience, locale)}
             </option>
-            {filters.startMonth &&
-              !startMonths.includes(filters.startMonth) && (
-                <option value={filters.startMonth} selected>
-                  {startMonthLabel(filters.startMonth, locale)} (
-                  {m.currentSelection({}, { locale })})
-                </option>
-              )}
-            {startMonths.map((month) => (
-              <option value={month} selected={filters.startMonth === month}>
-                {startMonthLabel(month, locale)}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label for="audience">{m.audience({}, { locale })}</label>
-          <select id="audience" name="audience">
-            <option value="" selected={!filters.audience}>
-              {m.allAudiences({}, { locale })}
-            </option>
-            {AUDIENCES.map((audience) => (
-              <option value={audience} selected={filters.audience === audience}>
-                {audienceLabel(audience, locale)}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div class="filter-check">
-          <input
-            id="cancellation"
-            name="cancellation"
-            type="checkbox"
-            value="hide"
-            checked={filters.cancellation === 'hide'}
-          />
-          <label for="cancellation">{m.hideCancelled({}, { locale })}</label>
-        </div>
-        <div class="filter-check">
-          <input
-            id="places"
-            name="places"
-            type="checkbox"
-            value="available"
-            checked={filters.places === 'available'}
-          />
-          <label for="places">{m.hideSoldOut({}, { locale })}</label>
-        </div>
-      </fieldset>
-      <p
-        class="filter-status"
-        role="status"
-        aria-live="polite"
-        data-filter-status
-        hidden
-      ></p>
-      <button type="submit">
-        <Icon name="search" />
-        {m.submit({}, { locale })}
-      </button>
-    </form>
+          ))}
+        </select>
+      </div>
+      <div class="filter-check">
+        <input
+          id="cancellation"
+          name="cancellation"
+          type="checkbox"
+          value="hide"
+          checked={filters.cancellation === 'hide'}
+        />
+        <label for="cancellation">{m.hideCancelled({}, { locale })}</label>
+      </div>
+      <div class="filter-check">
+        <input
+          id="places"
+          name="places"
+          type="checkbox"
+          value="available"
+          checked={filters.places === 'available'}
+        />
+        <label for="places">{m.hideSoldOut({}, { locale })}</label>
+      </div>
+    </div>
   </details>
-</aside>
+</form>
 
 <script>
   import { enhanceCombobox } from '../lib/courses/filter-controls';
 
   for (const input of document.querySelectorAll('input[role="combobox"]'))
     if (input instanceof HTMLInputElement) enhanceCombobox(input);
-
-  const panel = document.querySelector<HTMLDetailsElement>('#filter-panel');
-  if (panel) {
-    const desktop = window.matchMedia('(min-width: 800px)');
-    const updateLayout = () => {
-      panel.open = desktop.matches || panel.dataset.invalid === 'true';
-    };
-    updateLayout();
-    desktop.addEventListener('change', updateLayout);
-  }
 </script>

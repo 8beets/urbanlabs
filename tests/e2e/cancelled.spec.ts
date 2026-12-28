@@ -23,8 +23,7 @@ test.describe('cancelled course discovery', () => {
       ]);
       await expect(cancelled.locator('.price')).toHaveCount(0);
       await expect(cancelled.locator('.source-link')).toHaveCount(2);
-      if (page.viewportSize()!.width < 800)
-        await page.locator('#filter-panel summary').click();
+      await page.locator('#filter-panel summary').click();
       await page.locator('#cancellation').check();
       await page.locator('button[type="submit"]').click();
       expect(new URL(page.url()).searchParams.get('cancellation')).toBe('hide');
@@ -75,8 +74,7 @@ test('changing cancellation updates dependent options before explicit submission
   page,
 }) => {
   await page.goto('/es/barcelona/cursos');
-  if (page.viewportSize()!.width < 800)
-    await page.locator('#filter-panel summary').click();
+  await page.locator('#filter-panel summary').click();
   await expect(
     page.locator('#centre option[value="fab-casa-del-mig"]'),
   ).toHaveCount(1);
