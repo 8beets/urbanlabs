@@ -6,7 +6,14 @@ name: Build and deploy
 #   - a daily run just after midnight in Madrid, so ended editions leave the pages.
 on:
   workflow_call:
-  workflow_run:
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: true
+      CLOUDFLARE_ACCOUNT_ID:
+        required: true
+  # Safe here: the run only signals that new data is ready. The job builds main's own
+  # commit and reads no code, artifacts or inputs from the run that triggered it.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: [Scheduled ingestion]
     types: [completed]
   schedule:
@@ -34,11 +41,11 @@ jobs:
       ASTRO_TELEMETRY_DISABLED: '1'
       WRANGLER_SEND_METRICS: 'false'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm

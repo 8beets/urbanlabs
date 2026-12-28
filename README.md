@@ -145,6 +145,11 @@ for the required GitHub secrets. The [Docker check suite](docs/docker.md#run-che
 also includes binding generation and local migrations. For hosts without Chromium's
 system dependencies, use Docker or follow Playwright's browser installation guidance.
 
+[zizmor](https://docs.zizmor.sh) audits the GitHub Actions workflows on pull requests and
+`main`, and any finding fails its check. Pin actions to a commit with the version in a
+comment. Run it locally with `uvx zizmor --no-online-audits .`. Dependabot opens weekly
+update pull requests for npm packages and actions.
+
 ## Documentation
 
 - [Asset credits and logo](docs/assets.md)
