@@ -193,7 +193,7 @@ Verified on 2026-11-11 on the shared Miram adapter:
 - Phone numbers, addresses and coordinates come from each centre's `guia.barcelona.cat` entry (`loadmapdetall` configuration), respecting its 10-second crawl delay. Postcodes come from the registration footers. Official URLs are the municipal `ajuntament.barcelona.cat/ccivics/…` page, or the centre's own site where the guide lists one (Can Felipa, Casa Orlandai, Convent de Sant Agustí, Cotxeres Borrell, Sagrada Família).
 - Parser: Cotxeres Borrell prints its full-card notice as "0 20/07/2026 Places exhaurides…", and Sant Martí shows an ID-less preview reading "Les inscripcions on-line les podreu fer a partir del …". Both exact forms are now recognised (and, since 2026-12-25, the preview with "on line" in place of "on-line", as Baró de Viver writes it); any other identifier-less card still stops ingestion. Sant Andreu shows a similar "Podreu realitzar les inscripcions on-line…" footer on cards that do have IDs, so that wording is deliberately not treated as a preview.
 - Exclusions: Guinardó categories `sm` (adult planetarium and telescope sessions), `GE` (stage performances) and `XP` (exhibition events), its family planetarium sessions `3861`–`3863`, `3874`, `3907`–`3909` and round table `3912` (the two family astronomy workshops stay); Sagrada Família category `RP` ("Parlem…" talks); Drassanes category `BD` (Barcelona Districte Cultural shows, including an ID-less preview); Sant Martí `2633` (children's film screening). Guided walks and itineraries (Sagrada Família `IT`, Pere Quart `SO`, Font de la Guatlla `09`) are kept, as at Navas.
-- Not added yet: **Can Verdaguer (#22)**. `canverdaguer.inscripcionscc.com` (centre code 24) publishes only the `CE` shows-and-talks type. Re-checked on 2026-11-13: `CE` mixes talks and presentations with one-off workshops, and the `AC` listing is empty and not linked from the navigation. No course catalogue exists to import, and cultural events are not substituted for courses.
+- **Can Verdaguer (#22)** had no course catalogue in November 2026; it was added on 2026-12-28 (see below).
 - Emails are omitted because the registration and municipal pages were not cross-checked.
 - The same metadata-only collection, unknown availability/language, base-price and reuse-review limitations described above apply.
 
@@ -218,6 +218,7 @@ Verified on 2026-11-11 on the shared Miram adapter:
 - **La Cadena:** the root page exposes centre code 33, and the `AC` listing is well formed but empty while the winter 2026 workshops are not yet online. The centre is marked `mayBeEmpty`, so an empty run is a normal success.
 - **Fort Pienc and La Sedeta** (2026-11-14): the scheduled run of 2026-11-13 failed on both because their `AC` listings show no categories between the autumn and winter 2026 terms. Both are now `mayBeEmpty`, like La Cadena.
 - **Can Basté** (2026-11-14): the same run failed on nine winter cards with no identifier and the footer "Podreu realitzar les inscripcions on-line a partir del 15/12/2026". This wording is now recognised as an unpublished preview and skipped.
+- **Can Verdaguer** (#22, 2026-12-28): `canverdaguer.inscripcionscc.com` (centre code 24, `miram-can-verdaguer`) now publishes an `AC` catalogue for winter 2027. A read-only run returned 49 editions in 11 categories, all with dates and prices; every title was reviewed and none needed excluding. Its `CE` shows and talks are not followed. The listing was empty between terms in November, so the centre is `mayBeEmpty`. `robots.txt` is still a 404. The official page is the municipal one, because `/ccivics/canverdaguer` answers 500.
 - Phones, addresses and coordinates come from each centre's `guia.barcelona.cat` entry, and postcodes from the registration footers. The Casinet footer shows only the shared C/ Sants 79 address, so Casinet has no postcode. The shared `cotxeres-casinet@secretariat.cat` email appears both in the guide and in the registration footer, so it is kept for Cotxeres and Casinet. Trias i Peitx and La Cadena emails are omitted because the sources disagree.
 
 ## Alicante — Aula Abierta (municipal culture classes), paused
@@ -372,12 +373,6 @@ The host's `robots.txt` returned HTTP 200 with `User-agent: *`, `Disallow: /`, a
 
 The discovery page links directly to the official programme under “Otros espacios para aprender” / “Altres espais per aprendre”. The link is configured in `src/lib/institutions/linked-centres.ts`, outside the approved ingestion registry. No course dates, prices, availability, or D1 records were invented; this centre is not offered as a course filter. Importing individual editions requires permission from the centre or a permitted official feed. This linked-only centre does not contribute imported course editions or course-filter categories.
 
-### Can Verdaguer
-
-https://canverdaguer.com/
-
-Investigated on 2026-11-06. The official site links to `canverdaguer.inscripcionscc.com`, but its Miram course listing (`g=1&c=24&t=AC`) was empty. It was not added as a course source; cultural events were not substituted for courses.
-
 ### Barcelona Open Data: civic-centre training
 
 https://opendata-ajuntament.barcelona.cat/data/dataset/centres-civics-formacio
@@ -455,6 +450,12 @@ https://ajuntament.barcelona.cat/casalsdebarri/ca
 - **On 2026-11-29** a live run found 6 upcoming workshops at 3 libraries.
 
 **Province of Barcelona (2026-11-29):** the same adapter now covers every comarca with a municipal library, as area sections: Alt Penedès, Anoia, Bages, Baix Llobregat, Barcelonès, Berguedà, Maresme, Moianès, Osona, Vallès Occidental and Vallès Oriental (plus the Garraf). The libraries come from the Diputació's library points (`https://do.diba.cat/api/dataset/biblioteques/format/json`, 238 on 2026-11-29), generated into `data/centres/es/<comarca>.json`; each official link was checked on the Biblioteca Virtual one by one. Contact phones are taken only when the record has a real number (some say "XXX XXX XXX"). One library (`biblioteca448834578`) has no coordinates in the source and has no map marker. 162 libraries were added; 19 more are left out until each has a verified official page: their Biblioteca Virtual page was not found under any spelling tried, and their own record's link is missing, shared, plain HTTP or a town homepage. They are the 7 libraries of L'Hospitalet de Llobregat (Bellvitge, La Florida, La Bòbila, Josep Janés, Can Sumarro, Plaça d'Europa, Tecla Sala, which have their own network site), La Roca del Vallès, Les Franqueses del Vallès (2), La Llagosta, La Garriga, El Pont de Vilomara i Rocafort, El Masnou, Begues, Vallirana, El Bruc, Sant Pere de Riudebitlles and El Papiol. Mobile-library (bibliobús) events have no municipality and are not imported. Barcelona (42 libraries, 13 already from the city agenda), El Prat de Llobregat (1) and Sabadell (7) are left out for now; see [ADR 0014](adr/0014-area-sections.md). A live run on 2026-11-29 found 211 upcoming workshops or courses at 82 of the added libraries.
+
+### Paused cities — terms re-checked 2026-12-28
+
+- **Tarragona, Reus, Alicante and Vitoria-Gasteiz:** the legal notices still carry the restrictions that led to the pauses, so these cities still need written permission.
+- **Sabadell:** not re-checked. `web.sabadell.cat` reset every connection from the cloud environment.
+- **Generalitat de Catalunya, "Agenda cultural de Catalunya (per localitzacions)"** (`rhpv-yr4f` on analisi.transparenciacatalunya.cat, open API): not a substitute. It lists theatre, concerts and exhibitions; the current entries for Tarragona, Reus and Sabadell include no courses or workshops.
 
 ### Other cities — reviewed 2026-11-13
 
