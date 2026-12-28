@@ -3,6 +3,7 @@ import { baseLocale, isLocale } from '../../paraglide/runtime.js';
 import { courseSearchPath } from '../../i18n/paths';
 import { categoryLabel, type Locale } from '../../i18n/ui';
 import { startMonthLabel } from '../courses/start-month';
+import { paintSentence } from '../courses/sentence';
 import { emptyGeography } from '../locations/geography';
 import {
   enhanceFilters,
@@ -175,6 +176,8 @@ function applyToForm(
   set('cancellation', filters.cancellation ?? '');
   set('places', filters.places ?? '');
   set('audience', filters.audience ?? '');
+  set('day', filters.weekday ? String(filters.weekday) : '');
+  set('time', filters.dayPart ?? '');
   setOptions(
     select(form, 'centre'),
     data.centres.map((row) => ({ value: row.id, label: row.name })),
@@ -188,7 +191,7 @@ function applyToForm(
       value,
       label: categoryLabel(value, locale),
     })),
-    m.allCategories({}, { locale }),
+    m.sentenceAnyTopic({}, { locale }),
     valueOf('category', filters.category),
     filters.category
       ? `${categoryLabel(filters.category, locale)} (${current})`
@@ -206,6 +209,7 @@ function applyToForm(
       ? `${startMonthLabel(filters.startMonth, locale)} (${current})`
       : current,
   );
+  paintSentence(form);
   // Other parameters (such as `archive`) survive a new submission.
   const fields = new Set((form.dataset.formFields ?? '').split(' '));
   for (const [key, value] of params)
@@ -217,7 +221,7 @@ function applyToForm(
       form.insertBefore(hidden, form.firstChild);
     }
   if (data.error === 'invalid') {
-    const panel = form.closest('details');
+    const panel = form.querySelector('details');
     if (panel) {
       panel.dataset.invalid = 'true';
       panel.open = true;
@@ -239,7 +243,10 @@ function updatePage(
     const title = document.querySelector('[data-search-title]');
     const intro = document.querySelector('[data-search-intro]');
     if (title) title.textContent = m.archiveTitle({}, { locale });
-    if (intro) intro.textContent = m.archiveIntro({}, { locale });
+    if (intro instanceof HTMLElement) {
+      intro.textContent = m.archiveIntro({}, { locale });
+      intro.hidden = false;
+    }
   }
   // Switching language keeps the current search.
   for (const link of document.querySelectorAll<HTMLAnchorElement>(

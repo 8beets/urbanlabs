@@ -26,6 +26,7 @@ const encodedEdition = z.tuple([
   z.number().int().nullable(), // price in cents
   flag, // cancelled
   flag, // sold out
+  z.number().int().nonnegative(), // weekdays and parts of the day (sessionsMask)
 ]);
 export type EncodedEdition = z.infer<typeof encodedEdition>;
 

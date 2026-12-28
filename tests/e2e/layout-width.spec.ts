@@ -34,26 +34,23 @@ test(
             ),
           ).toBe(true);
           if (path === `/${locale}/`) {
-            const photos = (await page.locator('.hero-photos').boundingBox())!;
-            expect(photos.width).toBeLessThanOrEqual(560);
+            // The colour band reaches both window edges.
+            const band = (await page.locator('.band').boundingBox())!;
+            expect(Math.abs(band.x)).toBeLessThan(1);
+            expect(Math.abs(band.width - clientWidth)).toBeLessThan(1);
           }
           if (
             path ===
             (locale === 'es' ? '/es/barcelona/cursos' : '/ca/barcelona/cursos')
           ) {
-            const sidebar = (await page
-              .locator('.filter-sidebar')
-              .boundingBox())!;
+            const form = (await page.locator('.filter-form').boundingBox())!;
             const results = (await page
               .locator('.discovery-content')
               .boundingBox())!;
-            if (width >= 800) {
-              expect(sidebar.width).toBe(272);
-              expect(sidebar.x + sidebar.width).toBeLessThan(results.x);
-              expect(results.width).toBeGreaterThan(1000);
-            } else {
-              expect(sidebar.y + sidebar.height).toBeLessThan(results.y);
-            }
+            expect(form.y + form.height).toBeLessThan(results.y);
+            expect(Math.abs(results.width - (clientWidth - 40))).toBeLessThan(
+              1,
+            );
           }
         }
       }

@@ -352,6 +352,8 @@ describe('normalization', () => {
       centre: '',
       cancellation: '',
       startMonth: '',
+      weekday: 0,
+      dayPart: '',
       places: '',
       archive: false,
     });

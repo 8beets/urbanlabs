@@ -5,8 +5,7 @@ import { PAGE_SIZE } from '../../src/lib/catalog/query';
 // Search runs in the browser over the static index (docs/adr/0008-static-site.md).
 // Static pages (homepage, centres, category pages) keep working without JavaScript.
 
-// Filter logic is the same at every width. On phones the panel starts collapsed (the
-// 'progressive filter panel' tests cover that), so the logic tests use a wide window.
+// Filter logic is the same at every width, so the logic tests use a wide window.
 test.beforeEach(async ({ page }, testInfo) => {
   if (
     !testInfo.titlePath.includes('without JavaScript') &&
@@ -23,37 +22,25 @@ test.describe('without JavaScript', () => {
     async ({ page }) => {
       await page.goto('/es/');
       await expect(
-        page.getByRole('heading', { name: 'Aprende cerca de casa' }),
+        page.getByRole('heading', {
+          name: 'Cursos y talleres presenciales cerca de ti',
+        }),
       ).toBeVisible();
-      await expect(page.locator('.schedule').first()).toHaveText(
+      await expect(page.locator('.course-when strong').first()).toHaveText(
         /^(Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo)\b/i,
       );
       await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-      await expect(page.locator('.hero-photos figure')).toHaveCount(4);
-      await expect(page.locator('.hero-photos figcaption')).toHaveText([
-        'Música y canto',
-        'Artes plásticas y manualidades',
-        'Tecnología e informática',
-        'Danza y baile',
-      ]);
-      await expect
-        .poll(() =>
-          page
-            .locator('.hero-photos img')
-            .evaluateAll((images) =>
-              images.every(
-                (image) =>
-                  image instanceof HTMLImageElement &&
-                  image.complete &&
-                  image.naturalWidth > 0,
-              ),
-            ),
-        )
-        .toBe(true);
-      await expect(page.locator('.brand img')).toHaveAttribute(
-        'src',
-        '/images/brand/learnaprop-logo.png',
+      // The first tile of each topic is a static topic page, usable without the search.
+      const tile = page.locator('.tile[data-topic="idiomes"]');
+      await expect(tile).toHaveText('Idiomas');
+      await expect(tile).toHaveAttribute(
+        'href',
+        '/es/barcelona/cursos/idiomes',
       );
+      await expect(page.locator('.tile svg')).toHaveCount(
+        await page.locator('.tile').count(),
+      );
+      await expect(page.locator('.brand')).toHaveText('UrbanLabs');
       const repository = page
         .getByRole('contentinfo')
         .getByRole('link', { name: 'Código en GitHub', exact: true });
@@ -67,7 +54,9 @@ test.describe('without JavaScript', () => {
       );
       await page.getByRole('link', { name: 'Català' }).click();
       await expect(
-        page.getByRole('heading', { name: 'Aprèn a prop de casa' }),
+        page.getByRole('heading', {
+          name: 'Cursos i tallers presencials a prop teu',
+        }),
       ).toBeVisible();
       await expect(
         page
@@ -75,13 +64,10 @@ test.describe('without JavaScript', () => {
           .getByRole('link', { name: 'Codi a GitHub', exact: true }),
       ).toHaveAttribute('href', 'https://github.com/8beets/urbanlabs');
       await expect(page.locator('html')).toHaveAttribute('lang', 'ca');
-      await expect(page.locator('.hero-photos figcaption')).toHaveText([
+      await expect(page.locator('.tile[data-topic="musica"]')).toHaveText(
         'Música i cant',
-        'Arts plàstiques i manualitats',
-        'Tecnologia i informàtica',
-        'Dansa i ball',
-      ]);
-      await expect(page.locator('.schedule').first()).toHaveText(
+      );
+      await expect(page.locator('.course-when strong').first()).toHaveText(
         /^(Dilluns|Dimarts|Dimecres|Dijous|Divendres|Dissabte|Diumenge)\b/i,
       );
     },
@@ -94,11 +80,19 @@ async function submit(page: import('@playwright/test').Page) {
     .click();
 }
 
+/** Opens "Más filtros", which starts closed on every page load. */
+async function openFilters(page: import('@playwright/test').Page) {
+  const panel = page.locator('#filter-panel');
+  if ((await panel.getAttribute('open')) === null)
+    await panel.locator('summary').click();
+}
+
 /** Picks a centre through the combobox; '' clears it (every centre). */
 async function pickCentre(
   page: import('@playwright/test').Page,
   value: string,
 ) {
+  await openFilters(page);
   const box = page.locator('#centre-search');
   if (!value) {
     await box.fill('');
@@ -149,6 +143,7 @@ test('start month filter offers the next 12 months and composes through the URL'
   await expect(options.first()).toHaveText('Cualquier mes');
   const month = await options.nth(1).getAttribute('value');
   expect(month).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
+  await openFilters(page);
   await page.locator('#start').selectOption({ index: 1 });
   await submit(page);
   expect(query(page).get('start')).toBe(month);
@@ -300,7 +295,7 @@ test('photography categories share one topic and topics follow the selected cent
   await pickCentre(page, 'cc-pati-llimona');
   await submit(page);
   await expect(page.locator('#category option')).toHaveText([
-    'Todas las categorías',
+    'algo nuevo',
     'Fotografía y audiovisual',
     'Danza y baile',
     'Otros',
@@ -308,7 +303,7 @@ test('photography categories share one topic and topics follow the selected cent
   await expect(page.locator('article.course')).toHaveCount(3);
   await page.getByRole('link', { name: 'Català', exact: true }).click();
   await expect(page.locator('#category option')).toHaveText([
-    'Totes les categories',
+    'alguna cosa nova',
     'Fotografia i audiovisual',
     'Dansa i ball',
     'Altres',
@@ -316,7 +311,7 @@ test('photography categories share one topic and topics follow the selected cent
   await pickCentre(page, 'cc-can-baste');
   await submit(page);
   await expect(page.locator('#category option')).toHaveText([
-    'Totes les categories',
+    'alguna cosa nova',
     'Fotografia i audiovisual',
     'Idiomes',
   ]);
@@ -336,7 +331,7 @@ test('Golferichs filters its own normalized categories and retains official sour
   await pickCentre(page, 'cc-golferichs');
   await submit(page);
   await expect(page.locator('#category option')).toHaveText([
-    'Todas las categorías',
+    'algo nuevo',
     'Fotografía y audiovisual',
     'Cocina y gastronomía',
   ]);
@@ -349,14 +344,14 @@ test('Golferichs filters its own normalized categories and retains official sour
   await expect(
     page
       .locator('article.course')
-      .getByRole('link', { name: /Consultar fuente oficial/ }),
+      .getByRole('link', { name: /Ver en la web oficial/ }),
   ).toHaveAttribute(
     'href',
     /https:\/\/golferichs\.inscripcionscc\.com\/.*#accordion7350$/,
   );
   await page.getByRole('link', { name: 'Català', exact: true }).click();
   await expect(page.locator('#category option')).toHaveText([
-    'Totes les categories',
+    'alguna cosa nova',
     'Fotografia i audiovisual',
     'Cuina i gastronomia',
   ]);
@@ -418,12 +413,12 @@ test('every added centre offers its own categories in both locales', async ({
     await expect(page.locator('article.course')).toHaveCount(1);
     await expect(page.locator('article.course .institution')).toHaveText(name!);
     await expect(page.locator('#category option')).toHaveText([
-      'Todas las categorías',
+      'algo nuevo',
       es!,
     ]);
     await page.getByRole('link', { name: 'Català', exact: true }).click();
     await expect(page.locator('#category option')).toHaveText([
-      'Totes les categories',
+      'alguna cosa nova',
       ca!,
     ]);
   }
@@ -441,7 +436,7 @@ test('FAB centres retain separate filters and Miram activity types', async ({
     await submit(page);
     const link = page
       .locator('article.course')
-      .getByRole('link', { name: /Consultar fuente oficial/ });
+      .getByRole('link', { name: /Ver en la web oficial/ });
     const url = new URL((await link.getAttribute('href'))!);
     expect(url.hostname).toBe('fabcasadelmig.miram.cloud');
     expect(url.searchParams.get('t')).toBe(type);
@@ -509,27 +504,27 @@ test('incompatible selected categories remain visible and removable', async ({
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test(
-    'native filters are keyboard-collapsible without JavaScript and sit beside desktop results',
+    'native filters are keyboard-collapsible without JavaScript and sit above the results',
     { tag: '@mobile' },
     async ({ page }) => {
       await page.goto('/es/barcelona/cursos');
       const panel = page.locator('#filter-panel');
-      const sidebar = (await page.locator('.filter-sidebar').boundingBox())!;
+      const form = (await page.locator('.filter-form').boundingBox())!;
       const results = (await page.locator('.discovery-content').boundingBox())!;
-      if (page.viewportSize()!.width >= 800) {
-        expect(sidebar.x + sidebar.width).toBeLessThan(results.x);
-        expect(Math.abs(sidebar.y - results.y)).toBeLessThan(3);
-      } else {
-        expect(sidebar.y + sidebar.height).toBeLessThan(results.y);
-      }
+      expect(form.y + form.height).toBeLessThan(results.y);
+      // The sentence and the title search never need opening.
+      for (const id of ['category', 'day', 'time', 'q'])
+        await expect(page.locator(`#${id}`)).toBeVisible();
       const summary = panel.locator('summary');
+      await expect(page.locator('#start')).toBeHidden();
       await summary.focus();
       await page.keyboard.press('Enter');
-      await expect(page.locator('#q')).toBeHidden();
-      await page.keyboard.press('Enter');
-      await expect(page.locator('#q')).toBeVisible();
+      await expect(page.locator('#start')).toBeVisible();
       await page.keyboard.press('Tab');
-      await expect(page.locator('#q')).toBeFocused();
+      await expect(page.locator('#centre')).toBeFocused();
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      await expect(page.locator('#start')).toBeHidden();
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -563,27 +558,28 @@ test.describe('without JavaScript', () => {
 
 test.describe('progressive filter panel', { tag: '@mobile' }, () => {
   test.use({ javaScriptEnabled: true });
-  test('mobile starts collapsed, works by keyboard, and reopens on desktop resize', async ({
+  test('starts collapsed, works by keyboard, and keeps its values at any width', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/es/barcelona/cursos');
     const panel = page.locator('#filter-panel');
     await expect(panel).not.toHaveAttribute('open');
+    await expect(page.locator('#places')).toBeHidden();
     await panel.locator('summary').focus();
     await page.keyboard.press('Enter');
-    await expect(page.locator('#q')).toBeVisible();
+    await page.locator('#places').check();
     await page.locator('#q').fill('TEST');
     await submit(page);
     await expect(panel).not.toHaveAttribute('open');
     await expect(
-      page.getByRole('group', { name: 'Filtros aplicados', exact: true }),
-    ).toBeVisible();
+      page
+        .getByRole('group', { name: 'Filtros aplicados', exact: true })
+        .getByRole('link'),
+    ).toHaveCount(2);
     await page.setViewportSize({ width: 1280, height: 900 });
-    await expect(panel).toHaveAttribute('open', '');
+    await expect(page.locator('#places')).toBeChecked();
     await expect(page.locator('#q')).toHaveValue('TEST');
-    await page.setViewportSize({ width: 390, height: 844 });
-    await expect(panel).not.toHaveAttribute('open');
     await page
       .getByRole('link', { name: 'Limpiar filtros', exact: true })
       .click();
@@ -637,16 +633,8 @@ test.describe('dynamic filter options', () => {
     page,
   }) => {
     for (const [path, all, photography] of [
-      [
-        '/es/barcelona/cursos',
-        'Todas las categorías',
-        'Fotografía y audiovisual',
-      ],
-      [
-        '/ca/barcelona/cursos',
-        'Totes les categories',
-        'Fotografia i audiovisual',
-      ],
+      ['/es/barcelona/cursos', 'algo nuevo', 'Fotografía y audiovisual'],
+      ['/ca/barcelona/cursos', 'alguna cosa nova', 'Fotografia i audiovisual'],
     ]) {
       await page.goto(path!);
       let navigations = 0;
@@ -717,6 +705,7 @@ test.describe('dynamic filter options', () => {
     page,
   }) => {
     await page.goto('/es/barcelona/cursos');
+    await openFilters(page);
     const box = page.getByRole('combobox', { name: 'Centro' });
     const options = page.getByRole('listbox').getByRole('option');
     await expect(box).toBeVisible();
@@ -768,6 +757,7 @@ test.describe('dynamic filter options', () => {
     await expect(
       page.locator('article.course .institution').first(),
     ).toHaveText('Casal de Barri Comunitari La Llacuna');
+    await openFilters(page);
     await expect(box).toHaveValue('Casal de Barri Comunitari La Llacuna');
 
     // Clearing the box selects every centre.
@@ -776,6 +766,7 @@ test.describe('dynamic filter options', () => {
     await expect(page.locator('#centre')).toHaveValue('');
 
     await page.goto('/ca/barcelona/cursos');
+    await openFilters(page);
     await page.getByRole('combobox', { name: 'Centre' }).fill('llacuna');
     await expect(page.locator('#centre-search-status')).toHaveText(
       'Centres trobats: 1',
@@ -799,6 +790,7 @@ test('audience filter narrows to courses for that audience', async ({
   page,
 }) => {
   await page.goto('/es/barcelona/cursos');
+  await openFilters(page);
   await page.getByLabel('Público', { exact: true }).selectOption('families');
   await submit(page);
   expect(query(page).get('audience')).toBe('families');
@@ -850,10 +842,49 @@ test.describe('centre search without JavaScript', () => {
     page,
   }) => {
     await page.goto('/es/barcelona/cursos');
+    await openFilters(page);
     await expect(page.locator('#centre-search')).toBeHidden();
     await expect(page.locator('select#centre')).toBeVisible();
     await expect(page.locator('#centre option')).toHaveCount(
       sources.filter((s) => s.institution.cityId === 'barcelona').length + 1,
     );
   });
+});
+
+test('day and time filters read the published schedule and compose through the URL', async ({
+  page,
+}) => {
+  await page.goto('/es/barcelona/cursos');
+  await page.getByLabel('Categoría', { exact: true }).selectOption('idiomes');
+  await page.getByLabel('Día', { exact: true }).selectOption('los lunes');
+  await submit(page);
+  expect(query(page).get('category')).toBe('idiomes');
+  expect(query(page).get('day')).toBe('1');
+  // "19 a 20.30 h" and "18 a 19.30 h"; the many Thursday language courses do not match.
+  await expect(page.locator('article.course h3')).toHaveText([
+    'Francès conversa',
+    'Iniciació a la llengua i la cultura xineses',
+  ]);
+  await expect(page.getByRole('heading', { name: '2 cursos' })).toBeVisible();
+  await expect(page.locator('.band')).toHaveAttribute('data-topic', 'idiomes');
+  await page.getByLabel('Hora', { exact: true }).selectOption('desde las 19 h');
+  await submit(page);
+  await expect(page.locator('article.course h3')).toHaveText([
+    'Francès conversa',
+  ]);
+  await expect(page.locator('.course-when').first()).toHaveText(
+    /Lunes\s*19:00\s*a 20:30/,
+  );
+  await page.getByRole('link', { name: 'Català', exact: true }).click();
+  await expect(page.getByLabel('Dia', { exact: true })).toHaveValue('1');
+  await expect(page.getByRole('heading', { name: '1 curs' })).toBeVisible();
+  await page
+    .getByRole('link', { name: 'Treu el filtre: Dia: els dilluns' })
+    .click();
+  expect(query(page).has('day')).toBe(false);
+  expect(query(page).get('time')).toBe('evening');
+  for (const bad of ['day=8', 'time=noon']) {
+    await page.goto(`/es/barcelona/cursos?${bad}`);
+    await expect(page.getByRole('alert')).toContainText('Revisa los filtros');
+  }
 });

@@ -1,3 +1,4 @@
+import { sessionsMask } from '../courses/sessions';
 import { compareArchive, compareLive, isLive } from './query';
 import type { Catalog, CourseListing, Snapshot } from './types';
 // Type-only, so zod stays out of the browser bundle.
@@ -27,7 +28,7 @@ export type { DetailChunk, OfficialSource, SearchIndex };
 // file. Centre names and slugs are listed once. `decodeIndexes` and `withDetails` turn
 // the files back into ordinary course listings.
 
-export const SEARCH_INDEX_VERSION = 6;
+export const SEARCH_INDEX_VERSION = 7;
 export const DETAIL_CHUNK_SIZE = 100;
 export const liveIndexPath = (city: string) => `/search/${city}/live.json`;
 export const archiveIndexPath = (city: string) =>
@@ -87,6 +88,7 @@ export function buildSearchIndexes(
       edition.price_cents,
       edition.is_cancelled,
       edition.is_sold_out,
+      sessionsMask(edition),
     ];
   };
   const details = (edition: CourseListing): EncodedDetails => [
@@ -148,6 +150,7 @@ function decode(
     price,
     cancelled,
     soldOut,
+    sessions,
   ]: EncodedEdition,
   institutions: SearchIndex['institutions'],
 ): CourseListing {
@@ -172,6 +175,7 @@ function decode(
     price_cents: price,
     is_cancelled: cancelled,
     is_sold_out: soldOut,
+    sessions_mask: sessions,
     // Card details arrive with `withDetails` for the editions shown.
     title_reviewed: 0,
     schedule_text: null,

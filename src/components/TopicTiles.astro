@@ -1,0 +1,43 @@
+---
+import { categoryLabel, type Locale } from '../i18n/ui';
+import TopicArt from './TopicArt.astro';
+
+interface Props {
+  locale: Locale;
+  topics: { id: string; href: string; count?: number }[];
+}
+const { locale } = Astro.props;
+// Neighbouring tiles differ in colour in this order; topics not listed go last.
+const order = [
+  'idiomes',
+  'cuina',
+  'fotografia-i-audiovisual',
+  'musica',
+  'arts-i-manualitats',
+  'humanitats-i-ciencia',
+  'dansa',
+  'tecnologia',
+  'teatre',
+  'activitat-fisica',
+  'benestar',
+  'natura',
+];
+const rank = (id: string) => (order.indexOf(id) + 1 || order.length + 1) - 1;
+const topics = Astro.props.topics.toSorted((a, b) => rank(a.id) - rank(b.id));
+---
+
+<ul class="tiles">
+  {topics.map((topic) => (
+    <li>
+      <a class="tile" data-topic={topic.id} href={topic.href}>
+        <TopicArt topic={topic.id} />
+        <span>
+          {categoryLabel(topic.id, locale)}{' '}
+          {topic.count !== undefined && (
+            <span class="tile-count">({topic.count})</span>
+          )}
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

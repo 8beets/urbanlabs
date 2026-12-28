@@ -13,7 +13,7 @@ UrbanLabs helps people discover courses and visit the organizer's official listi
 - Versioned relational schema, atomic imports, stable identifiers, provenance, and failed-run tracking.
 - Spanish (`/es/`) and Catalan (`/ca/`) homepages show the latest 20 added, unexpired course editions from every city.
 - One section per city ([ADR 0010](docs/adr/0010-city-sections.md)): `/es/<city>/` lists its topics, `/es/<city>/cursos` searches its courses (topic pages at `/es/<city>/cursos/<topic>`), and `/es/<city>/centros` lists its centres. The header's Cursos and Centros menus, `/es/cursos` and `/es/centros` list the cities. Catalan uses `/ca/<city>/cursos` and `/ca/<city>/centres`.
-- Search by title, centre, topic, audience, start month, price and availability using shareable URLs; category options reflect the selected centre, and equivalent provider categories share one topic.
+- Search by title, centre, topic, weekday, time of day ([ADR 0017](docs/adr/0017-day-and-time-filters.md)), audience, start month, price and availability using shareable URLs; category options reflect the selected centre, and equivalent provider categories share one topic.
 - Localized centre directories per city and individual centre pages with verified contact details, shared Leaflet/OpenStreetMap maps, and upcoming courses.
 - Localized 404 page with links to the homepage, course search, and centre directory; unknown URLs default to Spanish unless prefixed with `/ca/`.
 - Explicit source cancellations are labelled in Spanish and Catalan, sorted after other courses, and excluded from the homepage. Search can hide or show only cancelled courses; zero prices are hidden on cancelled cards.
@@ -38,7 +38,7 @@ Sources verified on 2026-11-06:
 
 All use the reusable Miram adapter, with deterministic category grouping and separate institution/source configuration. Online-only workshops, reviewed shows/meetups, and unidentified advance previews are excluded. Stored totals include expired editions; availability remains unknown. Local D1 starts empty until a real import runs.
 
-The interface uses a blue and yellow palette, locally served Bricolage Grotesque headings, and an illustrative workshop photo mosaic. Course cards group the category, centre, dates, price, and official source link for easy scanning. Navigation, filters, and cards adapt to narrow mobile screens. The responsive filter sidebar, removable applied filters, and language links also work without JavaScript. All-uppercase course titles use readable sentence casing with known acronyms preserved; manually reviewed titles retain their casing. Original source text and language are preserved. See [asset credits](docs/assets.md).
+The interface opens on a fill-in sentence (what, where, which day, what time) and one flat drawing per topic, set in locally served Zilla Slab. Each topic has a colour, used by its tile, its page and its course cards. Cards show the weekday and time beside the centre, dates, price, and official source link. Less common filters sit in a native “Más filtros” disclosure. Browsing by topic and centre, the disclosure and language links work without JavaScript. All-uppercase course titles use readable sentence casing with known acronyms preserved; manually reviewed titles retain their casing. Original source text and language are preserved. See [asset credits](docs/assets.md).
 
 ## Translations
 
@@ -158,4 +158,4 @@ system dependencies, use Docker or follow Playwright's browser installation guid
 
 Individual course detail pages (and `Course` structured data with them), normalized individual sessions, stale-record policies, administration, submissions, and full-text/accent-insensitive search. The site is open to search engines with canonical URLs, `hreflang`, a sitemap and robots.txt ([ADR 0012](docs/adr/0012-public-indexing.md)). Cloudflare Workers and D1 are deployed with Free-plan-compatible configuration; no paid services or plan upgrades were enabled. See [deployment instructions](docs/deployment.md).
 
-Licensed under the [MIT License](LICENSE). Third-party photographs and icons retain their respective licenses; see [asset credits](docs/assets.md).
+Licensed under the [MIT License](LICENSE). The third-party font and icons retain their respective licenses; see [asset credits](docs/assets.md).

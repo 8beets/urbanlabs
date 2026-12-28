@@ -1,4 +1,5 @@
 import { TOPICS, courseAudience, courseTopic } from '../courses/categories';
+import { matchesSessions, sessionsMask } from '../courses/sessions';
 import { monthRange } from '../courses/start-month';
 import { earliestLocalDate } from '../time/dates';
 import { parseTitleQuery, titleMatches } from './title-match';
@@ -127,6 +128,13 @@ export function filterCourses(
           (edition.price_cents !== null &&
             edition.price_cents <= filters.maxPriceCents)) &&
         (filters.places !== 'available' || edition.is_sold_out === 0) &&
+        // Nor do editions whose schedule names no readable weekday or time.
+        ((!filters.weekday && !filters.dayPart) ||
+          matchesSessions(
+            sessionsMask(edition),
+            filters.weekday ?? 0,
+            filters.dayPart ?? '',
+          )) &&
         // Editions without a start date never match: unknown dates are not inferred.
         (!month ||
           (edition.start_date !== null &&

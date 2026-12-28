@@ -1,26 +1,35 @@
 ---
 import { m } from '../paraglide/messages.js';
-import { categoryLabel, type Locale } from '../i18n/ui';
-import { citiesCoursesPath, homePath, localizedPaths } from '../i18n/paths';
-import { coveredCities, sourceCityLabels } from '../i18n/geography';
+import type { Locale } from '../i18n/ui';
+import {
+  citiesCoursesPath,
+  cityPath,
+  courseSearchPath,
+  homePath,
+  localizedPaths,
+  topicPath,
+} from '../i18n/paths';
+import { coveredCities, sectionLabel } from '../i18n/geography';
 import { absoluteUrl, websiteData } from '../lib/seo';
-import type { CourseListing } from '../lib/catalog/types';
+import type { HomepageData } from '../lib/catalog/pages';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import CourseCard from './CourseCard.astro';
-import Icon from './Icon.astro';
 import ExpiredCards from './ExpiredCards.astro';
+import SentenceFields from './SentenceFields.astro';
+import TopicTiles from './TopicTiles.astro';
 interface Props {
   locale: Locale;
-  data: { courses: CourseListing[] };
+  data: HomepageData;
 }
 const { locale, data } = Astro.props;
-// Each illustrative photo is captioned with the site category it represents.
-const themes = [
-  { image: 'music', category: 'musica' },
-  { image: 'pottery', category: 'arts-i-manualitats' },
-  { image: 'electronics', category: 'tecnologia' },
-  { image: 'dance', category: 'dansa' },
-].map((theme) => ({ ...theme, label: categoryLabel(theme.category, locale) }));
+const [first] = data.cities;
+const description = m.description(
+  { cities: coveredCities(locale) },
+  { locale },
+);
+const byName = data.cities
+  .map(({ city }) => ({ id: city.id, label: sectionLabel(city, locale) }))
+  .sort((a, b) => a.label.localeCompare(b.label, locale));
 ---
 
 <SiteLayout
@@ -31,55 +40,47 @@ const themes = [
   structuredData={websiteData(
     locale,
     absoluteUrl(homePath(locale)),
-    m.description({ cities: coveredCities(locale) }, { locale }),
+    description,
   )}
 >
-  <section class="hero" aria-labelledby="title">
-    <div class="hero-copy">
-      <p class="hero-location">
-        <Icon name="pin" />{' '}
-        {sourceCityLabels(locale)
-          .map((city) => city.label)
-          .join(' · ')}
-      </p>
-      <h1 id="title">{m.title({}, { locale })}</h1>
-      <p class="intro">
-        {m.description({ cities: coveredCities(locale) }, { locale })}
-      </p>
-      <a class="hero-link" href={citiesCoursesPath(locale)}>
-        {m.explore({}, { locale })} <Icon name="arrow" />
-      </a>
-      <p class="hero-mission">{m.mission({}, { locale })}</p>
-    </div>
-    <div
-      class="hero-photos"
-      role="group"
-      aria-label={m.photoNote({}, { locale })}
-    >
-      {themes.map((theme, index) => (
-        <figure class={`theme-photo theme-photo-${index}`}>
-          <img
-            src={`/images/categories/${theme.image}.jpg`}
-            alt=""
-            width="800"
-            height="600"
-            loading={index === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-          />
-          <figcaption>{theme.label}</figcaption>
-        </figure>
-      ))}
-    </div>
+  <section class="band" aria-labelledby="title">
+    <h1 id="title">{m.title({}, { locale })}</h1>
+    {first && (
+      <form
+        class="sentence-form"
+        method="get"
+        action={courseSearchPath(locale, first.city.id)}
+      >
+        <SentenceFields
+          locale={locale}
+          topics={data.topics}
+          city={data.cities.map(({ city }) => ({
+            path: courseSearchPath(locale, city.id),
+            label: sectionLabel(city, locale),
+          }))}
+        />
+        <button type="submit">{m.submit({}, { locale })}</button>
+      </form>
+    )}
   </section>
+  {first && (
+    <section aria-labelledby="topics">
+      <h2 id="topics" class="visually-hidden">
+        {m.categoriesTitle({}, { locale })}
+      </h2>
+      <TopicTiles
+        locale={locale}
+        topics={data.topics.map((id) => ({
+          id,
+          href: topicPath(locale, first.city.id, id),
+        }))}
+      />
+    </section>
+  )}
   <section aria-labelledby="latest-courses" class="results latest-courses">
     <div class="results-heading">
-      <div>
-        <h2 id="latest-courses">{m.latestCourses({}, { locale })}</h2>
-        <p class="results-intro">{m.latestCoursesIntro({}, { locale })}</p>
-      </div>
-      <a href={citiesCoursesPath(locale)}>
-        {m.viewAllCourses({}, { locale })} <Icon name="arrow" />
-      </a>
+      <h2 id="latest-courses">{m.latestCourses({}, { locale })}</h2>
+      <a href={citiesCoursesPath(locale)}>{m.viewAllCourses({}, { locale })}</a>
     </div>
     {!data.courses.length && <p>{m.latestEmpty({}, { locale })}</p>}
     <div class="grid">
@@ -93,9 +94,16 @@ const themes = [
       ))}
     </div>
   </section>
-  <aside class="notice">
-    <Icon name="info" />
-    <p>{m.notice({}, { locale })}</p>
-  </aside>
+  <section aria-labelledby="cities">
+    <h2 id="cities">{m.citiesHeading({}, { locale })}</h2>
+    <ul class="link-list">
+      {byName.map((city) => (
+        <li>
+          <a href={cityPath(locale, city.id)}>{city.label}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <p class="notice">{m.notice({}, { locale })}</p>
   <ExpiredCards />
 </SiteLayout>

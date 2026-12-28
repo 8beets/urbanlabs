@@ -93,7 +93,7 @@ test('prerendered pages carry their own language and set no cookies', async ({
       const html = await response.text();
       expect(html).toContain(`lang="${locale}"`);
       expect(html).toContain(
-        locale === 'es' ? 'Todas las categorías' : 'Totes les categories',
+        locale === 'es' ? 'algo nuevo' : 'alguna cosa nova',
       );
     }),
   );

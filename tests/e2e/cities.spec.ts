@@ -48,7 +48,7 @@ test('city lists, city pages and topic pages link into each city', async ({
   await expect(page).toHaveURL(/\/es\/zaragoza\/cursos$/);
   await page.goto('/es/zaragoza');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Zaragoza');
-  await page.locator('.category-list a', { hasText: 'Danza' }).click();
+  await page.locator('.tile', { hasText: 'Danza' }).click();
   await expect(page).toHaveURL(/\/es\/zaragoza\/cursos\/dansa$/);
   for (const name of await page
     .locator('article.course .institution')

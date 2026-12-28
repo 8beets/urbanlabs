@@ -44,10 +44,10 @@ const sorted = cities
     <p class="intro">{intro}</p>
   </section>
   {!sorted.length && <p>{m.noCities({}, { locale })}</p>}
-  <ul class="category-list city-list">
+  <ul class="link-list city-list">
     {sorted.map((page) => (
       <li>
-        <a class="course-category" href={cityPath(locale, page.city.id)}>
+        <a href={cityPath(locale, page.city.id)}>
           {page.label} ·{' '}
           {m.cityCourseCount({ count: page.courses }, { locale })}
         </a>

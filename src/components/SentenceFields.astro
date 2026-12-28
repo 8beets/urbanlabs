@@ -1,0 +1,90 @@
+---
+import { m } from '../paraglide/messages.js';
+import { categoryLabel, type Locale } from '../i18n/ui';
+import { dayPartLabel, onWeekday } from '../i18n/schedule';
+import { DAY_PARTS } from '../lib/courses/sessions';
+import type { DiscoveryFilters } from '../lib/catalog/types';
+
+// "Quiero aprender [algo nuevo] en [Barcelona], [cualquier día] [a cualquier hora]".
+interface Props {
+  locale: Locale;
+  topics: string[];
+  /** The page's city, or the cities to choose from with their search paths. */
+  city: string | { path: string; label: string }[];
+  filters?: DiscoveryFilters;
+}
+const { locale, topics, city, filters } = Astro.props;
+---
+
+<p class="sentence">
+  {m.sentenceLearn({}, { locale })}{' '}
+  <span class="blank">
+    <label class="visually-hidden" for="category">
+      {m.category({}, { locale })}
+    </label>
+    <select id="category" name="category">
+      <option value="">{m.sentenceAnyTopic({}, { locale })}</option>
+      {topics.map((topic) => (
+        <option value={topic} selected={filters?.category === topic}>
+          {categoryLabel(topic, locale)}
+        </option>
+      ))}
+    </select>
+  </span>{' '}
+  {typeof city === 'string' ? (
+    <span class="sentence-city">
+      {m.sentenceIn({}, { locale })} {city},
+    </span>
+  ) : (
+    <>
+      {m.sentenceIn({}, { locale })}{' '}
+      <span class="blank blank-city">
+        <label class="visually-hidden" for="city">
+          {m.city({}, { locale })}
+        </label>
+        <select id="city" data-city-paths>
+          {city.map((option, index) => (
+            <option value={option.path} selected={index === 0}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </span>
+      ,
+    </>
+  )}{' '}
+  <span class="blank">
+    <label class="visually-hidden" for="day">
+      {m.day({}, { locale })}
+    </label>
+    <select id="day" name="day">
+      <option value="">{m.sentenceAnyDay({}, { locale })}</option>
+      {[1, 2, 3, 4, 5, 6, 7].map((day) => (
+        <option value={day} selected={filters?.weekday === day}>
+          {onWeekday(day, locale)}
+        </option>
+      ))}
+    </select>
+  </span>{' '}
+  <span class="blank">
+    <label class="visually-hidden" for="time">
+      {m.time({}, { locale })}
+    </label>
+    <select id="time" name="time">
+      <option value="">{m.sentenceAnyTime({}, { locale })}</option>
+      {DAY_PARTS.map((part) => (
+        <option value={part} selected={filters?.dayPart === part}>
+          {dayPartLabel(part, locale)}
+        </option>
+      ))}
+    </select>
+  </span>
+</p>
+
+<script>
+  import { enhanceSentence } from '../lib/courses/sentence';
+  for (const form of document.querySelectorAll<HTMLFormElement>(
+    'form:has(.sentence)',
+  ))
+    enhanceSentence(form);
+</script>

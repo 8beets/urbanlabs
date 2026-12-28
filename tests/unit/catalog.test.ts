@@ -313,6 +313,69 @@ describe('course card markup', () => {
   });
 });
 
+describe('course card schedule', () => {
+  const card = (schedule_text: string | null) =>
+    courseCardHtml(edition({ schedule_text }), 'es');
+  const stub = (html: string) =>
+    /<div class="course-when">(.*?)<\/div>/
+      .exec(html)![1]!
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  it('shows the weekday and time once when the text says nothing more', () => {
+    const html = card('Dimarts i dijous de 18.30 a 20 h');
+    expect(stub(html)).toBe('Martes y jueves 18:30 a 20:00');
+    expect(html).not.toContain('class="schedule"');
+  });
+  it('keeps the full text when there are several times or more information', () => {
+    const several = card('Dilluns de 10 a 11 h; Dimecres de 18 a 20 h');
+    expect(stub(several)).toBe('Lunes y miércoles Varias horas');
+    expect(several).toContain('class="schedule"');
+    const unread = card('Consultar <horari>');
+    expect(stub(unread)).toBe('Mira el horario');
+    expect(unread).toContain('Consultar &lt;horari&gt;');
+  });
+  it('says the schedule is unknown instead of inferring one', () => {
+    const html = card(null);
+    expect(stub(html)).toBe('Horario por confirmar');
+    expect(html).not.toContain('class="schedule"');
+  });
+});
+
+describe('day and time filters', () => {
+  const editions = [
+    edition({ id: 'mon-am', schedule_text: 'Dilluns de 10 a 11 h' }),
+    edition({
+      id: 'mixed',
+      schedule_text: 'Dilluns de 19 a 20 h; Dimecres de 10 a 11 h',
+    }),
+    edition({ id: 'none', schedule_text: null }),
+  ];
+  const { live, details } = buildSearchIndexes(
+    { ...snapshot, editions },
+    [],
+    '2026-11-11',
+    'barcelona',
+  );
+  const decoded = decodeIndexes([live]);
+  const chunks = new Map(details.map((chunk, n) => [n, chunk]));
+  const texts = (weekday: number, dayPart: '' | 'morning' | 'evening') =>
+    listCourses(
+      decoded,
+      { ...defaultFilters, weekday, dayPart },
+      '2026-11-11',
+    ).courses.map((course) => withDetails(course, chunks).schedule_text);
+  it('match one session on both, from the index without the text', () => {
+    expect(texts(0, '')).toHaveLength(3);
+    expect(texts(1, '')).toHaveLength(2);
+    expect(texts(1, 'morning')).toEqual(['Dilluns de 10 a 11 h']);
+    expect(texts(3, 'evening')).toEqual([]);
+    expect(texts(0, 'evening')).toEqual([
+      'Dilluns de 19 a 20 h; Dimecres de 10 a 11 h',
+    ]);
+  });
+});
+
 describe('results view', () => {
   it('renders applied filters, pagination links and the honest empty state', () => {
     // The page's city scopes the search; it is not part of the URL query.
