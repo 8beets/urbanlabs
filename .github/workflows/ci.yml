@@ -83,7 +83,7 @@ jobs:
       - run: npm ci
       - run: npm run coverage
       - id: coverage
-        uses: 8beets/quality-report-action/vitest@759577264249009ae77aa0714634196046e2160e # v1.5.0
+        uses: 8beets/quality-report-action/vitest@63a074d1614ce77d5a85d45608f62eb9d39f7630 # v1.6.0
         with:
           base-command: npm ci && npm run coverage
           components: |
@@ -94,14 +94,18 @@ jobs:
       - if: github.event_name == 'pull_request'
         run: git worktree add --detach "$RUNNER_TEMP/base" HEAD^1
       - id: scans
-        uses: 8beets/quality-report-action/kimun@759577264249009ae77aa0714634196046e2160e # v1.5.0
+        uses: 8beets/quality-report-action/kimun@63a074d1614ce77d5a85d45608f62eb9d39f7630 # v1.6.0
         with:
           components: ${{ steps.coverage.outputs.components }}
           base: ${{ github.event_name == 'pull_request' && format('{0}/base', runner.temp) || '' }}
-      - id: report
-        uses: 8beets/quality-report-action@759577264249009ae77aa0714634196046e2160e # v1.5.0
+      - id: imports
+        uses: 8beets/quality-report-action/dependency-cruiser@63a074d1614ce77d5a85d45608f62eb9d39f7630 # v1.6.0
         with:
           components: ${{ steps.scans.outputs.components }}
+      - id: report
+        uses: 8beets/quality-report-action@63a074d1614ce77d5a85d45608f62eb9d39f7630 # v1.6.0
+        with:
+          components: ${{ steps.imports.outputs.components }}
 
   # Publishes from a job that never runs the pull request's code.
   quality-report:
@@ -112,7 +116,7 @@ jobs:
     permissions:
       pull-requests: write
     steps:
-      - uses: 8beets/quality-report-action@759577264249009ae77aa0714634196046e2160e # v1.5.0
+      - uses: 8beets/quality-report-action@63a074d1614ce77d5a85d45608f62eb9d39f7630 # v1.6.0
         with:
           artifact: 'true'
           markdown: ${{ needs.quality.outputs.report }}

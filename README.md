@@ -132,8 +132,9 @@ tests do not contact source websites or map services.
 
 `npm run coverage` runs the `npm test` suite with coverage. On pull requests, CI passes
 it to the [quality report action](https://github.com/8beets/quality-report-action), which
-publishes coverage, code health and complexity against the base branch as a pull request
-artifact. The report is advisory and does not block merging or deployment.
+publishes coverage, code health and complexity against the base branch, and circular
+dependencies between TypeScript files, as a pull request artifact. The report is advisory
+and does not block merging or deployment.
 
 The [CI workflow](https://github.com/8beets/urbanlabs/actions/workflows/ci.yml)
 runs formatting, lint, TypeScript, unit/D1 tests, migrations, a fixture build and its
