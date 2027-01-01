@@ -42,6 +42,9 @@ macOS with Apple-silicon GPUs, and production ingestion must not depend on LLMs
 - On the November 2026 production data, about 98% of editions get a specific topic;
   about 2% (games, events, programme names with vague titles) are listed under
   "Altres".
+- Madrid's centres publish Spanish titles without a source category, so by January 2027 about
+  15% of editions were under "Altres". Extending the title rules brought that to about 3%, mostly chess, board games, magic, school support and titles
+  that do not say what the course is about. None of the fixed topics covers those.
 - Title rules can misclassify; corrections are a reviewed edit to the rules, covered
   by unit tests built from real titles.
 - Former category page URLs whose slug is not a topic id (for example
