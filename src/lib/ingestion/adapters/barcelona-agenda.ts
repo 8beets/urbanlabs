@@ -11,8 +11,8 @@ import type { CourseRecord, SourceAdapter, SourceConfig } from '../types';
 // Barcelona publishes its city agenda as open data (agenda-diaria, CC BY 4.0) on
 // opendata-ajuntament.barcelona.cat, updated daily: one row per event and filter or
 // contact, so an event spans several rows. The portal answers 403 to GitHub Actions
-// runners (urbanlabs#144), so a person regenerates a filtered copy from a home
-// connection and commits it to urban-open-courses-data
+// runners (urbanlabs#144), so the private urban-open-courses-sync repository downloads it
+// every night from our own runner and commits a filtered copy to urban-open-courses-data
 // (scripts/filter-barcelona-agenda.py there): the "Cursos i tallers" events at casals,
 // libraries, museums and ateneus, rows copied byte for byte (UTF-16LE, CRLF). The whole
 // file is read once per process and shared by the venues' sources, each keeping the
@@ -22,8 +22,8 @@ import type { CourseRecord, SourceAdapter, SourceConfig } from '../types';
 export const MIRROR_ORIGIN = 'https://raw.githubusercontent.com';
 export const MIRROR_PATH =
   '/8beets/urban-open-courses-data/main/es/catalunya/barcelona/agenda-diaria-cursos-i-tallers.csv';
-// A hand-made copy only changes when someone refreshes it, so a run would always
-// succeed; an old copy fails instead, which the freshness report then flags.
+// A run would always succeed on a copy that stopped being refreshed; an old copy fails
+// instead, which the freshness report then flags.
 export const MAX_SNAPSHOT_AGE_DAYS = 31;
 export const COURSE_CATEGORY = 'Cursos i tallers';
 // The copy was 13.8 MB in November 2026.
@@ -224,7 +224,7 @@ export function assertRecentSnapshot(
   const age = differenceInCalendarDays(now, parseISO(newest));
   if (age > MAX_SNAPSHOT_AGE_DAYS)
     throw new Error(
-      `Barcelona agenda copy is ${age} days old (newest change ${newest}); regenerate it in urban-open-courses-data`,
+      `Barcelona agenda copy is ${age} days old (newest change ${newest}); check the urban-open-courses-sync workflow`,
     );
 }
 

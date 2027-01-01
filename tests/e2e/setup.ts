@@ -328,6 +328,7 @@ async function setup() {
         new URL('../fixtures/diba-biblioteques-garraf.json', import.meta.url),
         'utf8',
       ),
+      new Date('2026-11-29T10:00:00Z'),
     );
     const dibaSources = sources.filter(
       (s) => s.platform === 'diba-biblioteques',

@@ -1,35 +1,31 @@
+import { differenceInCalendarDays, parseISO } from 'date-fns';
 import { z } from 'zod';
 import { createSnapshotCache } from '../shared-snapshot';
 import { createSourceFetcher, type FetchOptions } from '../http';
-import { assertRobotsAllowPath } from '../robots';
+import { MIRROR_ORIGIN } from './barcelona-agenda';
 import { plainText } from '../normalization/html';
 import { cleanText } from '../normalization/values';
 import { hasCancellationNotice } from '../normalization/cancellation';
-import { DIBA_ORIGIN } from '../../centres/schema';
 import { localDateIn } from '../../time/dates';
 import type { CourseRecord, SourceAdapter, SourceConfig } from '../types';
 
 // The Diputació de Barcelona publishes the agenda of the province's municipal library
 // network as open data (actesbiblioteques_ca on do.diba.cat, CC BY 4.0), updated
-// daily. Each event names its library (`rel_punt`) and municipality (INE code). The
-// adapter reads the events that have not ended yet for the whole province once per
-// run (`data_fi` >= the API's `datetime:now`, about 1,400 events in two pages in
-// November 2026), shares them among every library's source, and keeps each library's
-// workshops and courses (`tipus` "Taller" or "Curs"). robots.txt disallows only
-// /uploads/ and asks for a 10-second crawl delay. Contact phones and emails are never
-// read.
+// daily. Its API drops connections from cloud servers for days at a time, so the private
+// urban-open-courses-sync repository downloads the events that have not ended yet every
+// night from our own runner and commits them to urban-open-courses-data, without
+// contact phones or emails. Each event names its library (`rel_punt`) and municipality
+// (INE code). The adapter reads that copy once per run, shares it among every library's
+// source, and keeps each library's workshops and courses (`tipus` "Taller" or "Curs").
 
-export const DATASET_PATH = '/api/dataset/actesbiblioteques_ca/format/json';
+export const DIBA_MIRROR_PATH =
+  '/8beets/urban-open-courses-data/main/es/catalunya/diputacio-de-barcelona/actesbiblioteques-vigents.json';
 export const COURSE_TYPES = ['Taller', 'Curs'] as const;
-const PAGE_SIZE = 1000;
-// The province had 1,376 events still to end on 2026-11-29.
-const MAX_PAGES = 10;
-// A full page of 1,000 events was about 2.7 MB in November 2026.
+// The copy is refreshed every night. A few missed nights are harmless; an older copy
+// fails, so the freshness report flags it.
+export const MAX_COPY_AGE_DAYS = 7;
+// The copy had 989 events in 0.5 MB on 2027-01-01.
 const MAX_BYTES = 10_000_000;
-
-/** The API path of one page (0-based) of the province's events that have not ended. */
-export const upcomingPath = (page: number) =>
-  `${DATASET_PATH}/camp-data_fi-greaterequal/datetime:now/pag-ini/${page * PAGE_SIZE + 1}/pag-fi/${(page + 1) * PAGE_SIZE}`;
 
 const localDateTime = z
   .string()
@@ -53,14 +49,21 @@ const eventSchema = z.object({
 });
 export type DibaEvent = z.infer<typeof eventSchema>;
 
-const pageSchema = z.object({
+const copySchema = z.object({
   machinename: z.literal('actesbiblioteques_ca'),
-  elements: z.array(eventSchema),
+  downloaded_at: z.iso.datetime(),
+  elements: z.array(eventSchema).min(1),
 });
 
-/** The events of one API page; throws when the response is not the expected dataset. */
-export function dibaEvents(json: string): DibaEvent[] {
-  return pageSchema.parse(JSON.parse(json)).elements;
+/** The copy's events; throws when it is not the expected dataset or is too old. */
+export function dibaEvents(json: string, now: Date): DibaEvent[] {
+  const copy = copySchema.parse(JSON.parse(json));
+  const age = differenceInCalendarDays(now, parseISO(copy.downloaded_at));
+  if (age > MAX_COPY_AGE_DAYS)
+    throw new Error(
+      `Library agenda copy is ${age} days old (${copy.downloaded_at}); check the urban-open-courses-sync workflow`,
+    );
+  return copy.elements;
 }
 
 /** "2026-12-11 17:30:00" → its date and, unless midnight, its "17:30" time. */
@@ -149,28 +152,19 @@ export function libraryRecords(
     .map(dibaRecord);
 }
 
-async function readUpcoming(options: FetchOptions): Promise<DibaEvent[]> {
-  const site = createSourceFetcher(DIBA_ORIGIN, {
-    // robots.txt asks for a 10-second crawl delay.
-    intervalMs: 10_000,
+async function readCopy(
+  options: FetchOptions,
+  now: Date,
+): Promise<DibaEvent[]> {
+  const site = createSourceFetcher(MIRROR_ORIGIN, {
     maxBytes: MAX_BYTES,
     ...options,
   });
-  const robots = await site(`${DIBA_ORIGIN}/robots.txt`, true);
-  const events: DibaEvent[] = [];
-  for (let page = 0; ; page++) {
-    if (page === MAX_PAGES)
-      throw new Error(`Library agenda exceeds ${MAX_PAGES} pages`);
-    const path = upcomingPath(page);
-    if (robots !== null) assertRobotsAllowPath(robots, path);
-    const batch = dibaEvents((await site(`${DIBA_ORIGIN}${path}`))!);
-    events.push(...batch);
-    if (batch.length < PAGE_SIZE) return events;
-  }
+  return dibaEvents((await site(`${MIRROR_ORIGIN}${DIBA_MIRROR_PATH}`))!, now);
 }
 
 // One shared read per process, so every library uses the same download.
-const sharedUpcoming = createSnapshotCache<DibaEvent[]>();
+const sharedCopy = createSnapshotCache<DibaEvent[]>();
 
 export function createDibaLibrariesAdapter(
   options: FetchOptions = {},
@@ -180,7 +174,7 @@ export function createDibaLibrariesAdapter(
     async fetchRecords(source: SourceConfig) {
       const today = localDateIn(source.institution.timezone, now());
       const records = libraryRecords(
-        await sharedUpcoming(options, () => readUpcoming(options)),
+        await sharedCopy(options, () => readCopy(options, now())),
         source,
         today,
       );

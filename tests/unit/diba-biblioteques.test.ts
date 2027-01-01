@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { fakeSource, pathOf, readFixture } from '../helpers/source';
 import {
+  DIBA_MIRROR_PATH,
   createDibaLibrariesAdapter,
   dibaEvents,
   dibaPriceCents,
   dibaRecord,
   dibaSchedule,
   libraryRecords,
-  upcomingPath,
   type DibaEvent,
 } from '../../src/lib/ingestion/adapters/diba-biblioteques';
 import { courseRecordSchema } from '../../src/lib/ingestion/validation/record';
@@ -17,16 +17,18 @@ import { sources } from '../../src/lib/sources';
 import { geographyCity } from '../../src/lib/locations/registry';
 import { sourceCityLabels } from '../../src/i18n/geography';
 
-// The Garraf events of the Diputació library agenda on 2026-11-29 (contacts blanked).
+const TODAY = '2026-11-29';
+const NOW = new Date(`${TODAY}T10:00:00Z`);
+// The Garraf events of the Diputació library agenda on 2026-11-29 (contacts blanked),
+// as the copy in urban-open-courses-data wraps them.
 const fixture = readFixture('diba-biblioteques-garraf.json');
-const events = dibaEvents(fixture);
+const events = dibaEvents(fixture, NOW);
 const library = (slug: string) =>
   toSourceConfig(centres.find((c) => c.slug === slug)!);
 const cubelles = library('biblioteca-mn-joan-avinyo-cubelles');
 const cardona = library(
   'biblioteca-armand-cardona-torrandell-vilanova-i-la-geltru',
 );
-const TODAY = '2026-11-29';
 
 describe('Garraf libraries in an area section', () => {
   it('publishes seven libraries in the Garraf comarca with the dataset credited', () => {
@@ -109,8 +111,11 @@ describe('Diputació library agenda', () => {
   it('reads the dataset page and refuses another dataset', () => {
     expect(events.length).toBeGreaterThan(50);
     expect(() =>
-      dibaEvents(JSON.stringify({ machinename: 'actesmuseus', elements: [] })),
-    ).toThrow();
+      dibaEvents(
+        JSON.stringify({ ...JSON.parse(fixture), machinename: 'actesmuseus' }),
+        NOW,
+      ),
+    ).toThrow('machinename');
   });
 
   it('keeps a library’s workshops and courses that have not ended', () => {
@@ -153,7 +158,7 @@ describe('Diputació library agenda', () => {
       elements: { rel_municipis: object }[];
     };
     page.elements[0]!.rel_municipis = {};
-    const parsed = dibaEvents(JSON.stringify(page));
+    const parsed = dibaEvents(JSON.stringify(page), NOW);
     expect(parsed[0]!.rel_municipis.ine).toBeUndefined();
     expect(
       libraryRecords(
@@ -209,41 +214,45 @@ describe('Diputació library agenda', () => {
 });
 
 describe('Diputació library adapter', () => {
-  const ROBOTS = 'User-agent: *\nCrawl-delay: 10\nDisallow: /uploads/\n';
-  const run = (robots: string | null) => {
-    const { options, requests } = fakeSource((url) => {
-      const path = pathOf(url.href);
-      if (path === '/robots.txt') return robots;
-      if (path === upcomingPath(0)) return fixture;
-      return null;
-    });
+  const copy = (changes: object) =>
+    JSON.stringify({ ...JSON.parse(fixture), ...changes });
+  const run = (body = fixture) => {
+    const { options, requests } = fakeSource((url) =>
+      pathOf(url.href) === DIBA_MIRROR_PATH ? body : null,
+    );
     return {
-      adapter: createDibaLibrariesAdapter(
-        options,
-        () => new Date(`${TODAY}T10:00:00Z`),
-      ),
+      adapter: createDibaLibrariesAdapter(options, () => NOW),
       requests,
     };
   };
 
-  it('reads the province’s upcoming events once robots.txt allows it', async () => {
-    const { adapter, requests } = run(ROBOTS);
+  it('reads the nightly copy and never the Diputació’s API', async () => {
+    const { adapter, requests } = run();
     const records = await adapter.fetchRecords(cubelles);
     expect(records.length).toBeGreaterThan(0);
-    expect(requests.map(pathOf)).toEqual([
-      '/robots.txt',
-      '/api/dataset/actesbiblioteques_ca/format/json/camp-data_fi-greaterequal/datetime:now/pag-ini/1/pag-fi/1000',
+    expect(requests).toEqual([
+      `https://raw.githubusercontent.com${DIBA_MIRROR_PATH}`,
     ]);
   });
 
-  it('stops when robots.txt disallows the API', async () => {
-    const { adapter, requests } = run('User-agent: *\nDisallow: /api/\n');
-    await expect(adapter.fetchRecords(cubelles)).rejects.toThrow('robots.txt');
-    expect(requests.map(pathOf)).toEqual(['/robots.txt']);
+  it('fails when the copy is over a week old or empty', async () => {
+    await expect(
+      run(copy({ downloaded_at: '2026-11-22T02:30:00Z' })).adapter.fetchRecords(
+        cubelles,
+      ),
+    ).resolves.not.toHaveLength(0);
+    await expect(
+      run(copy({ downloaded_at: '2026-11-21T02:30:00Z' })).adapter.fetchRecords(
+        cubelles,
+      ),
+    ).rejects.toThrow('8 days old');
+    await expect(
+      run(copy({ elements: [] })).adapter.fetchRecords(cubelles),
+    ).rejects.toThrow();
   });
 
   it('accepts a library without upcoming workshops only when it may be empty', async () => {
-    const { adapter } = run(ROBOTS);
+    const { adapter } = run();
     const quiet = { ...cubelles, venue: 'biblioteca999' };
     expect(await adapter.fetchRecords(quiet)).toEqual([]);
     await expect(
