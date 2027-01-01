@@ -1,0 +1,226 @@
+[
+  {
+    "id": "cc-fondo-santa-coloma",
+    "slug": "centre-civic-fondo-santa-coloma",
+    "name": "Centre Cívic Fondo",
+    "officialUrl": "https://tallersccgramenet.miram.cloud/MiramModular/buscador/buscador.jsp",
+    "address": "Carrer Wagner, 19, 08923 Santa Coloma de Gramenet",
+    "country": "ES",
+    "city": "Santa Coloma de Gramenet",
+    "cityId": "santa-coloma-de-gramenet",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "93 462 40 67",
+      "email": "hola@tallersccgramenet.com",
+      "detailsSourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33221939",
+      "detailsVerifiedAt": "2027-01-01",
+      "location": {
+        "latitude": 41.450689,
+        "longitude": 2.220035,
+        "sourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33221939",
+        "verifiedAt": "2027-01-01"
+      }
+    },
+    "registration": {
+      "platform": "miram",
+      "origin": "https://tallersccgramenet.miram.cloud",
+      "centreCode": 10043,
+      "activityType": "AC",
+      "verifiedAt": "2027-01-01",
+      "robotsTxt": "absent",
+      "venues": ["Centre Civic Fondo"]
+    }
+  },
+  {
+    "id": "cc-can-mariner-santa-coloma",
+    "slug": "centre-civic-can-mariner-santa-coloma",
+    "name": "Centre Cívic Can Mariner",
+    "officialUrl": "https://tallersccgramenet.miram.cloud/MiramModular/buscador/buscador.jsp",
+    "address": "Carrer Milà i Fontanals, 14-16, 08921 Santa Coloma de Gramenet",
+    "country": "ES",
+    "city": "Santa Coloma de Gramenet",
+    "cityId": "santa-coloma-de-gramenet",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "93 466 32 87",
+      "email": "hola@tallersccgramenet.com",
+      "detailsSourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33221130",
+      "detailsVerifiedAt": "2027-01-01",
+      "location": {
+        "latitude": 41.44846,
+        "longitude": 2.211828,
+        "sourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33221130",
+        "verifiedAt": "2027-01-01"
+      }
+    },
+    "registration": {
+      "platform": "miram",
+      "origin": "https://tallersccgramenet.miram.cloud",
+      "centreCode": 10043,
+      "activityType": "AC",
+      "verifiedAt": "2027-01-01",
+      "robotsTxt": "absent",
+      "venues": ["Centre Civic Can Mariner"]
+    }
+  },
+  {
+    "id": "cc-riu-santa-coloma",
+    "slug": "centre-civic-riu-santa-coloma",
+    "name": "Centre Cívic Riu",
+    "officialUrl": "https://tallersccgramenet.miram.cloud/MiramModular/buscador/buscador.jsp",
+    "address": "Carrer Lluís Companys, 9, 08921 Santa Coloma de Gramenet",
+    "country": "ES",
+    "city": "Santa Coloma de Gramenet",
+    "cityId": "santa-coloma-de-gramenet",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "93 466 12 94",
+      "email": "hola@tallersccgramenet.com",
+      "detailsSourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33221867",
+      "detailsVerifiedAt": "2027-01-01",
+      "location": {
+        "latitude": 41.451239,
+        "longitude": 2.205588,
+        "sourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33221867",
+        "verifiedAt": "2027-01-01"
+      }
+    },
+    "registration": {
+      "platform": "miram",
+      "origin": "https://tallersccgramenet.miram.cloud",
+      "centreCode": 10043,
+      "activityType": "AC",
+      "verifiedAt": "2027-01-01",
+      "robotsTxt": "absent",
+      "venues": ["Centre Civic Riu"]
+    }
+  },
+  {
+    "id": "cc-singuerlin-santa-coloma",
+    "slug": "centre-civic-singuerlin-santa-coloma",
+    "name": "Centre Cívic Singuerlín",
+    "officialUrl": "https://tallersccgramenet.miram.cloud/MiramModular/buscador/buscador.jsp",
+    "address": "Avinguda Catalunya, 41, 08924 Santa Coloma de Gramenet",
+    "country": "ES",
+    "city": "Santa Coloma de Gramenet",
+    "cityId": "santa-coloma-de-gramenet",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "93 391 71 10",
+      "email": "hola@tallersccgramenet.com",
+      "detailsSourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33218492",
+      "detailsVerifiedAt": "2027-01-01",
+      "location": {
+        "latitude": 41.458549,
+        "longitude": 2.204416,
+        "sourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33218492",
+        "verifiedAt": "2027-01-01"
+      }
+    },
+    "registration": {
+      "platform": "miram",
+      "origin": "https://tallersccgramenet.miram.cloud",
+      "centreCode": 10043,
+      "activityType": "AC",
+      "verifiedAt": "2027-01-01",
+      "robotsTxt": "absent",
+      "venues": ["Centre Civic Singuerlin"]
+    }
+  },
+  {
+    "id": "cc-llati-santa-coloma",
+    "slug": "centre-civic-llati-santa-coloma",
+    "name": "Centre Cívic Llatí",
+    "officialUrl": "https://tallersccgramenet.miram.cloud/MiramModular/buscador/buscador.jsp",
+    "address": "Carrer Beethoven, 11-13, 08923 Santa Coloma de Gramenet",
+    "country": "ES",
+    "city": "Santa Coloma de Gramenet",
+    "cityId": "santa-coloma-de-gramenet",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "93 391 75 21",
+      "email": "hola@tallersccgramenet.com",
+      "detailsSourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33218411",
+      "detailsVerifiedAt": "2027-01-01",
+      "location": {
+        "latitude": 41.452767,
+        "longitude": 2.216365,
+        "sourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33218411",
+        "verifiedAt": "2027-01-01"
+      }
+    },
+    "registration": {
+      "platform": "miram",
+      "origin": "https://tallersccgramenet.miram.cloud",
+      "centreCode": 10043,
+      "activityType": "AC",
+      "verifiedAt": "2027-01-01",
+      "robotsTxt": "absent",
+      "venues": ["Centre Civic Llati"]
+    }
+  },
+  {
+    "id": "cc-raval-santa-coloma",
+    "slug": "centre-civic-raval-santa-coloma",
+    "name": "Centre Cívic Raval",
+    "officialUrl": "https://tallersccgramenet.miram.cloud/MiramModular/buscador/buscador.jsp",
+    "address": "Carrer Monturiol, 20, 08923 Santa Coloma de Gramenet",
+    "country": "ES",
+    "city": "Santa Coloma de Gramenet",
+    "cityId": "santa-coloma-de-gramenet",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "93 462 40 68",
+      "email": "hola@tallersccgramenet.com",
+      "detailsSourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33217568",
+      "detailsVerifiedAt": "2027-01-01",
+      "location": {
+        "latitude": 41.44301,
+        "longitude": 2.211869,
+        "sourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33217568",
+        "verifiedAt": "2027-01-01"
+      }
+    },
+    "registration": {
+      "platform": "miram",
+      "origin": "https://tallersccgramenet.miram.cloud",
+      "centreCode": 10043,
+      "activityType": "AC",
+      "verifiedAt": "2027-01-01",
+      "robotsTxt": "absent",
+      "venues": ["Centre Civic Raval"]
+    }
+  },
+  {
+    "id": "casal-les-oliveres-santa-coloma",
+    "slug": "casal-les-oliveres-santa-coloma",
+    "name": "Casal Les Oliveres",
+    "officialUrl": "https://tallersccgramenet.miram.cloud/MiramModular/buscador/buscador.jsp",
+    "address": "Carrer Pep Ventura, 1-3, 08924 Santa Coloma de Gramenet",
+    "country": "ES",
+    "city": "Santa Coloma de Gramenet",
+    "cityId": "santa-coloma-de-gramenet",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "93 392 56 47",
+      "email": "hola@tallersccgramenet.com",
+      "detailsSourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33219305",
+      "detailsVerifiedAt": "2027-01-01",
+      "location": {
+        "latitude": 41.459605,
+        "longitude": 2.19639,
+        "sourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33219305",
+        "verifiedAt": "2027-01-01"
+      }
+    },
+    "registration": {
+      "platform": "miram",
+      "origin": "https://tallersccgramenet.miram.cloud",
+      "centreCode": 10043,
+      "activityType": "AC",
+      "verifiedAt": "2027-01-01",
+      "robotsTxt": "absent",
+      "venues": ["Casal Les Oliveres"]
+    }
+  }
+]

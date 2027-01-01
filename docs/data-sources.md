@@ -276,6 +276,24 @@ Researched 2027-01-01; the city's three civic centres registered in `data/centre
 - **Access.** The three hosts return 404 for `robots.txt` (the adapter rechecks before every import); `www.igualada.cat/robots.txt` disallows nothing for `User-agent: *`.
 - **Reuse.** The city's legal notice (https://www.igualada.cat/ca/avis-legal) is ambiguous: its general text forbids unauthorised reproduction except for personal use, and asks to cite the source, while the same page licenses the work "Igualada" under [CC BY 3.0 ES](https://creativecommons.org/licenses/by/3.0/es/). The maintainer decided on 2027-01-01 to rely on the licence. UrbanLabs publishes course facts only (no descriptions, images or teacher names), links each card to the registration page and credits the Ajuntament d'Igualada with the licence in the footer. The registration hosts carry no terms of their own. If the city objects, add `pausedReason` to the three records.
 
+## Santa Coloma de Gramenet — Xarxa de centres cívics i casals (municipal network)
+
+Researched 2027-01-01; seven centres registered in `data/centres/es/santa-coloma-de-gramenet.json` (Fondo, Can Mariner, Riu, Singuerlín, Llatí, Raval and Casal Les Oliveres). Adapter `miram`, unchanged: all share `tallersccgramenet.miram.cloud` (centre code 10043) and are told apart by the card's "Espai" line (`venues`), as Cotxeres-Casinet does.
+
+- **Live check.** A read-only run on 2027-01-01 returned 63 workshops (19, 7, 10, 14, 9, 2 and 2), all starting from January 2027 on and every one assigned to a centre. A centre added to the network later would be skipped until it is registered.
+- **Access.** `robots.txt` returns 404 (rechecked before every import). Each centre reads the whole listing, about 20 pages, so one import makes about 150 requests at the usual rate limit.
+- **Profiles.** Addresses, phones and coordinates come from the Generalitat's directory (`8gmd-gz7i`); five of the seven positions were compared with OpenStreetMap and agree. The directory calls Llatí and Les Oliveres "casal municipal"; the names here follow the registration site. Its email addresses are on an old domain, so the network's own address from the registration site is used.
+- **Reuse — open point.** The council's [legal notice](https://www.seu-e.cat/ca/web/santacolomadegramenet/avis-legal) generally authorises reuse, commercial or not, under Ley 37/2007 if the content is not altered, the source is cited and the last-update date is given. One excerpt also mentions a ban on use without express authorisation. It was read only as search excerpts (the page shows a bot challenge to cloud servers and `www.gramenet.cat` answers 403), and it does not mention the registration site, whose footer names a contractor, Trànsit Projectes, as technical manager. UrbanLabs publishes course facts only and credits the council. If the council objects, add `pausedReason` to the seven records.
+
+## Montcada i Reixac — Xarxa d'Equipaments (municipal network)
+
+Researched 2027-01-01; four centres registered in `data/centres/es/montcada-i-reixac.json`. Adapter `miram`: all share `centrescivicsmontcada.miram.cloud` (centre code 10025), with one activity type per centre: `CC` Can Cuiàs, `CM` Casa de la Mina, `LR` La Ribera and `A2` L'Alzina. The schema now accepts a digit in the second position of the type.
+
+- **Live check.** A read-only run on 2027-01-01 returned 49 courses (18, 21, 8 and 2), all from January 2027 on.
+- **Scope.** Casa de la Mina keeps only cards held there (`venues`): its listing also carries a writing course that takes place at La Ribera, which would otherwise show the wrong address. The music and art schools on `casavilamir.miram.cloud` are left out: the cards checked have no dates, and the art school's have no identifier.
+- **Profiles.** `www.montcada.cat` resets connections from cloud servers, so addresses, phones and emails were read as search excerpts of its facility pages and its 2019 welcome guide (La Ribera). Coordinates come from OpenStreetMap for Can Cuiàs and Casa de la Mina; La Ribera and L'Alzina have none, because only their streets were found.
+- **Reuse.** The council's [legal notice](https://www.montcada.cat/altres-continguts/avis-legal/) allows reuse if the meaning is not distorted, the source is cited and the last-update date is given (also read as a search excerpt). It does not mention the registration site, whose footer names the council itself.
+
 ## Vitoria-Gasteiz — Centros Cívicos (municipal network), paused
 
 Researched 2026-11-13; the 14 civic centres registered in `data/centres/es/vitoria-gasteiz.json` (Abetxuko, Aldabe, Arana, Ariznabarra, Arriaga, El Campillo, El Pilar, Hegoalde, Ibaiondo, Iparralde, Judimendi, Lakua, Salburua, Zabalgana). Adapter `vitoria-gasteiz-actividades`.
@@ -473,7 +491,8 @@ https://ajuntament.barcelona.cat/casalsdebarri/ca
 ### New city candidates — reviewed 2027-01-01
 
 - **Palma (casals de barri):** nine Miram hosts (`escorxador`, `catalinajonquet`, `songotleu`, `campserralta`, `jordihostalot`, `peregarau`, `santagusti`, `soncladera`, `canavessardina`, all `.miram.cloud`). The adapter read the first two unchanged: 122 courses starting in January 2027. The centres' site (`casalsdebarri.cat`) links its "Avís legal" to a cookies page and `www.palma.es` resets connections from the cloud, so the reuse terms are unknown. Ask the city before registering them.
-- **Sant Just Desvern:** `xecsantjust.miram.cloud` (centre code 9901), 27 upcoming workshops read unchanged. Terms not reviewed. Santa Coloma de Gramenet also uses Miram (`tallersccgramenet.miram.cloud`); not tested.
+- **Sant Just Desvern:** `xecsantjust.miram.cloud` (centre code 9901), 27 upcoming workshops read unchanged. Its [legal notice](https://www.xecsantjust.cat/avis-legal/) grants no licence to reuse content, so it needs permission.
+- **Estepona:** its [municipal agenda](https://www.estepona.es/datos-abiertos/agenda-eventos) is CC BY 4.0 JSON, but none of its 10 current entries on 2027-01-01 was identifiable as a workshop.
 - **Sevilla:** about 1,794 workshops a year, published as one PDF per district. The [legal notice](https://www.sevilla.org/aviso-legal) forbids reproduction without authorisation.
 - **A Coruña:** the civic-centre programme is a PDF per centre. The [legal notice](https://www.coruna.gal/web/es/aviso-legal) cites Ley 37/2007's reuse conditions but also forbids reproducing the portal's contents.
 - **Burgos:** `www.aytoburgos.es` resets connections from the cloud; not reviewed.

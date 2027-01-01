@@ -306,6 +306,17 @@ async function setup() {
       'miram-centre-civic-de-fatima-igualada',
       'miram-centre-civic-nord-igualada',
       'miram-espai-civic-centre-igualada',
+      'miram-centre-civic-can-cuias-montcada',
+      'miram-casa-de-la-mina-montcada',
+      'miram-centre-civic-la-ribera-montcada',
+      'miram-centre-civic-l-alzina-montcada',
+      'miram-centre-civic-fondo-santa-coloma',
+      'miram-centre-civic-can-mariner-santa-coloma',
+      'miram-centre-civic-riu-santa-coloma',
+      'miram-centre-civic-singuerlin-santa-coloma',
+      'miram-centre-civic-llati-santa-coloma',
+      'miram-centre-civic-raval-santa-coloma',
+      'miram-casal-les-oliveres-santa-coloma',
     ].entries()) {
       const source = getSource(id);
       await runIngestion(

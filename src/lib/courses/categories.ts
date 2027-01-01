@@ -70,11 +70,11 @@ const titleTopicRules: readonly (readonly [Topic, RegExp])[] = [
   ],
   [
     'benestar',
-    /mindfulness|\bmental|medita|\bment\b|respira|psicolog|sensibilitat|qui soc|terapi|dolor cronic|memoria|activa.?ment|cervell|relaxaci|estres|emocio|autoajuda|creixement|risoterap|autoestima|ansietat|assertiv|menopausa|bienestar|relajaci|masaje|massatge|shiatsu|reflexolog|neurobic|estimulacio (cognitiva|sensorial)|tecnicas terapeuticas|nutrici|dietetic|educacion para la salud|farmaciola/,
+    /mindfulness|\bmental|medita|\bment\b|respira|psicolog|sensibilitat|qui soc|terapi|dolor cronic|memoria|activa.?ment|cervell|relaxaci|estres|emocio|autoajuda|coneixer.te|creixement|risoterap|autoestima|ansietat|assertiv|menopausa|bienestar|relajaci|masaje|massatge|shiatsu|reflexolog|neurobic|estimulacio (cognitiva|sensorial)|tecnicas terapeuticas|nutrici|dietetic|educacion para la salud|farmaciola/,
   ],
   [
     'tecnologia',
-    /informatic|ordinador|telefon|fulls de calcul|touchdesigner|inventor|sonoritz|il.lumin|mobil|smartphone|tablet|tauletes|internet|digital|\bia\b|intel.ligencia artificial|chatgpt|windows|arduino|\b3d\b|robot|programaci|\bapps?\b|maker|ofimatica|(nuevas|noves) tecnologi|taller tecnologic|dispositivos moviles|aplicaciones moviles|inteligencia artificial|ciberse|ciberaula|privacitat en linia|trabajar en la nube|wordpress|gmail|coders|beebot|\bstea?m\b/,
+    /informatic|ordinador|telefon|fulls de calcul|touchdesigner|inventor|sonoritz|il.lumin|mobil(?!itat)|smartphone|tablet|tauletes|internet|digital|\bia\b|intel.ligencia artificial|chatgpt|windows|arduino|\b3d\b|robot|programaci|\bapps?\b|maker|ofimatica|(nuevas|noves) tecnologi|taller tecnologic|dispositivos moviles|aplicaciones moviles|inteligencia artificial|ciberse|ciberaula|privacitat en linia|trabajar en la nube|wordpress|gmail|coders|beebot|\bstea?m\b/,
   ],
   [
     'arts-i-manualitats',

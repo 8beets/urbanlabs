@@ -18,6 +18,8 @@ import esVallesOccidental from '../../../data/centres/es/valles-occidental.json'
 import esVallesOriental from '../../../data/centres/es/valles-oriental.json' with { type: 'json' };
 import esGirona from '../../../data/centres/es/girona.json' with { type: 'json' };
 import esIgualada from '../../../data/centres/es/igualada.json' with { type: 'json' };
+import esMontcada from '../../../data/centres/es/montcada-i-reixac.json' with { type: 'json' };
+import esSantaColoma from '../../../data/centres/es/santa-coloma-de-gramenet.json' with { type: 'json' };
 import esElPrat from '../../../data/centres/es/el-prat-de-llobregat.json' with { type: 'json' };
 import esMadrid from '../../../data/centres/es/madrid.json' with { type: 'json' };
 import esMalaga from '../../../data/centres/es/malaga.json' with { type: 'json' };
@@ -48,9 +50,11 @@ export const centreFiles: Record<string, unknown[]> = {
   'es/malaga': esMalaga,
   'es/maresme': esMaresme,
   'es/moianes': esMoianes,
+  'es/montcada-i-reixac': esMontcada,
   'es/osona': esOsona,
   'es/reus': esReus,
   'es/sabadell': esSabadell,
+  'es/santa-coloma-de-gramenet': esSantaColoma,
   'es/tarragona': esTarragona,
   'es/valles-occidental': esVallesOccidental,
   'es/valles-oriental': esVallesOriental,

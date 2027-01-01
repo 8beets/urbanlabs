@@ -83,6 +83,15 @@ for (const locale of ['es', 'ca'] as const) {
             source.institution.name,
           );
           const map = page.locator('.centre-map [data-centre-map]');
+          if (!profile.location) {
+            // No verified position: an address search link instead of a marker.
+            await expect(map).toHaveCount(0);
+            await expect(page.locator('.centre-map > a')).toHaveAttribute(
+              'href',
+              /openstreetmap\.org\/search\?/,
+            );
+            continue;
+          }
           await map.scrollIntoViewIfNeeded();
           await expect(map).toHaveAttribute('data-map-ready', 'true');
           await expect(map.locator('.centre-map-marker')).toHaveCount(1);
@@ -92,8 +101,8 @@ for (const locale of ['es', 'ca'] as const) {
               id: source.institution.id,
               slug: profile.slug,
               name: source.institution.name,
-              latitude: profile.location!.latitude,
-              longitude: profile.location!.longitude,
+              latitude: profile.location.latitude,
+              longitude: profile.location.longitude,
             },
           ]);
           await expect(map.getByRole('region')).toHaveAttribute(

@@ -96,6 +96,38 @@
       }
     },
     {
+      "id": "montcada-i-reixac",
+      "country": "ES",
+      "region": "catalunya",
+      "names": {
+        "es": "Montcada i Reixac",
+        "ca": "Montcada i Reixac"
+      },
+      "dataCredit": {
+        "url": "https://www.montcada.cat/altres-continguts/avis-legal/",
+        "names": {
+          "es": "Ayuntamiento de Montcada i Reixac",
+          "ca": "Ajuntament de Montcada i Reixac"
+        }
+      }
+    },
+    {
+      "id": "santa-coloma-de-gramenet",
+      "country": "ES",
+      "region": "catalunya",
+      "names": {
+        "es": "Santa Coloma de Gramenet",
+        "ca": "Santa Coloma de Gramenet"
+      },
+      "dataCredit": {
+        "url": "https://www.seu-e.cat/ca/web/santacolomadegramenet/avis-legal",
+        "names": {
+          "es": "Ayuntamiento de Santa Coloma de Gramenet",
+          "ca": "Ajuntament de Santa Coloma de Gramenet"
+        }
+      }
+    },
+    {
       "id": "tarragona",
       "country": "ES",
       "region": "catalunya",
