@@ -220,7 +220,9 @@ describe('Barcelona agenda adapter', () => {
 
   it('fails when the copy has not been refreshed for over a month', async () => {
     const { adapter } = run(new Date('2027-01-15T10:00:00Z'));
-    await expect(adapter.fetchRecords(sagrera)).rejects.toThrow('regenerate');
+    await expect(adapter.fetchRecords(sagrera)).rejects.toThrow(
+      'urban-open-courses-sync',
+    );
   });
 });
 
