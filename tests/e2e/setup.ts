@@ -303,6 +303,9 @@ async function setup() {
       'miram-josep-maria-trias-i-peitx',
       'miram-la-cadena',
       'miram-can-verdaguer',
+      'miram-centre-civic-de-fatima-igualada',
+      'miram-centre-civic-nord-igualada',
+      'miram-espai-civic-centre-igualada',
     ].entries()) {
       const source = getSource(id);
       await runIngestion(

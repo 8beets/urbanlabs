@@ -80,6 +80,22 @@
       }
     },
     {
+      "id": "igualada",
+      "country": "ES",
+      "region": "catalunya",
+      "names": {
+        "es": "Igualada",
+        "ca": "Igualada"
+      },
+      "dataCredit": {
+        "url": "https://www.igualada.cat/ca/avis-legal",
+        "names": {
+          "es": "Ayuntamiento de Igualada (CC BY 3.0 ES)",
+          "ca": "Ajuntament d'Igualada (CC BY 3.0 ES)"
+        }
+      }
+    },
+    {
       "id": "tarragona",
       "country": "ES",
       "region": "catalunya",

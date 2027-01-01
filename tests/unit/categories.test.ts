@@ -29,6 +29,13 @@ describe('course topics', () => {
     ['Cuina', 'Sabors de tardor', 'cuina'],
     ['DANSA', 'MOVIMENT, EXPRESSIÓ I PERCEPCIÓ', 'dansa'],
     ['SALUT I BENESTAR', "POSA'T + A", 'activitat-fisica'],
+    // Igualada's civic centres.
+    ['AULA DE NOVES TECNOLOGIES', 'Manteniment del núvol', 'tecnologia'],
+    ['ENTRE FOGONS', 'Tortell de Reis', 'cuina'],
+    ['MÚSICA I BALLS', 'Batxata tradicional i merengue', 'dansa'],
+    ['MÚSICA I BALL', 'Tast de lindy-hop', 'dansa'],
+    ['MÚSICA I BALLS', 'Guitarra (Avançat)', 'musica'],
+    ['FORMACIÓ', 'Filosofes: la veu femenina florint', 'humanitats-i-ciencia'],
     ['Art i pensament', 'Els estils cinematogràfics', 'humanitats-i-ciencia'],
   ])('maps the reviewed category %s', (category, title, topic) => {
     expect(courseTopic({ category, title })).toBe(topic);

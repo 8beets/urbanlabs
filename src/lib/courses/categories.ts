@@ -50,7 +50,7 @@ const titleTopicRules: readonly (readonly [Topic, RegExp])[] = [
   ],
   [
     'musica',
-    /music|\bcanta?r?\b|cante|\bcor\b|coral|guitarr|ukelele|piano|percussi|caixo|cajon|\bdj i\b|dj set|harmonica|palmes|combo|orquestra|vocal|\bveus?\b|\bband\b|\bcanto\b|violin|clarinete|\bsaxo|teclado|\bopera\b|batucada|castanyoles|\bgong\b|basket beat|\binstruments\b|experimentacio sonora|rondalla|(?<!sonoritzar un )\bconcert|pau casals/,
+    /music|\bcanta?r?\b|cante|\bcor\b|coral|guitarr|ukelele|piano|percussi|caixo|cajon|\bdj i\b|dj set|harmonica|palmes|combo|orquestra|vocal|\bveus?\b(?! femenin)|\bband\b|\bcanto\b|violin|clarinete|\bsaxo|teclado|\bopera\b|batucada|castanyoles|\bgong\b|basket beat|\binstruments\b|experimentacio sonora|rondalla|(?<!sonoritzar un )\bconcert|pau casals/,
   ],
   [
     'dansa',

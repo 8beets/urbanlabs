@@ -31,7 +31,8 @@
       "Dibuix, pintura i escultura",
       "Disseny",
       "ARTS I ARTESANIES",
-      "EXPRESSIO PLASTICA"
+      "EXPRESSIO PLASTICA",
+      "MANUALITATS I ARTESANIA"
     ],
     "fotografia-i-audiovisual": [
       "Creació Visual",
@@ -76,7 +77,9 @@
       "BALLS I DANCES",
       "BALLS DE SALÓ O BALLS TRADICIONALS",
       "FARINERA DANSA",
-      "Ball de la Gent Gran."
+      "Ball de la Gent Gran.",
+      "MÚSICA I BALL",
+      "MÚSICA I BALLS"
     ],
     "teatre": [
       "TEATRE",
@@ -107,7 +110,8 @@
       "Deporte",
       "Activitats físiques - anuals",
       "Esports activitats aquàtiques",
-      "Esports activitats físiques"
+      "Esports activitats físiques",
+      "POSA'T EN FORMA"
     ],
     "benestar": [
       "Creixement personal",
@@ -125,7 +129,8 @@
       "Cuina sostenible",
       "Puntuals de cuina",
       "A taula! Tallers de cuina",
-      "Vins i altres begudes"
+      "Vins i altres begudes",
+      "ENTRE FOGONS"
     ],
     "idiomes": ["IDIOMES", "LLENGÜES", "4- LLENGÜES", "Idiomas", "Llengua"],
     "humanitats-i-ciencia": [
@@ -174,7 +179,8 @@
       "Informàtica, internet i noves tecnologies",
       "ESPAI D'INFORMÀTICA",
       "INFORM. I COMUNIC.",
-      "Tecnològics"
+      "Tecnològics",
+      "AULA DE NOVES TECNOLOGIES"
     ],
     "natura": [
       "Medi ambient",
@@ -330,7 +336,10 @@
     "Niños,Familias",
     "Familias",
     "Mayores",
-    "Mujeres"
+    "Mujeres",
+    "EMBARÀS I PETITA INFÀNCIA",
+    "FORMACIÓ",
+    "OBERT A L'ESTIU"
   ],
   "audiences": {
     "families": [
@@ -357,7 +366,8 @@
       "Fabularum Locus",
       "Tallers Infantils i familiars",
       "Niños,Familias",
-      "Familias"
+      "Familias",
+      "EMBARÀS I PETITA INFÀNCIA"
     ],
     "infants-i-joves": [
       "Infants",
@@ -399,6 +409,8 @@
   "refinements": {
     "MÚSICA": ["dansa"],
     "Deporte": ["dansa"],
-    "Desarrollo personal": ["activitat-fisica"]
+    "Desarrollo personal": ["activitat-fisica"],
+    "MÚSICA I BALL": ["musica"],
+    "MÚSICA I BALLS": ["musica"]
   }
 }

@@ -264,6 +264,18 @@ Researched 2026-11-12 (issue #111); 8 civic centres registered in `data/centres/
 - **Access.** `seu.girona.cat` has no robots.txt (404); the adapter honours one if it appears. A refresh reads the offer index and listing (~1 MB) once per centre and one small fragment per course, about 670 fragments a day at one request per second.
 - **Reuse.** The legal notice (https://web.girona.cat/avislegal) says "Podeu reutilitzar els continguts que apareixen en aquest web sempre que respecteu els límits permesos a la corresponent llicència Creative Commons", without naming the licence. UrbanLabs publishes course facts only (no descriptions or teacher names), links each card to the official page and credits the Ajuntament de Girona in the footer. The centres are active.
 
+## Igualada — Equipaments cívics (municipal network)
+
+Researched 2027-01-01; the city's three civic centres registered in `data/centres/es/igualada.json` (Centre Cívic de Fàtima, Centre Cívic Nord, Espai Cívic Centre). Adapter `miram`, unchanged: each centre has its own `*.miram.cloud` host with the standard markup.
+
+- **Live check.** A read-only run on 2027-01-01 returned 167 activities (47, 51 and 69), all with dates and a price; 114 had not ended. The season runs October–February, February–June and July.
+- **Scope.** Outings (`SORTIDES`), talks (`XERRADES`), meeting groups (`GRUPS DE TROBADA` and one filed under crafts) and a board-game championship are excluded, which leaves 157 activities, 111 of them not ended. Homework support for children stays, as in other centres.
+- **Categories.** Reviewed in `data/categories.json`. `MÚSICA I BALL(S)` is mostly dance, so it maps to dance with music titles refined.
+- **Section.** Igualada has its own city section, because a section has one data credit. Its Biblioteca Central stays in the Anoia section, which credits the Diputació ([ADR 0014](adr/0014-area-sections.md)), so its workshops are not listed under Igualada.
+- **Profiles.** Address, phone and email come from the centres' pages on `igualada.cat`; Centre Cívic Nord has no page there, so its official URL is its registration site and its details come from the Generalitat's directory of facilities (`8gmd-gz7i` on analisi.transparenciacatalunya.cat), which also gives all coordinates. For Fàtima that directory's latitude/longitude and UTM fields disagree by about 1.5 km: the stored point is converted from the UTM pair (EPSG:25831), which matches the centre's position on OpenStreetMap. The same conversion reproduces Nord's published latitude/longitude exactly.
+- **Access.** The three hosts return 404 for `robots.txt` (the adapter rechecks before every import); `www.igualada.cat/robots.txt` disallows nothing for `User-agent: *`.
+- **Reuse.** The city's legal notice (https://www.igualada.cat/ca/avis-legal) is ambiguous: its general text forbids unauthorised reproduction except for personal use, and asks to cite the source, while the same page licenses the work "Igualada" under [CC BY 3.0 ES](https://creativecommons.org/licenses/by/3.0/es/). The maintainer decided on 2027-01-01 to rely on the licence. UrbanLabs publishes course facts only (no descriptions, images or teacher names), links each card to the registration page and credits the Ajuntament d'Igualada with the licence in the footer. The registration hosts carry no terms of their own. If the city objects, add `pausedReason` to the three records.
+
 ## Vitoria-Gasteiz — Centros Cívicos (municipal network), paused
 
 Researched 2026-11-13; the 14 civic centres registered in `data/centres/es/vitoria-gasteiz.json` (Abetxuko, Aldabe, Arana, Ariznabarra, Arriaga, El Campillo, El Pilar, Hegoalde, Ibaiondo, Iparralde, Judimendi, Lakua, Salburua, Zabalgana). Adapter `vitoria-gasteiz-actividades`.
@@ -457,6 +469,16 @@ https://ajuntament.barcelona.cat/casalsdebarri/ca
 - **Tarragona, Reus, Alicante and Vitoria-Gasteiz:** the legal notices still carry the restrictions that led to the pauses, so these cities still need written permission.
 - **Sabadell:** not re-checked. `web.sabadell.cat` reset every connection from the cloud environment.
 - **Generalitat de Catalunya, "Agenda cultural de Catalunya (per localitzacions)"** (`rhpv-yr4f` on analisi.transparenciacatalunya.cat, open API): not a substitute. It lists theatre, concerts and exhibitions; the current entries for Tarragona, Reus and Sabadell include no courses or workshops.
+
+### New city candidates — reviewed 2027-01-01
+
+- **Palma (casals de barri):** nine Miram hosts (`escorxador`, `catalinajonquet`, `songotleu`, `campserralta`, `jordihostalot`, `peregarau`, `santagusti`, `soncladera`, `canavessardina`, all `.miram.cloud`). The adapter read the first two unchanged: 122 courses starting in January 2027. The centres' site (`casalsdebarri.cat`) links its "Avís legal" to a cookies page and `www.palma.es` resets connections from the cloud, so the reuse terms are unknown. Ask the city before registering them.
+- **Sant Just Desvern:** `xecsantjust.miram.cloud` (centre code 9901), 27 upcoming workshops read unchanged. Terms not reviewed. Santa Coloma de Gramenet also uses Miram (`tallersccgramenet.miram.cloud`); not tested.
+- **Sevilla:** about 1,794 workshops a year, published as one PDF per district. The [legal notice](https://www.sevilla.org/aviso-legal) forbids reproduction without authorisation.
+- **A Coruña:** the civic-centre programme is a PDF per centre. The [legal notice](https://www.coruna.gal/web/es/aviso-legal) cites Ley 37/2007's reuse conditions but also forbids reproducing the portal's contents.
+- **Burgos:** `www.aytoburgos.es` resets connections from the cloud; not reviewed.
+- **Rivas Vaciamadrid:** separate registration forms and leaflets, no course catalogue.
+- **Euskadi cultural agenda:** CC BY 4.0 confirmed on its [catalogue page](https://opendata.euskadi.eus/catalogo/-/kulturklik-agenda-cultural/), but only 51 type 11 entries had not ended, many of them talks or single events.
 
 ### Other cities — reviewed 2026-11-13
 
