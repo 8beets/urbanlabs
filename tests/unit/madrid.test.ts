@@ -10,12 +10,14 @@ import {
   madridSchedule,
   parseCsv,
 } from '../../src/lib/ingestion/adapters/madrid-datos-cursos';
+import { MADRID_AGENDA_MIRROR_PATH } from '../../src/lib/ingestion/adapters/madrid-datos-agenda';
 import { courseRecordSchema } from '../../src/lib/ingestion/validation/record';
 import { centres } from '../../src/lib/centres/registry';
 import { toSourceConfig } from '../../src/lib/centres/schema';
 import { sources } from '../../src/lib/sources';
 
 const csv = readFixture('madrid-talleres.csv');
+const agenda = readFixture('madrid-agenda.json');
 const rows = madridRows(csv);
 const source = (slug: string) =>
   toSourceConfig(centres.find((c) => c.id === `cc-mad-${slug}`)!);
@@ -100,12 +102,11 @@ describe('Madrid adapter', () => {
   afterEach(() => vi.useRealTimers());
 
   const run = () => {
-    const { options, requests } = fakeSource((url) =>
-      url.origin === 'https://raw.githubusercontent.com' &&
-      url.pathname === MADRID_MIRROR_PATH
-        ? csv
-        : null,
-    );
+    const { options, requests } = fakeSource((url) => {
+      if (url.origin !== 'https://raw.githubusercontent.com') return null;
+      if (url.pathname === MADRID_MIRROR_PATH) return csv;
+      return url.pathname === MADRID_AGENDA_MIRROR_PATH ? agenda : null;
+    });
     return { adapter: createMadridAdapter(options), requests };
   };
 
@@ -124,10 +125,21 @@ describe('Madrid adapter', () => {
         source('centro-dotacional-integrado-arganzuela-angel-del-rio'),
       ),
     ).toHaveLength(2);
-    // Only the nightly copy is read, never datos.madrid.es.
+    // Only the nightly copies are read, never datos.madrid.es.
     expect(new Set(requests.map(pathOf))).toEqual(
-      new Set([MADRID_MIRROR_PATH]),
+      new Set([MADRID_MIRROR_PATH, MADRID_AGENDA_MIRROR_PATH]),
     );
+  });
+
+  it("adds the agenda's workshops at the centre", async () => {
+    const { adapter } = run();
+    // The fixture's Gerardo Diego library workshop, as if held at this centre.
+    const records = await adapter.fetchRecords({ ...clara, centreCode: 1748 });
+    expect(records).toHaveLength(7);
+    expect(records.at(-1)).toMatchObject({
+      externalId: '50458190',
+      startDate: '2026-10-13',
+    });
   });
 
   it('fails instead of serving an old snapshot', async () => {

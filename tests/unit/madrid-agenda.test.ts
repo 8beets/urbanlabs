@@ -10,7 +10,7 @@ import {
   madridAgendaRecord,
   madridAgendaSchedule,
   madridEvents,
-  madridLibraryRecords,
+  madridVenueRecords,
 } from '../../src/lib/ingestion/adapters/madrid-datos-agenda';
 import { courseRecordSchema } from '../../src/lib/ingestion/validation/record';
 import { centres } from '../../src/lib/centres/registry';
@@ -25,17 +25,18 @@ const library = (name: string) =>
   toSourceConfig(centres.find((c) => c.id === `bib-mad-${name}`)!);
 
 describe('Madrid municipal agenda dataset', () => {
-  it('publishes the 36 municipal libraries', () => {
-    const libraries = sources.filter(
-      (s) => s.platform === 'madrid-datos-agenda',
-    );
-    expect(libraries).toHaveLength(36);
-    expect(new Set(libraries.map((s) => s.centreCode)).size).toBe(36);
-    expect(libraries.every((s) => s.mayBeEmpty)).toBe(true);
+  it('publishes 36 libraries and 8 other venues, each facility once', () => {
+    const venues = sources.filter((s) => s.platform === 'madrid-datos-agenda');
+    expect(venues).toHaveLength(44);
+    expect(venues.every((s) => s.mayBeEmpty)).toBe(true);
+    // The cultural centres read the agenda too, so no event is imported twice.
+    const all = sources.filter((s) => s.platform.startsWith('madrid-datos'));
+    expect(all.every((s) => s.centreCode)).toBe(true);
+    expect(new Set(all.map((s) => s.centreCode)).size).toBe(all.length);
   });
 
   it('keeps the workshops of one library', () => {
-    const [record, ...rest] = madridLibraryRecords(
+    const [record, ...rest] = madridVenueRecords(
       events,
       library('gerardo-diego'),
     );
@@ -57,7 +58,20 @@ describe('Madrid municipal agenda dataset', () => {
       courseLanguage: null,
     });
     // Its only event in the fixture is a reading club, not a workshop.
-    expect(madridLibraryRecords(events, library('miguel-delibes'))).toEqual([]);
+    expect(madridVenueRecords(events, library('miguel-delibes'))).toEqual([]);
+  });
+
+  it('leaves out play sessions and excluded events', () => {
+    const source = library('gerardo-diego');
+    const base = event('50458190');
+    const titles = (title: string) =>
+      madridVenueRecords([{ ...base, title }], source).map((r) => r.title);
+    expect(titles('Ludotecas')).toEqual([]);
+    expect(titles('Ludeteca')).toEqual([]);
+    expect(titles('Taller de ludotecarios')).toHaveLength(1);
+    expect(
+      madridVenueRecords([base], { ...source, excludedExternalIds: [base.id] }),
+    ).toEqual([]);
   });
 
   it('leaves out events without a facility', () => {
@@ -91,6 +105,23 @@ describe('Madrid municipal agenda dataset', () => {
     );
   });
 
+  it('lists only the excluded days that fall on a session', () => {
+    // A Tuesday activity from 2026-10-13 to 2027-06-08: a Wednesday, a Tuesday before
+    // it starts and a Tuesday in between.
+    expect(
+      madridAgendaSchedule({
+        ...event('50458190'),
+        'excluded-days': '14/10/2026;6/10/2026;20/10/2026',
+      }),
+    ).toBe('Martes, 18:00 (excepto 20/10/2026)');
+    expect(
+      madridAgendaSchedule({
+        ...event('50458190'),
+        'excluded-days': '14/10/2026',
+      }),
+    ).toBe('Martes, 18:00');
+  });
+
   it('keeps an unknown price unknown', () => {
     const base = event('50458190');
     expect(madridAgendaPriceCents(base)).toBe(0);
@@ -99,6 +130,9 @@ describe('Madrid municipal agenda dataset', () => {
     expect(madridAgendaPriceCents({ ...base, free: 0, price: '2 euros' })).toBe(
       200,
     );
+    expect(
+      madridAgendaPriceCents({ ...base, free: 0, price: 'Gratuito' }),
+    ).toBe(0);
     expect(
       madridAgendaPriceCents({ ...base, free: 0, price: 'Desde 5 euros' }),
     ).toBeNull();

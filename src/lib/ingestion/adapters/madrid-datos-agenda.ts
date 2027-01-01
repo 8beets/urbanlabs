@@ -1,4 +1,4 @@
-import { differenceInCalendarDays, parseISO } from 'date-fns';
+import { differenceInCalendarDays, getISODay, parseISO } from 'date-fns';
 import { z } from 'zod';
 import { createSnapshotCache } from '../shared-snapshot';
 import { createSourceFetcher, type FetchOptions } from '../http';
@@ -7,7 +7,6 @@ import { cleanText, dmyDate, euroCents } from '../normalization/values';
 import { hasCancellationNotice } from '../normalization/cancellation';
 import { MIRROR_ORIGIN } from './barcelona-agenda';
 import { isIsoDate, weekdayNames } from '../../time/dates';
-import { MAX_SNAPSHOT_AGE_DAYS } from './madrid-datos-cursos';
 import type { CourseRecord, SourceAdapter, SourceConfig } from '../types';
 
 // Madrid publishes its municipal agenda for the next 100 days as one open dataset
@@ -15,12 +14,16 @@ import type { CourseRecord, SourceAdapter, SourceConfig } from '../types';
 // urban-open-courses-sync repository downloads it every night from our own runner and
 // commits its "CursosTalleres" events, without descriptions, to urban-open-courses-data
 // (why, and the portal's authorisation: see madrid-datos-cursos.ts). The copy is read
-// once per process and shared by the libraries' sources, each keeping the events whose
-// facility number is its `centreCode`.
-// District cultural centres are left out: madrid-datos-cursos covers their courses.
+// once per process and shared by the sources of the libraries, museums and other venues,
+// each keeping the events whose facility number is its `centreCode`. The district
+// cultural centres' one-off workshops come from here too, through madrid-datos-cursos.
 
 export const MADRID_AGENDA_MIRROR_PATH =
   '/8beets/urban-open-courses-data/main/es/comunidad-de-madrid/madrid/agenda-cursos-talleres.json';
+// The portal publishes both Madrid files every day and the copies are refreshed every
+// night. A few missed nights are harmless; older data fails, so the freshness report
+// flags it.
+export const MAX_SNAPSHOT_AGE_DAYS = 7;
 const COURSE_TYPE = /\/actividades\/CursosTalleres(?:\/|$)/u;
 
 const DAY_CODES = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'] as const;
@@ -82,6 +85,8 @@ export function facilityId(event: MadridEvent): number | null {
  * "Jueves, 17:30 (excepto 21/1/2027 y 4/2/2027)". The source marks all seven days when
  * nobody chose one ("Lunes de encuentro"), so that is not a schedule, and an exclusion
  * that is not a date leaves the pattern uncertain: only the time is kept in both cases.
+ * Some events exclude every day without a session, so only the excluded days that the
+ * pattern would otherwise include are listed.
  */
 export function madridAgendaSchedule(event: MadridEvent): string | null {
   const time = /^\d{1,2}:\d{2}$/u.test(event.time) ? event.time : null;
@@ -98,13 +103,21 @@ export function madridAgendaSchedule(event: MadridEvent): string | null {
   const days = dayList.format(
     DAY_CODES.flatMap((code, i) => (codes.includes(code) ? DAY_NAMES[i]! : [])),
   );
+  const start = eventDate(event.dtstart);
+  const end = eventDate(event.dtend);
+  const skipped = excluded.filter((day) => {
+    const date = dmyDate(day)!;
+    return (
+      codes.includes(DAY_CODES[getISODay(parseISO(date)) - 1]!) &&
+      (!start || date >= start) &&
+      (!end || date <= end)
+    );
+  });
   const text = [
     days[0]!.toUpperCase() + days.slice(1),
     ...(time ? [time] : []),
   ].join(', ');
-  return excluded.length
-    ? `${text} (excepto ${dayList.format(excluded)})`
-    : text;
+  return skipped.length ? `${text} (excepto ${dayList.format(skipped)})` : text;
 }
 
 /** Free only when the source says so; otherwise a single exact amount ("2 euros"). */
@@ -112,7 +125,7 @@ export function madridAgendaPriceCents(event: MadridEvent): number | null {
   const price = cleanText(event.price);
   const amount = /^(\d+(?:[.,]\d{1,2})?) euros?$/iu.exec(price)?.[1];
   if (amount) return euroCents(amount);
-  return event.free === 1 ? 0 : null;
+  return event.free === 1 || /^gratuito$/iu.test(price) ? 0 : null;
 }
 
 export function madridAgendaRecord(event: MadridEvent): CourseRecord {
@@ -145,18 +158,23 @@ export function madridAgendaRecord(event: MadridEvent): CourseRecord {
   };
 }
 
-/** The workshops and courses of one library, by its facility number. */
-export function madridLibraryRecords(
+// Open play sessions for children, not workshops ("Ludotecas", and once "Ludeteca").
+const PLAY_SESSION = /\blud[oe]tecas?\b/iu;
+
+/** The workshops and courses of one venue, by its facility number. */
+export function madridVenueRecords(
   events: MadridEvent[],
   source: SourceConfig,
 ): CourseRecord[] {
   if (!source.centreCode)
-    throw new Error('Madrid library has no facility number');
+    throw new Error('Madrid venue has no facility number');
   return events
     .filter(
       (event) =>
         COURSE_TYPE.test(event['@type'] ?? '') &&
-        facilityId(event) === source.centreCode,
+        facilityId(event) === source.centreCode &&
+        !PLAY_SESSION.test(event.title) &&
+        !source.excludedExternalIds?.includes(event.id),
     )
     .map(madridAgendaRecord);
 }
@@ -188,16 +206,23 @@ async function readAgenda(
 
 const sharedAgenda = createSnapshotCache<MadridEvent[]>();
 
+/** The agenda's workshops at one venue; every Madrid source shares the same read. */
+export async function readVenueWorkshops(
+  source: SourceConfig,
+  options: FetchOptions,
+  now: () => Date = () => new Date(),
+): Promise<CourseRecord[]> {
+  const events = await sharedAgenda(options, () => readAgenda(options, now()));
+  return madridVenueRecords(events, source);
+}
+
 export function createMadridAgendaAdapter(
   options: FetchOptions = {},
   now: () => Date = () => new Date(),
 ): SourceAdapter {
   return {
     async fetchRecords(source: SourceConfig) {
-      const events = await sharedAgenda(options, () =>
-        readAgenda(options, now()),
-      );
-      const records = madridLibraryRecords(events, source);
+      const records = await readVenueWorkshops(source, options, now);
       if (!records.length && !source.mayBeEmpty)
         throw new Error('No course records fetched');
       return records;
