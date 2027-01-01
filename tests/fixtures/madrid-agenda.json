@@ -1,4 +1,7 @@
 {
+  "dataset": "206974-0-agenda-eventos-culturales-100",
+  "last_modified": "2026-12-27T19:42:23.956887",
+  "downloaded_at": "2026-12-28T10:00:00Z",
   "@graph": [
     {
       "@id": "https://datos.madrid.es/egob/catalogo/tipo/evento/50439694-encuentros-conversar-frances.json",

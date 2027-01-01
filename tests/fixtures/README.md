@@ -107,7 +107,7 @@ It keeps the category heading, selector and two cards serialized with Cheerio: c
 
 `miram-can-baste-empty-category.html` is Can Basté's "Tallers Culturals (ALTRES)" category page (`f=14`) as served on 2026-11-29 (scripts and styles removed, the centre's two email addresses blanked), when the centre's listing linked it but it had no activity cards. It failed scheduled ingestion #60 as an empty listing; `tests/unit/miram.test.ts` uses it to check that an empty category page is skipped while an empty centre listing still fails.
 
-`madrid-agenda.json` contains seven real events from Madrid's 100-day agenda (CC BY 4.0, "Origen de los datos: Ayuntamiento de Madrid"), downloaded on 2026-12-28, without descriptions, addresses or organisers; `madrid-agenda-package.json` is the dataset record's resource list:
+`madrid-agenda.json` contains seven real events from Madrid's 100-day agenda (CC BY 4.0, "Origen de los datos: Ayuntamiento de Madrid"), downloaded on 2026-12-28, without descriptions, addresses or organisers. `dataset`, `last_modified` and `downloaded_at` were added on 2027-01-01 to match the nightly copy the adapter reads:
 
 https://datos.madrid.es/dataset/206974-0-agenda-eventos-culturales-100
 

@@ -475,6 +475,7 @@ async function setup() {
           new URL('../fixtures/madrid-agenda.json', import.meta.url),
           'utf8',
         ),
+        new Date('2026-12-28T10:00:00Z'),
       )[0]!,
     );
     for (const source of sources.filter(

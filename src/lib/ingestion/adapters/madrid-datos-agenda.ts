@@ -5,27 +5,23 @@ import { createSourceFetcher, type FetchOptions } from '../http';
 import { plainText } from '../normalization/html';
 import { cleanText, dmyDate, euroCents } from '../normalization/values';
 import { hasCancellationNotice } from '../normalization/cancellation';
-import { MADRID_ORIGIN } from '../../centres/schema';
+import { MIRROR_ORIGIN } from './barcelona-agenda';
 import { isIsoDate, weekdayNames } from '../../time/dates';
-import { MAX_SNAPSHOT_AGE_DAYS, newestResource } from './madrid-datos-cursos';
+import { MAX_SNAPSHOT_AGE_DAYS } from './madrid-datos-cursos';
 import type { CourseRecord, SourceAdapter, SourceConfig } from '../types';
 
 // Madrid publishes its municipal agenda for the next 100 days as one open dataset
-// (CC BY 4.0) on datos.madrid.es, updated daily: one JSON object per event. The whole
-// file is read once per process and shared by the libraries' sources, each keeping the
-// "CursosTalleres" events whose facility number is its `centreCode`.
+// (CC BY 4.0) on datos.madrid.es, updated daily: one JSON object per event. The private
+// urban-open-courses-sync repository downloads it every night from our own runner and
+// commits its "CursosTalleres" events, without descriptions, to urban-open-courses-data
+// (why, and the portal's authorisation: see madrid-datos-cursos.ts). The copy is read
+// once per process and shared by the libraries' sources, each keeping the events whose
+// facility number is its `centreCode`.
 // District cultural centres are left out: madrid-datos-cursos covers their courses.
-// Descriptions are never read.
-//
-// Authorised access: see madrid-datos-cursos.ts. The portal's team confirmed by email
-// (2026-11-16) that automated reuse should use the CKAN API and the resources' download
-// URLs, whatever robots.txt says to crawlers; its 10-second delay is still applied.
 
-const DATASET = '206974-0-agenda-eventos-culturales-100';
-const PACKAGE = `/api/3/action/package_show?id=${DATASET}`;
+export const MADRID_AGENDA_MIRROR_PATH =
+  '/8beets/urban-open-courses-data/main/es/comunidad-de-madrid/madrid/agenda-cursos-talleres.json';
 const COURSE_TYPE = /\/actividades\/CursosTalleres(?:\/|$)/u;
-// The file was 1.9 MB in December 2026.
-const MAX_BYTES = 10_000_000;
 
 const DAY_CODES = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'] as const;
 const DAY_NAMES = weekdayNames('es');
@@ -54,10 +50,18 @@ const eventSchema = z.object({
 });
 export type MadridEvent = z.infer<typeof eventSchema>;
 
-export function madridEvents(json: string): MadridEvent[] {
-  return z
-    .object({ '@graph': z.array(eventSchema).min(1) })
-    .parse(JSON.parse(json))['@graph'];
+const copySchema = z.object({
+  dataset: z.literal('206974-0-agenda-eventos-culturales-100'),
+  // When the portal last changed the file, not when it was copied.
+  last_modified: z.string().nullable(),
+  '@graph': z.array(eventSchema).min(1),
+});
+
+/** The copy's events; throws when it is not the expected dataset or is too old. */
+export function madridEvents(json: string, now: Date): MadridEvent[] {
+  const copy = copySchema.parse(JSON.parse(json));
+  assertRecentAgenda(copy.last_modified, now);
+  return copy['@graph'];
 }
 
 /** The local date of "2027-01-14 17:30:00.0", or null. */
@@ -167,7 +171,7 @@ export function assertRecentAgenda(
   const age = differenceInCalendarDays(now, parseISO(day));
   if (age > MAX_SNAPSHOT_AGE_DAYS)
     throw new Error(
-      `Madrid agenda is ${age} days old (${day}); the dataset has stopped updating`,
+      `Madrid agenda is ${age} days old (${day}); check the urban-open-courses-sync workflow and the dataset`,
     );
 }
 
@@ -175,18 +179,11 @@ async function readAgenda(
   options: FetchOptions,
   now: Date,
 ): Promise<MadridEvent[]> {
-  const site = createSourceFetcher(MADRID_ORIGIN, {
-    // robots.txt asks for a 10-second crawl delay.
-    intervalMs: 10_000,
-    maxBytes: MAX_BYTES,
-    ...options,
-  });
-  const file = newestResource(
-    (await site(`${MADRID_ORIGIN}${PACKAGE}`))!,
-    'JSON',
+  const site = createSourceFetcher(MIRROR_ORIGIN, options);
+  return madridEvents(
+    (await site(`${MIRROR_ORIGIN}${MADRID_AGENDA_MIRROR_PATH}`))!,
+    now,
   );
-  assertRecentAgenda(file.lastModified, now);
-  return madridEvents((await site(`${MADRID_ORIGIN}${file.path}`))!);
 }
 
 const sharedAgenda = createSnapshotCache<MadridEvent[]>();
