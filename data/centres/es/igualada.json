@@ -1,0 +1,124 @@
+[
+  {
+    "id": "cc-fatima-igualada",
+    "slug": "centre-civic-de-fatima-igualada",
+    "name": "Centre Cívic de Fàtima",
+    "officialUrl": "https://www.igualada.cat/ca/regidories/sanitat-i-salut-publica/centres-civics/centre-civic-de-fatima-1/centre-civic-de-fatima",
+    "address": "Avinguda de la Pietat, 42-44, 08700 Igualada",
+    "country": "ES",
+    "city": "Igualada",
+    "cityId": "igualada",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "93 805 26 21",
+      "email": "centre.civic@aj-igualada.net",
+      "detailsSourceUrl": "https://www.igualada.cat/ca/regidories/sanitat-i-salut-publica/centres-civics/centre-civic-de-fatima-1/centre-civic-de-fatima",
+      "detailsVerifiedAt": "2027-01-01",
+      "location": {
+        "latitude": 41.586263,
+        "longitude": 1.605067,
+        "sourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33220755",
+        "verifiedAt": "2027-01-01"
+      }
+    },
+    "registration": {
+      "platform": "miram",
+      "origin": "https://centrecivicfatima.miram.cloud",
+      "centreCode": 10002,
+      "activityType": "AC",
+      "verifiedAt": "2027-01-01",
+      "robotsTxt": "absent",
+      "exclusions": [
+        {
+          "categoryCode": "24",
+          "reason": "Drop-in meeting groups for older women are not courses or workshops."
+        }
+      ]
+    }
+  },
+  {
+    "id": "cc-nord-igualada",
+    "slug": "centre-civic-nord-igualada",
+    "name": "Centre Cívic Nord",
+    "officialUrl": "https://centrecivicnord.miram.cloud/MiramModular/buscador/buscador.jsp",
+    "address": "Carrer Sant Martí de Tous, 8, 08700 Igualada",
+    "country": "ES",
+    "city": "Igualada",
+    "cityId": "igualada",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "93 804 90 52",
+      "detailsSourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33221083",
+      "detailsVerifiedAt": "2027-01-01",
+      "location": {
+        "latitude": 41.587946,
+        "longitude": 1.617094,
+        "sourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33221083",
+        "verifiedAt": "2027-01-01"
+      }
+    },
+    "registration": {
+      "platform": "miram",
+      "origin": "https://centrecivicnord.miram.cloud",
+      "centreCode": 10015,
+      "activityType": "AC",
+      "verifiedAt": "2027-01-01",
+      "robotsTxt": "absent",
+      "exclusions": [
+        {
+          "categoryCode": "GT",
+          "reason": "Drop-in meeting groups for older women are not courses or workshops."
+        },
+        {
+          "externalId": "805",
+          "reason": "A charity board-game championship is an event, not a course or workshop."
+        }
+      ]
+    }
+  },
+  {
+    "id": "espai-civic-centre-igualada",
+    "slug": "espai-civic-centre-igualada",
+    "name": "Espai Cívic Centre",
+    "officialUrl": "https://www.igualada.cat/ca/regidories/sanitat-i-salut-publica/centres-civics/espai-civic-centre/espai-civic-centre",
+    "address": "Carrer de la Trinitat, 12, 08700 Igualada",
+    "country": "ES",
+    "city": "Igualada",
+    "cityId": "igualada",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "93 806 81 01",
+      "email": "espaicivic@aj-igualada.net",
+      "detailsSourceUrl": "https://www.igualada.cat/ca/regidories/sanitat-i-salut-publica/centres-civics/espai-civic-centre/espai-civic-centre",
+      "detailsVerifiedAt": "2027-01-01",
+      "location": {
+        "latitude": 41.579212,
+        "longitude": 1.622237,
+        "sourceUrl": "https://analisi.transparenciacatalunya.cat/resource/8gmd-gz7i.json?idequipament=33221084",
+        "verifiedAt": "2027-01-01"
+      }
+    },
+    "registration": {
+      "platform": "miram",
+      "origin": "https://espaiciviccentre.miram.cloud",
+      "centreCode": 10001,
+      "activityType": "AC",
+      "verifiedAt": "2027-01-01",
+      "robotsTxt": "absent",
+      "exclusions": [
+        {
+          "categoryCode": "16",
+          "reason": "Outings to concerts, museums and other towns are not courses or workshops."
+        },
+        {
+          "categoryCode": "XE",
+          "reason": "Talks are outside the course directory."
+        },
+        {
+          "externalId": "1165",
+          "reason": "A drop-in meeting group for older women is not a course or workshop."
+        }
+      ]
+    }
+  }
+]

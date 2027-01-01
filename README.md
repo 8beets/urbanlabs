@@ -1,6 +1,6 @@
 # UrbanLabs
 
-A free, open-source directory of affordable, in-person courses and workshops from local community organizations. Live in Barcelona, El Prat de Llobregat, Girona and Zaragoza, with Spanish and Catalan interfaces.
+A free, open-source directory of affordable, in-person courses and workshops from local community organizations. Live in Barcelona, El Prat de Llobregat, Girona, Igualada and Zaragoza, with Spanish and Catalan interfaces.
 
 UrbanLabs helps people discover courses and visit the organizer's official listing. It does not handle bookings, payments, or learning management.
 

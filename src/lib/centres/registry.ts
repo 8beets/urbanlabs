@@ -17,6 +17,7 @@ import esOsona from '../../../data/centres/es/osona.json' with { type: 'json' };
 import esVallesOccidental from '../../../data/centres/es/valles-occidental.json' with { type: 'json' };
 import esVallesOriental from '../../../data/centres/es/valles-oriental.json' with { type: 'json' };
 import esGirona from '../../../data/centres/es/girona.json' with { type: 'json' };
+import esIgualada from '../../../data/centres/es/igualada.json' with { type: 'json' };
 import esElPrat from '../../../data/centres/es/el-prat-de-llobregat.json' with { type: 'json' };
 import esMadrid from '../../../data/centres/es/madrid.json' with { type: 'json' };
 import esMalaga from '../../../data/centres/es/malaga.json' with { type: 'json' };
@@ -42,6 +43,7 @@ export const centreFiles: Record<string, unknown[]> = {
   'es/el-prat-de-llobregat': esElPrat,
   'es/garraf': esGarraf,
   'es/girona': esGirona,
+  'es/igualada': esIgualada,
   'es/madrid': esMadrid,
   'es/malaga': esMalaga,
   'es/maresme': esMaresme,
