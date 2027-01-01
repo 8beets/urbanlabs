@@ -32,7 +32,10 @@
       "Disseny",
       "ARTS I ARTESANIES",
       "EXPRESSIO PLASTICA",
-      "MANUALITATS I ARTESANIA"
+      "MANUALITATS I ARTESANIA",
+      "PLÀSTICA CREATIVA",
+      "TÈXTIL",
+      "Expressió plàstica i artesania"
     ],
     "fotografia-i-audiovisual": [
       "Creació Visual",
@@ -79,7 +82,8 @@
       "FARINERA DANSA",
       "Ball de la Gent Gran.",
       "MÚSICA I BALL",
-      "MÚSICA I BALLS"
+      "MÚSICA I BALLS",
+      "DANSA, EXPRESSIÓ I MOVIMENT"
     ],
     "teatre": [
       "TEATRE",
@@ -339,7 +343,9 @@
     "Mujeres",
     "EMBARÀS I PETITA INFÀNCIA",
     "FORMACIÓ",
-    "OBERT A L'ESTIU"
+    "OBERT A L'ESTIU",
+    "TÈCNIQUES",
+    "Expressió Corporal i Arts Escèniques"
   ],
   "audiences": {
     "families": [
@@ -411,6 +417,7 @@
     "Deporte": ["dansa"],
     "Desarrollo personal": ["activitat-fisica"],
     "MÚSICA I BALL": ["musica"],
-    "MÚSICA I BALLS": ["musica"]
+    "MÚSICA I BALLS": ["musica"],
+    "DANSA, EXPRESSIÓ I MOVIMENT": ["activitat-fisica"]
   }
 }

@@ -1,0 +1,115 @@
+[
+  {
+    "id": "cc-can-cuias-montcada",
+    "slug": "centre-civic-can-cuias-montcada",
+    "name": "Centre Cívic Can Cuiàs",
+    "officialUrl": "https://www.montcada.cat/el-municipi/guia-del-municipi/equipaments/centre-civic-can-cuias.html",
+    "address": "Carrer Geranis, s/n, 08110 Montcada i Reixac",
+    "country": "ES",
+    "city": "Montcada i Reixac",
+    "cityId": "montcada-i-reixac",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "93 575 87 05",
+      "email": "centreciviccancuias@montcada.org",
+      "detailsSourceUrl": "https://www.montcada.cat/el-municipi/guia-del-municipi/equipaments/centre-civic-can-cuias.html",
+      "detailsVerifiedAt": "2027-01-01",
+      "location": {
+        "latitude": 41.463483,
+        "longitude": 2.169822,
+        "sourceUrl": "https://www.openstreetmap.org/way/539220623",
+        "verifiedAt": "2027-01-01"
+      }
+    },
+    "registration": {
+      "platform": "miram",
+      "origin": "https://centrescivicsmontcada.miram.cloud",
+      "centreCode": 10025,
+      "activityType": "CC",
+      "verifiedAt": "2027-01-01",
+      "robotsTxt": "absent"
+    }
+  },
+  {
+    "id": "casa-de-la-mina-montcada",
+    "slug": "casa-de-la-mina-montcada",
+    "name": "Casal de Gent Gran Casa de la Mina",
+    "officialUrl": "https://www.montcada.cat/el-municipi/guia-del-municipi/equipaments/casal-de-gent-gran-casa-de-la-mina.html",
+    "address": "Avinguda de la Unitat, s/n, 08110 Montcada i Reixac",
+    "country": "ES",
+    "city": "Montcada i Reixac",
+    "cityId": "montcada-i-reixac",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "93 564 44 18",
+      "email": "caalamina@montcada.org",
+      "detailsSourceUrl": "https://www.montcada.cat/el-municipi/guia-del-municipi/equipaments/casal-de-gent-gran-casa-de-la-mina.html",
+      "detailsVerifiedAt": "2027-01-01",
+      "location": {
+        "latitude": 41.474495,
+        "longitude": 2.186282,
+        "sourceUrl": "https://www.openstreetmap.org/way/146660494",
+        "verifiedAt": "2027-01-01"
+      }
+    },
+    "registration": {
+      "platform": "miram",
+      "origin": "https://centrescivicsmontcada.miram.cloud",
+      "centreCode": 10025,
+      "activityType": "CM",
+      "verifiedAt": "2027-01-01",
+      "robotsTxt": "absent",
+      "venues": ["La Mina"]
+    }
+  },
+  {
+    "id": "cc-la-ribera-montcada",
+    "slug": "centre-civic-la-ribera-montcada",
+    "name": "Centre Cívic La Ribera",
+    "officialUrl": "https://centrescivicsmontcada.miram.cloud/MiramModular/buscador/buscador.jsp",
+    "address": "Carrer Llevant, 10, 08110 Montcada i Reixac",
+    "country": "ES",
+    "city": "Montcada i Reixac",
+    "cityId": "montcada-i-reixac",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "93 575 30 80",
+      "email": "centreciviclaribera@montcada.org",
+      "detailsSourceUrl": "https://www.montcada.cat/media/repository/publicacions/inclusio/GuiaAcollida2019_CAT_alta.pdf",
+      "detailsVerifiedAt": "2027-01-01"
+    },
+    "registration": {
+      "platform": "miram",
+      "origin": "https://centrescivicsmontcada.miram.cloud",
+      "centreCode": 10025,
+      "activityType": "LR",
+      "verifiedAt": "2027-01-01",
+      "robotsTxt": "absent"
+    }
+  },
+  {
+    "id": "cc-l-alzina-montcada",
+    "slug": "centre-civic-l-alzina-montcada",
+    "name": "Centre Cívic L'Alzina",
+    "officialUrl": "https://www.montcada.cat/el-municipi/guia-del-municipi/equipaments/centre-civic-lalzina.html",
+    "address": "Carrer Núria, 73, 08110 Montcada i Reixac",
+    "country": "ES",
+    "city": "Montcada i Reixac",
+    "cityId": "montcada-i-reixac",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "93 564 08 62",
+      "email": "alzina@montcada.org",
+      "detailsSourceUrl": "https://www.montcada.cat/el-municipi/guia-del-municipi/equipaments/centre-civic-lalzina.html",
+      "detailsVerifiedAt": "2027-01-01"
+    },
+    "registration": {
+      "platform": "miram",
+      "origin": "https://centrescivicsmontcada.miram.cloud",
+      "centreCode": 10025,
+      "activityType": "A2",
+      "verifiedAt": "2027-01-01",
+      "robotsTxt": "absent"
+    }
+  }
+]

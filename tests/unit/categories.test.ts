@@ -36,6 +36,22 @@ describe('course topics', () => {
     ['MÚSICA I BALL', 'Tast de lindy-hop', 'dansa'],
     ['MÚSICA I BALLS', 'Guitarra (Avançat)', 'musica'],
     ['FORMACIÓ', 'Filosofes: la veu femenina florint', 'humanitats-i-ciencia'],
+    // Santa Coloma de Gramenet and Montcada i Reixac.
+    ['DANSA, EXPRESSIÓ I MOVIMENT', 'CLAQUE - CC Riu', 'dansa'],
+    [
+      'DANSA, EXPRESSIÓ I MOVIMENT',
+      'ZUMBA - CC Can Mariner',
+      'activitat-fisica',
+    ],
+    ['TÈCNIQUES', 'GUITARRA - CC Riu', 'musica'],
+    ['TÈCNIQUES', 'APREN A CONEIXER-TE PER VIURE MES FELIÇ', 'benestar'],
+    ['Salut i creixement personal', 'MOBILITAT GENT GRAN', 'altres'],
+    ['Salut i creixement personal', 'PILATES La Ribera', 'activitat-fisica'],
+    [
+      'Salut i creixement personal',
+      'CLUB DE LECTURA Alzina',
+      'humanitats-i-ciencia',
+    ],
     ['Art i pensament', 'Els estils cinematogràfics', 'humanitats-i-ciencia'],
   ])('maps the reviewed category %s', (category, title, topic) => {
     expect(courseTopic({ category, title })).toBe(topic);

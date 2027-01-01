@@ -38,8 +38,9 @@ const miramRegistrationSchema = z.strictObject({
     );
   }, 'Miram origin must be an https origin on an approved host'),
   centreCode: z.number().int().positive(),
-  // Miram activity type: AC is the course catalogue; other types are never followed.
-  activityType: z.string().regex(/^[A-Z]{2}$/),
+  // Miram activity type: AC is usually the course catalogue; Montcada i Reixac has one
+  // type per centre (e.g. A2). Other types on the host are never followed.
+  activityType: z.string().regex(/^[A-Z][A-Z0-9]$/),
   verifiedAt: z.iso.date(),
   // The importer refuses to run if a robots.txt appears, so only "absent" is valid
   // until a different policy has been reviewed and modelled explicitly.
