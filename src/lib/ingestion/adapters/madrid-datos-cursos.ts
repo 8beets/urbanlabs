@@ -5,6 +5,10 @@ import { createSourceFetcher, type FetchOptions } from '../http';
 import { parseCsv } from '../normalization/csv';
 import { dmyDate } from '../normalization/values';
 import { MIRROR_ORIGIN } from './barcelona-agenda';
+import {
+  MAX_SNAPSHOT_AGE_DAYS,
+  readVenueWorkshops,
+} from './madrid-datos-agenda';
 import { weekdayNames } from '../../time/dates';
 import type { CourseRecord, SourceAdapter, SourceConfig } from '../types';
 
@@ -17,6 +21,8 @@ import type { CourseRecord, SourceAdapter, SourceConfig } from '../types';
 // ORGANISMO_DESC is its `organism`.
 // The dataset has no course dates, prices, pages or ids: dates and price stay unknown,
 // the course links to its centre's page, and the identity is documented below.
+// The centres' one-off workshops are only in the city's agenda (madrid-datos-agenda), so
+// each source adds the agenda's events at its facility number, `centreCode`.
 // NUM_PLAZAS_LIBRES is the snapshot's count, so "0" is an explicit "no places left".
 //
 // Authorised access: datos.madrid.es/robots.txt disallows `/api/` and resource
@@ -27,9 +33,6 @@ import type { CourseRecord, SourceAdapter, SourceConfig } from '../types';
 
 export const MADRID_MIRROR_PATH =
   '/8beets/urban-open-courses-data/main/es/comunidad-de-madrid/madrid/talleres-culturales-cursos.csv';
-// The portal publishes a file every day and the copy is refreshed every night. A few
-// missed nights are harmless; older data fails, so the freshness report flags it.
-export const MAX_SNAPSHOT_AGE_DAYS = 7;
 const DAYS = [
   'LUNES',
   'MARTES',
@@ -169,9 +172,13 @@ export function createMadridAdapter(options: FetchOptions = {}): SourceAdapter {
   return {
     async fetchRecords(source: SourceConfig) {
       if (!source.venue) throw new Error('Madrid source has no organism');
-      const records = (await snapshotFor(options))
+      const courses = (await snapshotFor(options))
         .filter((row) => row.ORGANISMO_DESC === source.venue)
         .map((row) => madridRecord(row, source));
+      const records = [
+        ...courses,
+        ...(await readVenueWorkshops(source, options)),
+      ];
       if (!records.length && !source.mayBeEmpty)
         throw new Error('No course records fetched');
       return records;

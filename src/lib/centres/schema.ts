@@ -174,11 +174,14 @@ const madridRegistrationSchema = z.strictObject({
   origin: z.literal(MADRID_ORIGIN),
   // The dataset's ORGANISMO_DESC for this centre, e.g. 'C.C. "CLARA DEL REY"'.
   organism: z.string().min(3).max(200),
+  // The facility's number (PK) in the city's datasets, for its one-off workshops.
+  placeId: z.number().int().positive(),
+  exclusions: z.array(exclusionSchema).optional(),
   verifiedAt: z.iso.date(),
   mayBeEmpty: z.boolean().optional(),
 });
 
-// Madrid's municipal libraries: the city's 100-day events agenda on datos.madrid.es
+// Madrid's municipal libraries, museums and other venues: the city's 100-day events agenda on datos.madrid.es
 // (CKAN, fixed dataset id in the adapter); each event names its facility by number.
 const madridAgendaRegistrationSchema = z.strictObject({
   platform: z.literal('madrid-datos-agenda'),
@@ -390,12 +393,13 @@ function platformSource(
         // the newest CSV snapshot of the city's dataset.
         listingUrl: centre.officialUrl,
         venue: registration.organism,
+        centreCode: registration.placeId,
       };
     case 'madrid-datos-agenda':
       return {
         name: `${centre.name} · Agenda municipal de Madrid`,
-        // The library's madrid.es page (listing URLs are unique); the adapter reads
-        // the city's agenda and keeps this library's events.
+        // The venue's madrid.es page (listing URLs are unique); the adapter reads
+        // the city's agenda and keeps this venue's events.
         listingUrl: centre.officialUrl,
         centreCode: registration.placeId,
       };
