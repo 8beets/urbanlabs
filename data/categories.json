@@ -75,7 +75,8 @@
       "Dansa i ball - monogràfics",
       "BALLS I DANCES",
       "BALLS DE SALÓ O BALLS TRADICIONALS",
-      "FARINERA DANSA"
+      "FARINERA DANSA",
+      "Ball de la Gent Gran."
     ],
     "teatre": [
       "TEATRE",
@@ -232,6 +233,7 @@
     "Fes-ho per tu",
     "Autoaprenentatge per cooperació veinal",
     "COMUNITARI",
+    "Tallers Comunitaris",
     "Tallers per a adults",
     "Tallers nous de tardor",
     "CÀPSULES",
@@ -240,6 +242,7 @@
     "MONOGRÀFICS",
     "Monografics",
     "WORKSHOPS",
+    "TALLERS / WORKSHOPS / PASSEJADES",
     "93-VIU EL DISSABTE!",
     "TROBA'T",
     "#FEMBARRI",
@@ -388,6 +391,7 @@
       "ESPECIAL GENT GRAN",
       "4_Tallers d'informàtica per a gent gran",
       "Tallers per a gent gran",
+      "Ball de la Gent Gran.",
       "Mayores"
     ],
     "dones": ["DONA", "Espai Dona", "Temps de Dona", "Mujeres"]
