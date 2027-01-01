@@ -1,33 +1,31 @@
-# TEMPORARY (do not merge): can GitHub Actions download Barcelona's agenda file?
+# TEMPORARY (do not merge): can the 8beets local runner download Barcelona's agenda file?
+# Runs only on pushes to this branch: this repository is public, so the local runner
+# must never take pull-request jobs.
 name: Probe Barcelona agenda
 on:
   push:
     branches: [claude/project-thread-o1b8rc]
-permissions:
-  contents: read
+permissions: {}
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, feednation-local]
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        runner: [1, 2]
     steps:
       - name: Probe
         run: |
+          cd "$(mktemp -d)"
+          trap 'rm -rf "$PWD"' EXIT
           B=https://opendata-ajuntament.barcelona.cat
           F=$B/data/dataset/a25e60cd-3083-4252-9fce-81f733871cb1/resource/ffa6d773-7998-4e0f-8e98-c80abce7126f/download
           UA='UrbanLabs (+https://urbanlabs.fyi; https://github.com/8beets/urbanlabs)'
           W='%{http_code} type=%{content_type} bytes=%{size_download} redirects=%{num_redirects} seconds=%{time_total}\n'
+          for t in python3 node git xz; do command -v $t || echo "no $t"; done
+          curl -sSL -m 30 -A "$UA" -o /dev/null -w "RESULT diba-robots $W" https://do.diba.cat/robots.txt || true
           curl -sSL -m 30 -A "$UA" -o robots.txt -w "RESULT robots $W" "$B/robots.txt" || true
-          head -c 1500 robots.txt; echo; sleep 10
-          curl -sSL -m 30 -A "$UA" -o api.json -w "RESULT api $W" "$B/data/api/3/action/package_show?id=agenda-diaria" || true
-          sleep 10
+          head -c 2500 robots.txt; echo; sleep 10
           curl -sSL -m 60 -A "$UA" -r 0-2047 -D h.txt -o part -w "RESULT file-first-2KB $W" "$F" || true
           cat h.txt; head -c 400 part | tr -d '\0'; echo
-          if [ "${{ matrix.runner }}" = 1 ] && grep -qE '^HTTP/[0-9.]+ 20' h.txt && head -c 2 part | xxd -p | grep -qi fffe; then
+          if grep -qE '^HTTP/[0-9.]+ 20' h.txt; then
             sleep 10
             curl -sSL -m 600 -A "$UA" -o full.csv -w "RESULT full $W" "$F" || true
             ls -l full.csv
