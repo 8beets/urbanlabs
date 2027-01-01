@@ -73,6 +73,61 @@ describe('course topics', () => {
     expect(courseTopic({ category, title })).toBe(topic);
   });
 
+  // Real titles that had no matching rule, mostly Spanish ones without a category.
+  it.each([
+    ['CONOCER MADRID', 'humanitats-i-ciencia'],
+    ['La hora del Cuento. B.P.M. Manuel Altolaguirre', 'humanitats-i-ciencia'],
+    ['APRENDE A LEER UN CUADRO', 'humanitats-i-ciencia'],
+    ['TAI CHI', 'activitat-fisica'],
+    ['YOGUILATES', 'activitat-fisica'],
+    ['BODY BALANCE', 'activitat-fisica'],
+    ['ACUARELA', 'arts-i-manualitats'],
+    ['ENCAJE DE BOLILLOS', 'arts-i-manualitats'],
+    ['Cosim juntes, teixim barri - G1', 'arts-i-manualitats'],
+    ['Taller de fanalets', 'arts-i-manualitats'],
+    ['TECLADO ELECTRÓNICO INDIVIDUAL', 'musica'],
+    ['INICIACIÓN AL CANTO', 'musica'],
+    ['CATA DE VINOS', 'cuina'],
+    ['TAST DE VI A CEGUES TV01', 'cuina'],
+    ['INTRODUCCIÓN A LA INTELIGENCIA ARTIFICIAL', 'tecnologia'],
+    ['OFIMÁTICA', 'tecnologia'],
+    ['TRATAMIENTO DE IMÁGENES. PHOTOSHOP', 'fotografia-i-audiovisual'],
+    ['BALLEM SARDANES', 'dansa'],
+    ['EL MÓN DELS AERIS EN FAMÍLIA', 'teatre'],
+    ['TÉCNICAS DE RELAJACIÓN', 'benestar'],
+    ['BONSÁIS', 'natura'],
+    ['PORTUGUÉS', 'idiomes'],
+  ])('classifies the title %s as %s', (title, topic) => {
+    expect(courseTopic({ category: null, title })).toBe(topic);
+  });
+
+  // Keywords that used to match inside an unrelated word or phrase.
+  it.each([
+    ['ESCULTURA', 'arts-i-manualitats'], // "cultur"
+    ['AGRICULTURA ECOLÓGICA Y HUERTOS URBANOS', 'natura'], // "cultur"
+    ["Taller 'Espai de trobada: Sardanes'", 'dansa'], // "roba"
+    ['INICIACIÓ A L’ACROBÀCIA', 'teatre'], // "roba"
+    ["Taller 'Punt de trobada'", 'altres'], // "roba"
+    ['HISTORIA DEL ARTE ESPAÑOL', 'humanitats-i-ciencia'], // "espanol"
+    [
+      'Reinterpreta la teva roba: mending i sashiko (brodat japonès)',
+      'arts-i-manualitats',
+    ],
+  ])('does not misread %s', (title, topic) => {
+    expect(courseTopic({ category: null, title })).toBe(topic);
+  });
+
+  it.each([
+    'AJEDREZ',
+    'Ajedrez entrenamiento y partidas',
+    'MAGIA',
+    "Taller 'Rummikub I'",
+    'Refuerzo educativo',
+    'ACTIVIDADES CREATIVAS',
+  ])('leaves %s under Altres', (title) => {
+    expect(courseTopic({ category: null, title })).toBe('altres');
+  });
+
   it('falls back to Altres instead of guessing', () => {
     expect(courseTopic({ category: 'Recursos', title: 'Escacs' })).toBe(
       'altres',
