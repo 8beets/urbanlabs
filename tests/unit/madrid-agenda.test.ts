@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { fakeSource, pathOf, readFixture } from '../helpers/source';
 import {
+  MADRID_AGENDA_MIRROR_PATH,
   assertRecentAgenda,
   createMadridAgendaAdapter,
   eventDate,
@@ -17,16 +18,11 @@ import { toSourceConfig } from '../../src/lib/centres/schema';
 import { sources } from '../../src/lib/sources';
 
 const json = readFixture('madrid-agenda.json');
-const pkg = readFixture('madrid-agenda-package.json');
-const events = madridEvents(json);
+const DEC_28 = new Date('2026-12-28T10:00:00Z');
+const events = madridEvents(json, DEC_28);
 const event = (id: string) => events.find((e) => e.id === id)!;
 const library = (name: string) =>
   toSourceConfig(centres.find((c) => c.id === `bib-mad-${name}`)!);
-const DEC_28 = new Date('2026-12-28T10:00:00Z');
-const PACKAGE_PATH =
-  '/api/3/action/package_show?id=206974-0-agenda-eventos-culturales-100';
-const FILE_PATH =
-  '/dataset/206974-0-agenda-eventos-culturales-100/resource/206974-0-agenda-eventos-culturales-100-json/download/206974-0-agenda-eventos-culturales-100.json';
 
 describe('Madrid municipal agenda dataset', () => {
   it('publishes the 36 municipal libraries', () => {
@@ -124,33 +120,40 @@ describe('Madrid municipal agenda dataset', () => {
   it('rejects an agenda that stopped updating', () => {
     const day = (iso: string) => new Date(`${iso}T12:00:00Z`);
     const modified = '2026-12-27T19:42:23.956887';
-    expect(() => assertRecentAgenda(modified, day('2027-01-27'))).not.toThrow();
-    expect(() => assertRecentAgenda(modified, day('2027-01-28'))).toThrow(
-      '32 days old',
+    expect(() => assertRecentAgenda(modified, day('2027-01-03'))).not.toThrow();
+    expect(() => assertRecentAgenda(modified, day('2027-01-04'))).toThrow(
+      '8 days old',
     );
     expect(() => assertRecentAgenda(null, DEC_28)).toThrow('no readable date');
   });
 
-  it('requests the dataset record and its JSON file only', async () => {
+  it('reads only the nightly copy', async () => {
     const { options, requests } = fakeSource((url) =>
-      pathOf(url.href) === PACKAGE_PATH
-        ? pkg
-        : url.pathname === FILE_PATH
-          ? json
-          : null,
+      url.origin === 'https://raw.githubusercontent.com' &&
+      url.pathname === MADRID_AGENDA_MIRROR_PATH
+        ? json
+        : null,
     );
     const adapter = createMadridAgendaAdapter(options, () => DEC_28);
     const records = await adapter.fetchRecords(library('san-fermin'));
     expect(records.map((r) => r.externalId)).toEqual(['50467774']);
-    expect(requests.map(pathOf)).toEqual([PACKAGE_PATH, FILE_PATH]);
+    expect(requests.map(pathOf)).toEqual([MADRID_AGENDA_MIRROR_PATH]);
     expect(await adapter.fetchRecords(library('portazgo'))).toEqual([]);
     await expect(
       adapter.fetchRecords({ ...library('portazgo'), mayBeEmpty: false }),
     ).rejects.toThrow('No course records');
   });
 
-  it('fails on an empty or changed file', () => {
-    expect(() => madridEvents('{"@graph":[]}')).toThrow();
-    expect(() => madridEvents('{"@graph":[{"id":"1"}]}')).toThrow();
+  it('fails on an old, empty or changed copy', () => {
+    const copy = JSON.parse(json);
+    const read = (changes: object) =>
+      madridEvents(JSON.stringify({ ...copy, ...changes }), DEC_28);
+    expect(read({})).toHaveLength(events.length);
+    expect(() => read({ last_modified: '2026-12-01T19:42:23' })).toThrow(
+      '27 days old',
+    );
+    expect(() => read({ dataset: 'other' })).toThrow();
+    expect(() => read({ '@graph': [] })).toThrow();
+    expect(() => read({ '@graph': [{ id: '1' }] })).toThrow();
   });
 });
