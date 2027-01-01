@@ -115,6 +115,39 @@ describe('course topics', () => {
     ).toEqual(['NOVA']);
   });
 
+  it('reviews the categories reported in issue #198', () => {
+    expect(
+      unmappedCategories([
+        'Ball de la Gent Gran.',
+        'TALLERS / WORKSHOPS / PASSEJADES',
+        'Tallers Comunitaris',
+      ]),
+    ).toEqual([]);
+    const ball = { category: 'Ball de la Gent Gran.', title: 'CARNESTOLTES' };
+    expect(courseTopic(ball)).toBe('dansa');
+    expect(courseAudience(ball)).toBe('gent-gran');
+    // Community workshops and the workshops/walks format mix subjects, so the
+    // title decides.
+    expect(
+      courseTopic({
+        category: 'Tallers Comunitaris',
+        title: 'La Cuina de Baró',
+      }),
+    ).toBe('cuina');
+    expect(
+      courseTopic({
+        category: 'Tallers Comunitaris',
+        title: 'Petit Intercanvi - Dimarts',
+      }),
+    ).toBe('altres');
+    expect(
+      courseTopic({
+        category: 'TALLERS / WORKSHOPS / PASSEJADES',
+        title: 'ANIMALUSA - NETWORKING / SKETCHBOMB PER A CASA PORTUGUESA',
+      }),
+    ).toBe('altres');
+  });
+
   it('reviews the categories reported in issue #180', () => {
     expect(
       unmappedCategories([
