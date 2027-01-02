@@ -47,6 +47,7 @@ it('lists the cities with an approved source; no city id is a fixed section', ()
     'cartagena',
     'el-prat-de-llobregat',
     'garraf',
+    'gijon',
     'girona',
     'igualada',
     'madrid',

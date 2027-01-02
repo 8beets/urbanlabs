@@ -1,0 +1,125 @@
+[
+  {
+    "id": "cc-gi-jardin-botanico",
+    "slug": "jardin-botanico-atlantico",
+    "name": "Jardín Botánico Atlántico",
+    "officialUrl": "https://www.gijon.es/es/directorio/jardin-botanico-atlantico-de-gijon",
+    "address": "Avenida del Jardín Botánico, 2230, 33203 Gijón",
+    "country": "ES",
+    "city": "Gijón",
+    "cityId": "gijon",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "985 185 130",
+      "email": "taquilla@gijon.es",
+      "detailsSourceUrl": "https://opendata.gijon.es/descargar.php?id=756&tipo=JSON",
+      "detailsVerifiedAt": "2027-01-02",
+      "location": {
+        "latitude": 43.521579,
+        "longitude": -5.6159,
+        "sourceUrl": "https://opendata.gijon.es/descargar.php?id=756&tipo=JSON",
+        "verifiedAt": "2027-01-02"
+      }
+    },
+    "registration": {
+      "platform": "gijon-datos-eventos",
+      "origin": "https://opendata.gijon.es",
+      "venue": "/jardin-botanico-atlantico-de-gijon",
+      "verifiedAt": "2027-01-02",
+      "robotsTxt": "absent",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "cc-gi-el-llano",
+    "slug": "centro-municipal-integrado-el-llano",
+    "name": "Centro Municipal Integrado El Llano",
+    "officialUrl": "https://www.gijon.es/es/directorio/centro-municipal-integrado-el-llano",
+    "address": "Calle Río de Oro, 37, 33209 Gijón",
+    "country": "ES",
+    "city": "Gijón",
+    "cityId": "gijon",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "985 185 240",
+      "email": "cmillano@gijon.es",
+      "detailsSourceUrl": "https://opendata.gijon.es/descargar.php?id=756&tipo=JSON",
+      "detailsVerifiedAt": "2027-01-02",
+      "location": {
+        "latitude": 43.527063,
+        "longitude": -5.663812,
+        "sourceUrl": "https://opendata.gijon.es/descargar.php?id=756&tipo=JSON",
+        "verifiedAt": "2027-01-02"
+      }
+    },
+    "registration": {
+      "platform": "gijon-datos-eventos",
+      "origin": "https://opendata.gijon.es",
+      "venue": "/centro-municipal-integrado-el-llano",
+      "verifiedAt": "2027-01-02",
+      "robotsTxt": "absent",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "cc-gi-pumarin-gijon-sur",
+    "slug": "centro-municipal-integrado-pumarin-gijon-sur",
+    "name": "Centro Municipal Integrado Pumarín Gijón Sur",
+    "officialUrl": "https://www.gijon.es/es/directorio/centro-municipal-integrado-pumarin-gijon-sur",
+    "address": "Calle Ramón Areces, 7, 33211 Gijón",
+    "country": "ES",
+    "city": "Gijón",
+    "cityId": "gijon",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "985 181 640",
+      "email": "cmigijonsur@gijon.es",
+      "detailsSourceUrl": "https://opendata.gijon.es/descargar.php?id=756&tipo=JSON",
+      "detailsVerifiedAt": "2027-01-02",
+      "location": {
+        "latitude": 43.52493,
+        "longitude": -5.677562,
+        "sourceUrl": "https://opendata.gijon.es/descargar.php?id=756&tipo=JSON",
+        "verifiedAt": "2027-01-02"
+      }
+    },
+    "registration": {
+      "platform": "gijon-datos-eventos",
+      "origin": "https://opendata.gijon.es",
+      "venue": "/centro-municipal-integrado-pumarin-gijon-sur",
+      "verifiedAt": "2027-01-02",
+      "robotsTxt": "absent",
+      "mayBeEmpty": true
+    }
+  },
+  {
+    "id": "cc-gi-el-palacio",
+    "slug": "el-palacio-residencias-artisticas",
+    "name": "El Palacio. Residencias Artísticas y Acción Cultural",
+    "officialUrl": "https://www.gijon.es/es/directorio/el-palacio-residencias-artisticas-y-accion-cultural",
+    "address": "Camino de los Caleros, s/n, Gijón",
+    "country": "ES",
+    "city": "Gijón",
+    "cityId": "gijon",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "email": "elpalacio.residencias@gijon.es",
+      "detailsSourceUrl": "https://opendata.gijon.es/descargar.php?id=756&tipo=JSON",
+      "detailsVerifiedAt": "2027-01-02",
+      "location": {
+        "latitude": 43.5170609,
+        "longitude": -5.6651488,
+        "sourceUrl": "https://www.openstreetmap.org/way/272093368",
+        "verifiedAt": "2027-01-02"
+      }
+    },
+    "registration": {
+      "platform": "gijon-datos-eventos",
+      "origin": "https://opendata.gijon.es",
+      "venue": "/el-palacio-residencias-artisticas-y-accion-cultural",
+      "verifiedAt": "2027-01-02",
+      "robotsTxt": "absent",
+      "mayBeEmpty": true
+    }
+  }
+]

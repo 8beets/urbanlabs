@@ -240,6 +240,19 @@ const cartagenaRegistrationSchema = z.strictObject({
   mayBeEmpty: z.boolean().optional(),
 });
 
+// Gijón: the city's open events file on opendata.gijon.es (fixed path in the adapter).
+export const GIJON_ORIGIN = 'https://opendata.gijon.es';
+const gijonRegistrationSchema = z.strictObject({
+  platform: z.literal('gijon-datos-eventos'),
+  origin: z.literal(GIJON_ORIGIN),
+  // The path of the venue's directory page, as in the file's `alias_directorio`.
+  venue: z.string().regex(/^\/[a-z0-9-]+$/u),
+  verifiedAt: z.iso.date(),
+  // The host has no robots.txt (404); the adapter honours one if it appears.
+  robotsTxt: z.literal('absent'),
+  mayBeEmpty: z.boolean().optional(),
+});
+
 // Barcelona's city agenda: one open dataset on opendata-ajuntament.barcelona.cat
 // (agenda-diaria). The portal answers 403 to GitHub Actions, so the adapter reads a
 // filtered hand-made copy in urban-open-courses-data (fixed path in the adapter).
@@ -289,6 +302,7 @@ export const registrationSchema = z.discriminatedUnion('platform', [
   reusRegistrationSchema,
   malagaRegistrationSchema,
   cartagenaRegistrationSchema,
+  gijonRegistrationSchema,
   barcelonaAgendaRegistrationSchema,
   dibaLibrariesRegistrationSchema,
 ]);
@@ -439,6 +453,13 @@ function platformSource(
       return {
         name: `${centre.name} · Universidad Popular de Cartagena`,
         // The centre's page; the adapter reads the city's course CSV.
+        listingUrl: centre.officialUrl,
+        venue: registration.venue,
+      };
+    case 'gijon-datos-eventos':
+      return {
+        name: `${centre.name} · Ayuntamiento de Gijón`,
+        // The venue's page; the adapter reads the city's events file.
         listingUrl: centre.officialUrl,
         venue: registration.venue,
       };
