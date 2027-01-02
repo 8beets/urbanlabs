@@ -463,7 +463,29 @@ https://ajuntament.barcelona.cat/casalsdebarri/ca
   - The same adapter would cover every municipal library in the province.
   - An adapter would keep `Taller` and `Curs` events, map each library (`rel_punt`, e.g. `biblioteca423964`) to a centre, use `preu` and `public`, and never publish the contact fields.
 
-**Town-council courses:** web searches on 2026-11-25 found no online course catalogue or registration platform for Vilanova i la Geltrú, Sitges, Sant Pere de Ribes, Cubelles, Canyelles or Olivella. Only PDF leaflets and fee notices in the provincial gazette (BOP) came up. Each town's website still needs a direct review, including its robots.txt.
+**Town-council courses — reviewed 2027-01-02.** No town offers a shared registration platform or an open dataset of its own courses. Nothing was imported.
+
+| Town                 | What its own website has                                                                                                                                             | Status                                                                                                        |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Sitges               | The adult education centre (CFA Sitges) lists its [2026/27 courses](https://www.sitges.cat/serveis/ensenyament/formacio-dadults/cursos-i-tallers-2026-2027) as HTML. | Usable, no reuse terms published. Ask first.                                                                  |
+| Vilanova i la Geltrú | A [municipal agenda](https://www.vilanova.cat/agenda/resultats_cerca) as HTML, and the civic centres' programme as a quarterly PDF.                                  | Blocked by the legal notice. Ask first.                                                                       |
+| Cubelles             | Agenda and news pages for single workshops and the Espai Jove, older people's and Centre Violeta programmes (seen in search results only).                           | `cubelles.cat` resets connections from the cloud; robots.txt and terms not read.                              |
+| Olivella             | Agenda pages for single workshops (seen in search results only).                                                                                                     | `olivella.cat` resets connections from the cloud; robots.txt and terms not read.                              |
+| Sant Pere de Ribes   | No course listing found in search results: a page about the Centre Cívic L'Espai, and PDF catalogues.                                                                | Site not read: its server sends the wrong intermediate certificate, so TLS verification fails.                |
+| Canyelles            | Older PDF leaflets in search results (Artifex 2024–25, older people's activities 2023).                                                                              | Its robots.txt answers 403 with a CAPTCHA page, so nothing else was requested. Blocked for automated clients. |
+
+- **Sitges (CFA Sitges):**
+  - The short courses ("tastets") are on three pages (artistic, technological, cultural) with labelled fields per course: dates, times, enrolment period, draw date and fee. On 2027-01-02 they held 29 editions, 21 of them starting after that day. Dates are day lists without a year ("18 i 25 de gener, 1,15, 22 de febrer i 1 de març"), so the year has to come from the course year in the page's address. Some courses have two editions in one block.
+  - Languages and memory courses are year-long, with one timetable per level or group.
+  - Teachers' names are on the pages and must not be stored.
+  - `www.sitges.cat/robots.txt` restricts only Googlebot. The [policies page](https://www.sitges.cat/politiques) covers cookies and privacy and says nothing about reuse. `culturasitges.cat` lists shows, exhibitions and guided routes, not courses.
+  - It needs its own adapter. Draft request in `docs/sitges-permission-request.md`.
+- **Vilanova i la Geltrú:**
+  - The agenda had 129 events on 2027-01-02, 7 of them in "Tallers, formacions i cursos" (`cat67`); one of the 7 is the civic centres' whole programme. Event pages give dates, times, price, venue and coordinates. `/agenda/rss.xml` covers only the next seven days.
+  - Most courses are in the [winter 2027 programme](https://www.vilanova.cat/doc/doc_70523752.pdf) of the Xarxa de Centres Cívics, a PDF with activity, centre, day and time, duration, price and organiser. Many are run by associations with the price "A consultar", and the file's address changes every quarter.
+  - There is no robots.txt: the address returns the site's HTML.
+  - The [legal notice](https://www.vilanova.cat/avis_legal) does not allow reproduction, distribution or public communication of the contents without authorisation, unless the law permits it. Draft request in `docs/vilanova-i-la-geltru-permission-request.md`, which also asks for the programme as open data.
+  - IMET (`www.imet.cat`), the municipal education and employment institute, could not be read because its TLS certificate chain does not verify. Search results show training for jobseekers funded by the Servei d'Ocupació de Catalunya, not open workshops.
 
 **Status (2026-11-29, issue #152):** the library agenda is ingested for the Garraf.
 
