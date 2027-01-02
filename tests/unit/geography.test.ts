@@ -82,10 +82,10 @@ describe('geographic filters', () => {
     );
     expect(cityLabel({ id: 'oviedo', name: 'Oviedo' }, 'ca')).toBe('Oviedo');
     expect(coveredCities('es')).toBe(
-      'Barcelona, El Prat de Llobregat, Girona, Igualada, Madrid, Málaga, Montcada i Reixac, Santa Coloma de Gramenet, Zaragoza y 12 comarcas',
+      'Barcelona, Cartagena, El Prat de Llobregat, Girona, Igualada, Madrid, Málaga, Montcada i Reixac, Santa Coloma de Gramenet, Zaragoza y 12 comarcas',
     );
     expect(coveredCities('ca')).toBe(
-      'Barcelona, El Prat de Llobregat, Girona, Igualada, Madrid, Màlaga, Montcada i Reixac, Santa Coloma de Gramenet, Saragossa i 12 comarques',
+      'Barcelona, Cartagena, El Prat de Llobregat, Girona, Igualada, Madrid, Màlaga, Montcada i Reixac, Santa Coloma de Gramenet, Saragossa i 12 comarques',
     );
   });
   it('lists every centre city with its region and country', () => {

@@ -10,6 +10,7 @@ import { createReusAdapter } from './reus-inscripcions';
 import { createMadridAdapter } from './madrid-datos-cursos';
 import { createMadridAgendaAdapter } from './madrid-datos-agenda';
 import { createMalagaAdapter } from './malaga-datos-agenda';
+import { createCartagenaAdapter } from './cartagena-datos-cursos';
 import { createBarcelonaAgendaAdapter } from './barcelona-agenda';
 import { createDibaLibrariesAdapter } from './diba-biblioteques';
 import type { FetchOptions } from '../http';
@@ -45,6 +46,8 @@ export function adapterFor(
       return createMadridAgendaAdapter(options);
     case 'malaga-datos-agenda':
       return createMalagaAdapter(options);
+    case 'cartagena-datos-cursos':
+      return createCartagenaAdapter(options);
     case 'barcelona-agenda':
       return createBarcelonaAgendaAdapter(options);
     case 'diba-biblioteques':

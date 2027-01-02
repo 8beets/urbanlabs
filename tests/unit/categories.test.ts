@@ -52,6 +52,23 @@ describe('course topics', () => {
       'CLUB DE LECTURA Alzina',
       'humanitats-i-ciencia',
     ],
+    // Cartagena's Universidad Popular.
+    [
+      'Nuevas Tecnologías',
+      'FOTOGRAFÍA DIGITAL. Nivel Inicial',
+      'fotografia-i-audiovisual',
+    ],
+    ['Nuevas Tecnologías', 'DIGITALICT INTERMEDIO Marzo', 'tecnologia'],
+    ['Talleres', 'CORO UP', 'musica'],
+    ['Talleres', 'BORDADO EN ORO CARTAGENERO Febrero', 'arts-i-manualitats'],
+    ['Talleres', 'ESPARTO Marzo', 'arts-i-manualitats'],
+    ['Talleres', 'SAPERE AUDE. Atrévete a saber', 'altres'],
+    ['Pintura', 'PINTURA I', 'arts-i-manualitats'],
+    [
+      'Literatura',
+      'BAZAR DE LETRAS: Luzzy Jueves Mañana',
+      'humanitats-i-ciencia',
+    ],
     ['Art i pensament', 'Els estils cinematogràfics', 'humanitats-i-ciencia'],
   ])('maps the reviewed category %s', (category, title, topic) => {
     expect(courseTopic({ category, title })).toBe(topic);

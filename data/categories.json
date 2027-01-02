@@ -35,7 +35,15 @@
       "MANUALITATS I ARTESANIA",
       "PLÀSTICA CREATIVA",
       "TÈXTIL",
-      "Expressió plàstica i artesania"
+      "Expressió plàstica i artesania",
+      "Confección Textil",
+      "Pintura",
+      "Cerámica",
+      "Artesanía",
+      "Patchwork",
+      "Bolillo",
+      "Escultura",
+      "Restauración"
     ],
     "fotografia-i-audiovisual": [
       "Creació Visual",
@@ -121,7 +129,8 @@
       "Creixement personal",
       "SALUT I BENESTAR EMOCIONAL",
       "Desarrollo personal",
-      "BENESTAR EMOCIONAL"
+      "BENESTAR EMOCIONAL",
+      "Salud y Bienestar"
     ],
     "cuina": [
       "CUINA",
@@ -164,7 +173,8 @@
       "HUMAN. I CIENC. SOC.",
       "Itineraris culturals",
       "Dissabtes de ciència familiar",
-      "Fabularum Locus"
+      "Fabularum Locus",
+      "Literatura"
     ],
     "tecnologia": [
       "NOVES TECNOLOGIES",
@@ -345,7 +355,9 @@
     "FORMACIÓ",
     "OBERT A L'ESTIU",
     "TÈCNIQUES",
-    "Expressió Corporal i Arts Escèniques"
+    "Expressió Corporal i Arts Escèniques",
+    "Talleres",
+    "Nuevas Tecnologías"
   ],
   "audiences": {
     "families": [

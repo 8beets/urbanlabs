@@ -35,6 +35,11 @@
       "id": "andalucia",
       "country": "ES",
       "name": "Andalucía"
+    },
+    {
+      "id": "region-de-murcia",
+      "country": "ES",
+      "name": "Región de Murcia"
     }
   ],
   "cities": [
@@ -996,6 +1001,22 @@
         "names": {
           "es": "Diputación de Barcelona – Red de Bibliotecas Municipales (CC BY 4.0)",
           "ca": "Diputació de Barcelona – Xarxa de Biblioteques Municipals (CC BY 4.0)"
+        }
+      }
+    },
+    {
+      "id": "cartagena",
+      "country": "ES",
+      "region": "region-de-murcia",
+      "names": {
+        "es": "Cartagena",
+        "ca": "Cartagena"
+      },
+      "dataCredit": {
+        "url": "https://www.cartagena.es/open_data.asp",
+        "names": {
+          "es": "Ayuntamiento de Cartagena (CC BY 3.0)",
+          "ca": "Ajuntament de Cartagena (CC BY 3.0)"
         }
       }
     }

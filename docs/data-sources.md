@@ -369,6 +369,19 @@ Researched 2026-11-13; the 7 civic centres registered in `data/centres/es/reus.j
 - **Profiles.** Address, phone, email and coordinates come from the network page on reus.cat ([Centres Cívics](https://www.reus.cat/centres-civics)); Gregal has no page of its own there, so its official URL is that network page.
 - **Permission pending.** The [avís legal](https://www.reus.cat/avis-legal) allows the content only "exclusivament per al seu ús personal, privat i no lucratiu" and subjects any other use to "prèvia i expressa autorització". All 7 centres carry `pausedReason`: validated but **not ingested, scheduled or published** until written permission is granted. A draft request is in `docs/reus-permission-request.md`.
 
+## Cartagena — Universidad Popular (open dataset)
+
+Researched 2027-01-02; one centre, Centro Cultural Ramón Alonso Luzzy, registered in `data/centres/es/cartagena.json`. Adapter `cartagena-datos-cursos`.
+
+- **Where the data is.** The city's open dataset "Cursos y Talleres", one CSV at `https://www.cartagena.es/api/cursos_talleres/csv.asp` (Windows-1252, 2 MB, 1,552 rows going back years). The adapter keeps the rows of `Universidad Popular` that have not ended. The employment agency's and youth department's courses are left out.
+- **Venue.** The CSV has no venue column, but each row links the course's page on `up.cartagena.es`, which has a "Lugar" line. The adapter reads those pages (about 80 per import, one a second) only to decide whether the course is held at the centre; nothing from them is published. The pages' footer gives the centre's address on every course and is ignored.
+- **Live check.** A read-only run on 2027-01-02 returned 59 of the 82 current courses, 32 of them still to start. The other 23 are left out: 19 are held elsewhere (neighbourhood and women's associations, a furniture workshop at Calle Doctor Luis Calandre, a pottery workshop, an urban allotment and a youth hall), two photography courses have a practical part at a venue still to be decided, one has a broken link (`1809`) and one links an empty page (`1740`).
+- **Records.** External id: `dc:identificador`. Price: "Gratuito" or the single full payment ("Pago único sin bonificación"); an enrolment fee plus a monthly fee stays unknown. Descriptions, which can name teachers, are not read.
+- **Empty seasons.** The centre carries `mayBeEmpty` for the summer; a run still fails if there are current courses and none of their pages names a venue.
+- **Access.** `robots.txt` returns 404 on both hosts; the adapter honours one if it appears.
+- **Profile.** Address, phone and email come from `up.cartagena.es`; the position is the centre's [OpenStreetMap way](https://www.openstreetmap.org/way/77213369) (ODbL).
+- **Reuse.** The [open data page](https://www.cartagena.es/open_data.asp) licenses the datasets under CC BY 3.0, commercial use included, if the meaning is not distorted, the source is cited and the last-update date is stated. UrbanLabs publishes the CSV's facts as listed, links each course to its page with the date it was last checked (the CSV gives no update date) and credits the council with the licence in the footer. The city's general [legal notice](https://www.cartagena.es/avisolegal.asp) forbids reproducing the websites' own contents without authorisation, which is why nothing is published from the course pages.
+
 ## Málaga — Bibliotecas Públicas Municipales (open dataset)
 
 Researched 2026-11-14; 12 municipal libraries registered in `data/centres/es/malaga.json`. Adapter `malaga-datos-agenda`.
@@ -518,6 +531,9 @@ https://ajuntament.barcelona.cat/casalsdebarri/ca
 
 - **Palma (casals de barri):** nine Miram hosts (`escorxador`, `catalinajonquet`, `songotleu`, `campserralta`, `jordihostalot`, `peregarau`, `santagusti`, `soncladera`, `canavessardina`, all `.miram.cloud`). The adapter read the first two unchanged: 122 courses starting in January 2027. The centres' site (`casalsdebarri.cat`) links its "Avís legal" to a cookies page and `www.palma.es` resets connections from the cloud, so the reuse terms are unknown. Ask the city before registering them.
 - **Sant Just Desvern:** `xecsantjust.miram.cloud` (centre code 9901), 27 upcoming workshops read unchanged. Its [legal notice](https://www.xecsantjust.cat/avis-legal/) grants no licence to reuse content, so it needs permission.
+- **Alcobendas (reviewed 2027-01-02):** has an open "Cursos" dataset at `https://datos.alcobendas.org/dataset/cursos`, but the host answers 403 to cloud servers and to our local runner, `robots.txt` included. The maintainer supplied its content: 123 courses not ended, with titles, dates and numeric venue codes but no link, price, schedule or stable id. Its licence is open but stated in different ways. Ask the city for access first.
+- **Oviedo (2027-01-02):** `actividadesoviedo.es` is readable, but its legal notice forbids commercial reproduction without authorisation. **Basauri:** the [legal notice](https://www.basauri.eus/es/aviso-legal) reserves all rights. Both need permission.
+- **Santander and Getafe (2027-01-02):** their course sites drop connections from the cloud; reuse terms not confirmed.
 - **Estepona:** its [municipal agenda](https://www.estepona.es/datos-abiertos/agenda-eventos) is CC BY 4.0 JSON, but none of its 10 current entries on 2027-01-01 was identifiable as a workshop.
 - **Sevilla:** about 1,794 workshops a year, published as one PDF per district. The [legal notice](https://www.sevilla.org/aviso-legal) forbids reproduction without authorisation.
 - **A Coruña:** the civic-centre programme is a PDF per centre. The [legal notice](https://www.coruna.gal/web/es/aviso-legal) cites Ley 37/2007's reuse conditions but also forbids reproducing the portal's contents.

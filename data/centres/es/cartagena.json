@@ -1,0 +1,33 @@
+[
+  {
+    "id": "cc-ct-ramon-alonso-luzzy",
+    "slug": "centro-cultural-ramon-alonso-luzzy",
+    "name": "Centro Cultural Ramón Alonso Luzzy",
+    "officialUrl": "https://up.cartagena.es/",
+    "address": "Calle Jacinto Benavente, 7, 30203 Cartagena",
+    "country": "ES",
+    "city": "Cartagena",
+    "cityId": "cartagena",
+    "timezone": "Europe/Madrid",
+    "profile": {
+      "phone": "968 12 88 59",
+      "email": "upopular@ayto-cartagena.es",
+      "detailsSourceUrl": "https://up.cartagena.es/",
+      "detailsVerifiedAt": "2027-01-02",
+      "location": {
+        "latitude": 37.609496,
+        "longitude": -0.978709,
+        "sourceUrl": "https://www.openstreetmap.org/way/77213369",
+        "verifiedAt": "2027-01-02"
+      }
+    },
+    "registration": {
+      "platform": "cartagena-datos-cursos",
+      "origin": "https://www.cartagena.es",
+      "venue": "Ramón Alonso Luzzy",
+      "verifiedAt": "2027-01-02",
+      "robotsTxt": "absent",
+      "mayBeEmpty": true
+    }
+  }
+]
