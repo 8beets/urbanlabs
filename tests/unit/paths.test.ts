@@ -44,6 +44,7 @@ it('lists the cities with an approved source; no city id is a fixed section', ()
     'barcelona',
     'barcelones',
     'bergueda',
+    'cartagena',
     'el-prat-de-llobregat',
     'garraf',
     'girona',

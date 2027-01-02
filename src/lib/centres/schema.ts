@@ -225,6 +225,21 @@ const malagaRegistrationSchema = z.strictObject({
   mayBeEmpty: z.boolean().optional(),
 });
 
+// Cartagena's Universidad Popular: the city's open course CSV on www.cartagena.es (fixed
+// path in the adapter); each course's page on up.cartagena.es names its venue.
+export const CARTAGENA_ORIGIN = 'https://www.cartagena.es';
+const cartagenaRegistrationSchema = z.strictObject({
+  platform: z.literal('cartagena-datos-cursos'),
+  origin: z.literal(CARTAGENA_ORIGIN),
+  // Text every "Lugar" line of a course must contain (case, accents and quotes around
+  // it ignored), e.g. "Ramón Alonso Luzzy".
+  venue: z.string().min(5).max(100),
+  verifiedAt: z.iso.date(),
+  // Neither host has a robots.txt (404); the adapter honours one if it appears.
+  robotsTxt: z.literal('absent'),
+  mayBeEmpty: z.boolean().optional(),
+});
+
 // Barcelona's city agenda: one open dataset on opendata-ajuntament.barcelona.cat
 // (agenda-diaria). The portal answers 403 to GitHub Actions, so the adapter reads a
 // filtered hand-made copy in urban-open-courses-data (fixed path in the adapter).
@@ -273,6 +288,7 @@ export const registrationSchema = z.discriminatedUnion('platform', [
   madridAgendaRegistrationSchema,
   reusRegistrationSchema,
   malagaRegistrationSchema,
+  cartagenaRegistrationSchema,
   barcelonaAgendaRegistrationSchema,
   dibaLibrariesRegistrationSchema,
 ]);
@@ -418,6 +434,13 @@ function platformSource(
         // city's yearly agenda CSV and keeps this venue's rows.
         listingUrl: centre.officialUrl,
         centreCode: registration.placeId,
+      };
+    case 'cartagena-datos-cursos':
+      return {
+        name: `${centre.name} · Universidad Popular de Cartagena`,
+        // The centre's page; the adapter reads the city's course CSV.
+        listingUrl: centre.officialUrl,
+        venue: registration.venue,
       };
     case 'diba-biblioteques':
       return {

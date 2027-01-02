@@ -26,6 +26,11 @@ import {
   venueRecords,
 } from '../../src/lib/ingestion/adapters/malaga-datos-agenda';
 import {
+  cartagenaRecord,
+  cartagenaRows,
+  coursePage,
+} from '../../src/lib/ingestion/adapters/cartagena-datos-cursos';
+import {
   barcelonaRows,
   venueRecords as barcelonaVenueRecords,
 } from '../../src/lib/ingestion/adapters/barcelona-agenda';
@@ -409,6 +414,30 @@ async function setup() {
         source,
       );
     }
+    // Cartagena: the saved patchwork course.
+    const cartagenaRow = cartagenaRows(
+      new TextDecoder('windows-1252').decode(
+        readFileSync(
+          new URL('../fixtures/cartagena-cursos.csv', import.meta.url),
+        ),
+      ),
+    ).find((row) => row.id === '1719')!;
+    for (const source of sources.filter(
+      (s) => s.platform === 'cartagena-datos-cursos',
+    ))
+      await runIngestion(
+        db,
+        {
+          fetchRecords: async () => [
+            {
+              ...cartagenaRecord(cartagenaRow, coursePage(cartagenaRow)!),
+              startDate: '2099-01-01',
+              endDate: '2099-01-01',
+            },
+          ],
+        },
+        source,
+      );
     // Barcelona agenda: the saved Torre de la Sagrera course, and one explicitly
     // synthetic course for every other venue so each active source has a centre page
     // and marker.
