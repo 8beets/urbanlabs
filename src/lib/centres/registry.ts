@@ -4,6 +4,7 @@ import esAlicante from '../../../data/centres/es/alicante.json' with { type: 'js
 import esTarragona from '../../../data/centres/es/tarragona.json' with { type: 'json' };
 import esBarcelona from '../../../data/centres/es/barcelona.json' with { type: 'json' };
 import esCartagena from '../../../data/centres/es/cartagena.json' with { type: 'json' };
+import esGijon from '../../../data/centres/es/gijon.json' with { type: 'json' };
 import esZaragoza from '../../../data/centres/es/zaragoza.json' with { type: 'json' };
 import esGarraf from '../../../data/centres/es/garraf.json' with { type: 'json' };
 import esAltPenedes from '../../../data/centres/es/alt-penedes.json' with { type: 'json' };
@@ -46,6 +47,7 @@ export const centreFiles: Record<string, unknown[]> = {
   'es/cartagena': esCartagena,
   'es/el-prat-de-llobregat': esElPrat,
   'es/garraf': esGarraf,
+  'es/gijon': esGijon,
   'es/girona': esGirona,
   'es/igualada': esIgualada,
   'es/madrid': esMadrid,

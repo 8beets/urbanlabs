@@ -40,6 +40,11 @@
       "id": "region-de-murcia",
       "country": "ES",
       "name": "Región de Murcia"
+    },
+    {
+      "id": "asturias",
+      "country": "ES",
+      "name": "Principado de Asturias"
     }
   ],
   "cities": [
@@ -1017,6 +1022,22 @@
         "names": {
           "es": "Ayuntamiento de Cartagena (CC BY 3.0)",
           "ca": "Ajuntament de Cartagena (CC BY 3.0)"
+        }
+      }
+    },
+    {
+      "id": "gijon",
+      "country": "ES",
+      "region": "asturias",
+      "names": {
+        "es": "Gijón",
+        "ca": "Gijón"
+      },
+      "dataCredit": {
+        "url": "https://opendata.gijon.es/",
+        "names": {
+          "es": "Ayuntamiento de Gijón/Xixón (CC BY 4.0)",
+          "ca": "Ajuntament de Gijón/Xixón (CC BY 4.0)"
         }
       }
     }

@@ -52,6 +52,12 @@ describe('course topics', () => {
       'CLUB DE LECTURA Alzina',
       'humanitats-i-ciencia',
     ],
+    // Gijón's botanical garden.
+    [null, 'Taller familiar cerámico: Vida en tu vida', 'arts-i-manualitats'],
+    [null, 'Taller familiar: Telares naturales', 'arts-i-manualitats'],
+    [null, 'Taller para adultos. Poda de frutales', 'natura'],
+    [null, 'Taller familiar: Manos a la huerta', 'natura'],
+    [null, 'Taller familiar: Cocina con la huerta de temporada', 'cuina'],
     // Cartagena's Universidad Popular.
     [
       'Nuevas Tecnologías',

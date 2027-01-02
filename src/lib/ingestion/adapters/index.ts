@@ -11,6 +11,7 @@ import { createMadridAdapter } from './madrid-datos-cursos';
 import { createMadridAgendaAdapter } from './madrid-datos-agenda';
 import { createMalagaAdapter } from './malaga-datos-agenda';
 import { createCartagenaAdapter } from './cartagena-datos-cursos';
+import { createGijonAdapter } from './gijon-datos-eventos';
 import { createBarcelonaAgendaAdapter } from './barcelona-agenda';
 import { createDibaLibrariesAdapter } from './diba-biblioteques';
 import type { FetchOptions } from '../http';
@@ -48,6 +49,8 @@ export function adapterFor(
       return createMalagaAdapter(options);
     case 'cartagena-datos-cursos':
       return createCartagenaAdapter(options);
+    case 'gijon-datos-eventos':
+      return createGijonAdapter(options);
     case 'barcelona-agenda':
       return createBarcelonaAgendaAdapter(options);
     case 'diba-biblioteques':

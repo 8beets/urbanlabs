@@ -31,6 +31,10 @@ import {
   coursePage,
 } from '../../src/lib/ingestion/adapters/cartagena-datos-cursos';
 import {
+  gijonEvents,
+  gijonRecord,
+} from '../../src/lib/ingestion/adapters/gijon-datos-eventos';
+import {
   barcelonaRows,
   venueRecords as barcelonaVenueRecords,
 } from '../../src/lib/ingestion/adapters/barcelona-agenda';
@@ -431,6 +435,29 @@ async function setup() {
           fetchRecords: async () => [
             {
               ...cartagenaRecord(cartagenaRow, coursePage(cartagenaRow)!),
+              startDate: '2099-01-01',
+              endDate: '2099-01-01',
+            },
+          ],
+        },
+        source,
+      );
+    // Gijón: the saved family ceramics workshop, at every venue.
+    const gijonWorkshop = gijonEvents(
+      readFileSync(
+        new URL('../fixtures/gijon-eventos.json', import.meta.url),
+        'utf8',
+      ),
+    ).find((event) => event.id === '44774')!;
+    for (const source of sources.filter(
+      (s) => s.platform === 'gijon-datos-eventos',
+    ))
+      await runIngestion(
+        db,
+        {
+          fetchRecords: async () => [
+            {
+              ...gijonRecord([gijonWorkshop]),
               startDate: '2099-01-01',
               endDate: '2099-01-01',
             },
